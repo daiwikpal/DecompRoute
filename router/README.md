@@ -9,14 +9,19 @@ commands below from this folder.
 ```
 router/
   warmstart/
-    build_pool.py   step 1: download questions with gold answers, split fit/val/test
-tests/              pytest suite (no network needed)
-data/               generated, git-ignored (pool.jsonl, splits.json)
+    build_pool.py       step 1: download questions with gold answers, split fit/val/test
+    decompose_pool.py   step 2: run the decomposer once on every pool query
+  scripts/pace/
+    decompose.sbatch    Slurm job: Ollama on one GPU + decompose_pool
+tests/                  pytest suite (no network needed)
+data/                   generated, git-ignored (pool.jsonl, splits.json, plans.jsonl)
+logs/                   Slurm and Ollama logs, git-ignored
 ```
 
 ## Setup
 
-Use the shared venv at the repo root (see the top-level README), then:
+Use the shared venv at the repo root (see the top-level README). It installs
+`../decomposer` in editable mode, which step 2 imports. Then:
 
 ```
 ../.venv/bin/python -m pytest
@@ -62,3 +67,42 @@ the same source mix (1,400 / 300 / 300 overall). Splits are by query.
 `data/splits.json` holds the seed, the counts, dataset revisions, the qids
 per split, and `mmlu_pro_pool_question_ids`. Exclude those ids from any
 MMLU-Pro evaluation run.
+
+## Step 2: decompose the pool
+
+Runs `decomposer.Decomposer` (same planner, prompt and settings as at runtime)
+once per pool query and writes `data/plans.jsonl`, one line per query:
+
+```json
+{"qid": "gsm8k-00035", "source": "gsm8k", "split": "fit", "task_format": "open",
+ "scorer": "numeric", "answer": "36", "n_subtasks": 3, "is_fallback": false,
+ "repairs": [], "prompt_tokens": 1215, "completion_tokens": 310, "latency_s": 4.2,
+ "plan": {"query": "...", "subtasks": [...], "terminal_id": "s3", "is_fallback": false},
+ "calls": [{"attempt": 1, "model": "qwen2.5:3b", "raw_output": "...", "error": null, ...}]}
+```
+
+`data/plans.jsonl.meta.json` records the planner settings, a hash of the
+planner prompt, the pool hash and the git commit. The run is resumable: done
+qids are skipped, and resuming with different planner settings is refused.
+Queries whose planner calls all failed at the transport level are not written,
+so a rerun retries them. Plans the decomposer couldn't repair are written as
+its single-node fallback (`is_fallback: true`).
+
+On PACE, the Slurm script serves the planner with Ollama on one GPU. One-time
+setup: unpack an Ollama release (`ollama-linux-amd64.tar.zst` from GitHub) into
+`~/scratch/ollama` so `~/scratch/ollama/bin/ollama` exists. Then, from
+`router/`:
+
+```
+mkdir -p logs
+sbatch -p coc-gpu -t 1:00:00 scripts/pace/decompose.sbatch --limit 50 --out data/pilot/plans.jsonl
+sbatch -p coc-gpu -t 1:00:00 scripts/pace/decompose.sbatch      # all 2,000 -> data/plans.jsonl
+```
+
+Elsewhere, start any OpenAI-compatible server (e.g. `ollama serve` with
+`OLLAMA_CONTEXT_LENGTH=8192`, since HotpotQA prompts reach ~2.9k tokens) and
+run `../.venv/bin/python -m warmstart.decompose_pool`. Use `DECOMP_BASE_URL`
+and `DECOMP_MODEL` (or `--base-url` / `--model`) to point it elsewhere.
+
+With `qwen2.5:3b` on one V100 and 8 concurrent requests, throughput is about
+1 query/s, so all 2,000 take about 35 minutes.

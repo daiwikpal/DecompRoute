@@ -2,3 +2,5 @@
 # requirements.txt so it can still be installed on its own.
 -r decomposer/requirements.txt
 -r router/requirements.txt
+# The router imports the decomposer package (warmstart/decompose_pool.py).
+-e ./decomposer

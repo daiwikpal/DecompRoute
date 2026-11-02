@@ -6,3 +6,4 @@ __pycache__/
 *.egg-info/
 # Generated datasets and profiling outputs are rebuilt by scripts, never committed.
 data/
+logs/
