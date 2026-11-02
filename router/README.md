@@ -14,7 +14,7 @@ router/
   scripts/pace/
     decompose.sbatch    Slurm job: Ollama on one GPU + decompose_pool
 tests/                  pytest suite (no network needed)
-data/                   generated, git-ignored (pool.jsonl, splits.json, plans.jsonl)
+data/                   generated; pool.jsonl, splits.json, plans.jsonl (+ .meta.json) are committed
 logs/                   Slurm and Ollama logs, git-ignored
 ```
 

@@ -5,5 +5,11 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 # Generated datasets and profiling outputs are rebuilt by scripts, never committed.
-data/
+# Exception: the 2,000-query pool and its planner output, which every later
+# step depends on (the plans can't be regenerated identically).
+data/*
+!data/pool.jsonl
+!data/splits.json
+!data/plans.jsonl
+!data/plans.jsonl.meta.json
 logs/
