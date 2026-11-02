@@ -1,0 +1,4 @@
+# Shared environment for all components. Each component keeps its own
+# requirements.txt so it can still be installed on its own.
+-r decomposer/requirements.txt
+-r router/requirements.txt
