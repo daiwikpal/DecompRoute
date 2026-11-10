@@ -1,0 +1,357 @@
+{
+  "run_id": "classify-this-headline-into-world-sports-business-or-sci-tech-fed-rais-1bae3070",
+  "query": "Classify this headline into World, Sports, Business, or Sci/Tech: \"Fed raises interest rates by a quarter point\"",
+  "status": "succeeded",
+  "terminal_id": "s1",
+  "final_answer": "Business",
+  "needs_review": false,
+  "stopped_at": null,
+  "error": null,
+  "execution_order": [
+    "s1"
+  ],
+  "initial_tiers": {
+    "s1": "small"
+  },
+  "outputs": {
+    "s1": "Business"
+  },
+  "node_results": {
+    "s1": {
+      "node_id": "s1",
+      "subtask": {
+        "id": "s1",
+        "description": "Classify this headline into World, Sports, Business, or Sci/Tech: \"Fed raises interest rates by a quarter point\"",
+        "task_type": "classification",
+        "output_name": "category",
+        "output_type": "label",
+        "depends_on": [],
+        "complexity": 1,
+        "inputs": [],
+        "is_terminal": true,
+        "reach": 1.0,
+        "is_bottleneck": true,
+        "dependency_impact": 1.0,
+        "impact_level": "very_high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": "Business",
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "classify-this-headline-into-world-sports-business-or-sci-tech-fed-rais-1bae3070-s1-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "Business",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 3.9682576647028327,
+          "prompt_tokens": 328,
+          "completion_tokens": 16,
+          "total_tokens": 344,
+          "model_load_s": 2.610363601,
+          "server_total_s": 3.966195325,
+          "error": null,
+          "result_value": "Business"
+        },
+        {
+          "request_id": "classify-this-headline-into-world-sports-business-or-sci-tech-fed-rais-1bae3070-s1-cross-check",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "Business",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 5.6488928366452456,
+          "prompt_tokens": 326,
+          "completion_tokens": 13,
+          "total_tokens": 339,
+          "model_load_s": 3.619673667,
+          "server_total_s": 5.647398066,
+          "error": null,
+          "result_value": "Business"
+        }
+      ],
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 654,
+          "known_sum": 654,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 29,
+          "known_sum": 29,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 683,
+          "known_sum": 683,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 9.617150501348078,
+          "known_sum": 9.617150501348078,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 9.617434413637966
+      },
+      "request_id": "classify-this-headline-into-world-sports-business-or-sci-tech-fed-rais-1bae3070-s1",
+      "final_attempt_tier": "small",
+      "cross_check": {
+        "performed": true,
+        "trigger_confidence_source": "self_reported",
+        "agreement": true,
+        "resolution": "kept_original_agreement",
+        "original_tier": "small",
+        "check_tier": "medium",
+        "trigger_confidence": 0.95,
+        "comparison_method": "deterministic",
+        "comparison_error": null
+      },
+      "escalation": {
+        "attempt_count": 2,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Classify this headline into World, Sports, Business, or Sci/Tech: \"Fed raises interest rates by a quarter point\"",
+                "task_type": "classification",
+                "output_name": "category",
+                "output_type": "label",
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": true,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": "Business",
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "classify-this-headline-into-world-sports-business-or-sci-tech-fed-rais-1bae3070-s1-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "Business",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 3.9682576647028327,
+                  "prompt_tokens": 328,
+                  "completion_tokens": 16,
+                  "total_tokens": 344,
+                  "model_load_s": 2.610363601,
+                  "server_total_s": 3.966195325,
+                  "error": null,
+                  "result_value": "Business"
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 328,
+                  "known_sum": 328,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 16,
+                  "known_sum": 16,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 344,
+                  "known_sum": 344,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 3.9682576647028327,
+                  "known_sum": 3.9682576647028327,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            }
+          },
+          {
+            "purpose": "cross_check",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Classify this headline into World, Sports, Business, or Sci/Tech: \"Fed raises interest rates by a quarter point\"",
+                "task_type": "classification",
+                "output_name": "category",
+                "output_type": "label",
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": true,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": "Business",
+              "confidence": 0.95,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "classify-this-headline-into-world-sports-business-or-sci-tech-fed-rais-1bae3070-s1-cross-check",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "Business",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 5.6488928366452456,
+                  "prompt_tokens": 326,
+                  "completion_tokens": 13,
+                  "total_tokens": 339,
+                  "model_load_s": 3.619673667,
+                  "server_total_s": 5.647398066,
+                  "error": null,
+                  "result_value": "Business"
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 326,
+                  "known_sum": 326,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 13,
+                  "known_sum": 13,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 339,
+                  "known_sum": 339,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 5.6488928366452456,
+                  "known_sum": 5.6488928366452456,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            }
+          }
+        ],
+        "decisions": [],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "3c353eeb97704087ab6dfd10b712e40e",
+      "saved_to": "execution_outputs/workflows/classify-this-headline-into-world-sports-business-or-sci-tech-fed-rais-1bae3070/subtasks/s1.json"
+    }
+  },
+  "executions": [
+    {
+      "request_id": "classify-this-headline-into-world-sports-business-or-sci-tech-fed-rais-1bae3070-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "Business",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 3.9682576647028327,
+      "prompt_tokens": 328,
+      "completion_tokens": 16,
+      "total_tokens": 344,
+      "model_load_s": 2.610363601,
+      "server_total_s": 3.966195325,
+      "error": null,
+      "result_value": "Business"
+    },
+    {
+      "request_id": "classify-this-headline-into-world-sports-business-or-sci-tech-fed-rais-1bae3070-s1-cross-check",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "Business",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 5.6488928366452456,
+      "prompt_tokens": 326,
+      "completion_tokens": 13,
+      "total_tokens": 339,
+      "model_load_s": 3.619673667,
+      "server_total_s": 5.647398066,
+      "error": null,
+      "result_value": "Business"
+    }
+  ],
+  "accounting": {
+    "model_call_count": 2,
+    "prompt_tokens": {
+      "total": 654,
+      "known_sum": 654,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 29,
+      "known_sum": 29,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 683,
+      "known_sum": 683,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 9.617150501348078,
+      "known_sum": 9.617150501348078,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "workflow_wall_clock_s": 9.623108884785324
+  },
+  "final_answer_file": "execution_outputs/workflows/classify-this-headline-into-world-sports-business-or-sci-tech-fed-rais-1bae3070/final_answer.json",
+  "final_answer_save_error": null,
+  "log_id": "16f8a0b6771c4316b259ea84aa3a5265",
+  "saved_to": "execution_outputs/workflows/classify-this-headline-into-world-sports-business-or-sci-tech-fed-rais-1bae3070/workflow_summary.json"
+}

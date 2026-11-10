@@ -1,0 +1,17 @@
+{
+  "run_id": "calculate-12-3-20-5-a0e1f566",
+  "query": "Calculate (12 × 3) + (20 − 5).",
+  "status": "succeeded",
+  "terminal_id": "s3",
+  "final_answer": 51,
+  "needs_review": false,
+  "stopped_at": null,
+  "error": null,
+  "subtask_outputs": {
+    "s1": 36,
+    "s2": 15,
+    "s3": 51
+  },
+  "log_id": "2eb2a9d4e4f04a33b3d1bda03107d704",
+  "saved_to": "execution_outputs/workflows/calculate-12-3-20-5-a0e1f566/final_answer.json"
+}

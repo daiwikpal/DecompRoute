@@ -1,0 +1,210 @@
+{
+  "node_id": "s4",
+  "subtask": {
+    "id": "s4",
+    "description": "Calculate the number of eggs sold at the farmers' market: total_eggs - eggs_eaten - eggs_for_muffins.",
+    "task_type": "arithmetic",
+    "output_name": "eggs_sold",
+    "output_type": "number",
+    "depends_on": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "complexity": 1,
+    "inputs": [
+      {
+        "from_id": "s1",
+        "name": "total_eggs",
+        "type": "number"
+      },
+      {
+        "from_id": "s2",
+        "name": "eggs_eaten",
+        "type": "number"
+      },
+      {
+        "from_id": "s3",
+        "name": "eggs_for_muffins",
+        "type": "number"
+      }
+    ],
+    "is_terminal": false,
+    "reach": 0.5,
+    "is_bottleneck": true,
+    "dependency_impact": 0.65,
+    "impact_level": "high"
+  },
+  "assigned_tier": "medium",
+  "status": "succeeded",
+  "result": 9,
+  "confidence": 0.95,
+  "selected_model_tier": "medium",
+  "executions": [
+    {
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-77fb5ac2-s4-1",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "9",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 2.939612445887178,
+      "prompt_tokens": 504,
+      "completion_tokens": 16,
+      "total_tokens": 520,
+      "model_load_s": 0.108347359,
+      "server_total_s": 2.938264733,
+      "error": null,
+      "result_value": 9
+    }
+  ],
+  "accounting": {
+    "model_call_count": 1,
+    "prompt_tokens": {
+      "total": 504,
+      "known_sum": 504,
+      "calls_with_data": 1,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 16,
+      "known_sum": 16,
+      "calls_with_data": 1,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 520,
+      "known_sum": 520,
+      "calls_with_data": 1,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 2.939612445887178,
+      "known_sum": 2.939612445887178,
+      "calls_with_data": 1,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "executor_wall_clock_s": 2.939958489034325
+  },
+  "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-77fb5ac2-s4",
+  "final_attempt_tier": "medium",
+  "cross_check": {
+    "performed": false,
+    "trigger_confidence_source": null,
+    "agreement": null,
+    "resolution": "not_requested"
+  },
+  "escalation": {
+    "attempt_count": 1,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "purpose": "execution",
+        "outcome": {
+          "node_id": "s4",
+          "subtask": {
+            "id": "s4",
+            "description": "Calculate the number of eggs sold at the farmers' market: total_eggs - eggs_eaten - eggs_for_muffins.",
+            "task_type": "arithmetic",
+            "output_name": "eggs_sold",
+            "output_type": "number",
+            "depends_on": [
+              "s1",
+              "s2",
+              "s3"
+            ],
+            "complexity": 1,
+            "inputs": [
+              {
+                "from_id": "s1",
+                "name": "total_eggs",
+                "type": "number"
+              },
+              {
+                "from_id": "s2",
+                "name": "eggs_eaten",
+                "type": "number"
+              },
+              {
+                "from_id": "s3",
+                "name": "eggs_for_muffins",
+                "type": "number"
+              }
+            ],
+            "is_terminal": false,
+            "reach": 0.5,
+            "is_bottleneck": true,
+            "dependency_impact": 0.65,
+            "impact_level": "high"
+          },
+          "assigned_tier": "medium",
+          "status": "succeeded",
+          "result": 9,
+          "confidence": 0.95,
+          "selected_model_tier": "medium",
+          "executions": [
+            {
+              "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-77fb5ac2-s4-1",
+              "tier": "medium",
+              "model": "qwen3:14b-q4_K_M",
+              "output_text": "9",
+              "confidence": 0.95,
+              "status": "succeeded",
+              "latency_s": 2.939612445887178,
+              "prompt_tokens": 504,
+              "completion_tokens": 16,
+              "total_tokens": 520,
+              "model_load_s": 0.108347359,
+              "server_total_s": 2.938264733,
+              "error": null,
+              "result_value": 9
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 504,
+              "known_sum": 504,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 16,
+              "known_sum": 16,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 520,
+              "known_sum": 520,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 2.939612445887178,
+              "known_sum": 2.939612445887178,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        }
+      }
+    ],
+    "decisions": [],
+    "initial_supervisor_passed": null,
+    "initial_supervisor_confidence": null,
+    "accepted_with_low_confidence": false,
+    "needs_review": false
+  },
+  "log_id": "fe5193b37b2d4e22a4ccb982e4850427",
+  "saved_to": "execution_outputs/workflows/janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-77fb5ac2/subtasks/s4.json"
+}

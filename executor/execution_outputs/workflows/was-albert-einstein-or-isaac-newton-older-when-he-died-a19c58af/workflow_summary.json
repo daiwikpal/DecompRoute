@@ -1,0 +1,562 @@
+{
+  "run_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af",
+  "query": "Was Albert Einstein or Isaac Newton older when he died?",
+  "status": "succeeded",
+  "terminal_id": "s2",
+  "final_answer": "Isaac Newton",
+  "needs_review": false,
+  "stopped_at": null,
+  "error": null,
+  "execution_order": [
+    "s1",
+    "s2"
+  ],
+  "initial_tiers": {
+    "s1": "small",
+    "s2": "large"
+  },
+  "outputs": {
+    "s1": "Isaac Newton",
+    "s2": "Isaac Newton"
+  },
+  "node_results": {
+    "s1": {
+      "node_id": "s1",
+      "subtask": {
+        "id": "s1",
+        "description": "Who was born first, Albert Einstein or Isaac Newton?",
+        "task_type": "reasoning",
+        "output_name": "earlier_birth",
+        "output_type": "label",
+        "depends_on": [],
+        "complexity": 1,
+        "inputs": [],
+        "is_terminal": false,
+        "reach": 1.0,
+        "is_bottleneck": true,
+        "dependency_impact": 1.0,
+        "impact_level": "very_high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": "Isaac Newton",
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af-s1-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "Isaac Newton",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 1.8068033349700272,
+          "prompt_tokens": 372,
+          "completion_tokens": 18,
+          "total_tokens": 390,
+          "model_load_s": 0.120386097,
+          "server_total_s": 1.804543799,
+          "error": null,
+          "result_value": "Isaac Newton"
+        },
+        {
+          "request_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af-s1-cross-check",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "Isaac Newton",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 5.976100593805313,
+          "prompt_tokens": 342,
+          "completion_tokens": 18,
+          "total_tokens": 360,
+          "model_load_s": 3.6088949,
+          "server_total_s": 5.974832019,
+          "error": null,
+          "result_value": "Isaac Newton"
+        }
+      ],
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 714,
+          "known_sum": 714,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 36,
+          "known_sum": 36,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 750,
+          "known_sum": 750,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 7.78290392877534,
+          "known_sum": 7.78290392877534,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 7.783185627311468
+      },
+      "request_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af-s1",
+      "final_attempt_tier": "small",
+      "cross_check": {
+        "performed": true,
+        "trigger_confidence_source": "self_reported",
+        "agreement": true,
+        "resolution": "kept_original_agreement",
+        "original_tier": "small",
+        "check_tier": "medium",
+        "trigger_confidence": 0.95,
+        "comparison_method": "deterministic",
+        "comparison_error": null
+      },
+      "escalation": {
+        "attempt_count": 2,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Who was born first, Albert Einstein or Isaac Newton?",
+                "task_type": "reasoning",
+                "output_name": "earlier_birth",
+                "output_type": "label",
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": "Isaac Newton",
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af-s1-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "Isaac Newton",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 1.8068033349700272,
+                  "prompt_tokens": 372,
+                  "completion_tokens": 18,
+                  "total_tokens": 390,
+                  "model_load_s": 0.120386097,
+                  "server_total_s": 1.804543799,
+                  "error": null,
+                  "result_value": "Isaac Newton"
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 372,
+                  "known_sum": 372,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 18,
+                  "known_sum": 18,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 390,
+                  "known_sum": 390,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 1.8068033349700272,
+                  "known_sum": 1.8068033349700272,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            }
+          },
+          {
+            "purpose": "cross_check",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Who was born first, Albert Einstein or Isaac Newton?",
+                "task_type": "reasoning",
+                "output_name": "earlier_birth",
+                "output_type": "label",
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": "Isaac Newton",
+              "confidence": 0.99,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af-s1-cross-check",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "Isaac Newton",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 5.976100593805313,
+                  "prompt_tokens": 342,
+                  "completion_tokens": 18,
+                  "total_tokens": 360,
+                  "model_load_s": 3.6088949,
+                  "server_total_s": 5.974832019,
+                  "error": null,
+                  "result_value": "Isaac Newton"
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 342,
+                  "known_sum": 342,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 18,
+                  "known_sum": 18,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 360,
+                  "known_sum": 360,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 5.976100593805313,
+                  "known_sum": 5.976100593805313,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            }
+          }
+        ],
+        "decisions": [],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "cb4722996d9649a6bb92c2538b8b75de",
+      "saved_to": "execution_outputs/workflows/was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af/subtasks/s1.json"
+    },
+    "s2": {
+      "node_id": "s2",
+      "subtask": {
+        "id": "s2",
+        "description": "Albert Einstein was born in 1879 and Isaac Newton was born in 1643. Who died first based on their birth years?",
+        "task_type": "reasoning",
+        "output_name": "answer",
+        "output_type": "label",
+        "depends_on": [
+          "s1"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "earlier_birth",
+            "type": "label"
+          }
+        ],
+        "is_terminal": true,
+        "reach": 0.5,
+        "is_bottleneck": true,
+        "dependency_impact": 0.65,
+        "impact_level": "high"
+      },
+      "assigned_tier": "large",
+      "status": "succeeded",
+      "result": "Isaac Newton",
+      "confidence": 0.95,
+      "selected_model_tier": "large",
+      "executions": [
+        {
+          "request_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af-s2-1",
+          "tier": "large",
+          "model": "qwen3:32b-q4_K_M",
+          "output_text": "Isaac Newton",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 25.239032428711653,
+          "prompt_tokens": 435,
+          "completion_tokens": 18,
+          "total_tokens": 453,
+          "model_load_s": 20.30482072,
+          "server_total_s": 25.237320274,
+          "error": null,
+          "result_value": "Isaac Newton"
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 435,
+          "known_sum": 435,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 18,
+          "known_sum": 18,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 453,
+          "known_sum": 453,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 25.239032428711653,
+          "known_sum": 25.239032428711653,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 25.239357247948647
+      },
+      "request_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af-s2",
+      "final_attempt_tier": "large",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested"
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Albert Einstein was born in 1879 and Isaac Newton was born in 1643. Who died first based on their birth years?",
+                "task_type": "reasoning",
+                "output_name": "answer",
+                "output_type": "label",
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "earlier_birth",
+                    "type": "label"
+                  }
+                ],
+                "is_terminal": true,
+                "reach": 0.5,
+                "is_bottleneck": true,
+                "dependency_impact": 0.65,
+                "impact_level": "high"
+              },
+              "assigned_tier": "large",
+              "status": "succeeded",
+              "result": "Isaac Newton",
+              "confidence": 0.95,
+              "selected_model_tier": "large",
+              "executions": [
+                {
+                  "request_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af-s2-1",
+                  "tier": "large",
+                  "model": "qwen3:32b-q4_K_M",
+                  "output_text": "Isaac Newton",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 25.239032428711653,
+                  "prompt_tokens": 435,
+                  "completion_tokens": 18,
+                  "total_tokens": 453,
+                  "model_load_s": 20.30482072,
+                  "server_total_s": 25.237320274,
+                  "error": null,
+                  "result_value": "Isaac Newton"
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 435,
+                  "known_sum": 435,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 18,
+                  "known_sum": 18,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 453,
+                  "known_sum": 453,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 25.239032428711653,
+                  "known_sum": 25.239032428711653,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            }
+          }
+        ],
+        "decisions": [],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "3f8b92ee798c4edeb494036717e41257",
+      "saved_to": "execution_outputs/workflows/was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af/subtasks/s2.json"
+    }
+  },
+  "executions": [
+    {
+      "request_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "Isaac Newton",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 1.8068033349700272,
+      "prompt_tokens": 372,
+      "completion_tokens": 18,
+      "total_tokens": 390,
+      "model_load_s": 0.120386097,
+      "server_total_s": 1.804543799,
+      "error": null,
+      "result_value": "Isaac Newton"
+    },
+    {
+      "request_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af-s1-cross-check",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "Isaac Newton",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 5.976100593805313,
+      "prompt_tokens": 342,
+      "completion_tokens": 18,
+      "total_tokens": 360,
+      "model_load_s": 3.6088949,
+      "server_total_s": 5.974832019,
+      "error": null,
+      "result_value": "Isaac Newton"
+    },
+    {
+      "request_id": "was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af-s2-1",
+      "tier": "large",
+      "model": "qwen3:32b-q4_K_M",
+      "output_text": "Isaac Newton",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 25.239032428711653,
+      "prompt_tokens": 435,
+      "completion_tokens": 18,
+      "total_tokens": 453,
+      "model_load_s": 20.30482072,
+      "server_total_s": 25.237320274,
+      "error": null,
+      "result_value": "Isaac Newton"
+    }
+  ],
+  "accounting": {
+    "model_call_count": 3,
+    "prompt_tokens": {
+      "total": 1149,
+      "known_sum": 1149,
+      "calls_with_data": 3,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 54,
+      "known_sum": 54,
+      "calls_with_data": 3,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 1203,
+      "known_sum": 1203,
+      "calls_with_data": 3,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 33.02193635748699,
+      "known_sum": 33.02193635748699,
+      "calls_with_data": 3,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "workflow_wall_clock_s": 33.032328887842596
+  },
+  "final_answer_file": "execution_outputs/workflows/was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af/final_answer.json",
+  "final_answer_save_error": null,
+  "log_id": "aa3f5146ad9e4940b5835c059c5f6aba",
+  "saved_to": "execution_outputs/workflows/was-albert-einstein-or-isaac-newton-older-when-he-died-a19c58af/workflow_summary.json"
+}

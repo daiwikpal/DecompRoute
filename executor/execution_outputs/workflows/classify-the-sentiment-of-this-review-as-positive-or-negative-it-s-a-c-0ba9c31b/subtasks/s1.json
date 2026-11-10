@@ -1,0 +1,266 @@
+{
+  "node_id": "s1",
+  "subtask": {
+    "id": "s1",
+    "description": "Classify the sentiment of this review as positive or negative: \"it's a cookie-cutter movie, a cut-and-paste job.\"",
+    "task_type": "classification",
+    "output_name": "sentiment",
+    "output_type": "label",
+    "depends_on": [],
+    "complexity": 1,
+    "inputs": [],
+    "is_terminal": true,
+    "reach": 1.0,
+    "is_bottleneck": true,
+    "dependency_impact": 1.0,
+    "impact_level": "very_high"
+  },
+  "assigned_tier": "small",
+  "status": "succeeded",
+  "result": "negative",
+  "confidence": 0.95,
+  "selected_model_tier": "small",
+  "executions": [
+    {
+      "request_id": "classify-the-sentiment-of-this-review-as-positive-or-negative-it-s-a-c-0ba9c31b-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "negative",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 6.403106749989092,
+      "prompt_tokens": 407,
+      "completion_tokens": 16,
+      "total_tokens": 423,
+      "model_load_s": 4.504704435,
+      "server_total_s": 6.400806134,
+      "error": null,
+      "result_value": "negative"
+    },
+    {
+      "request_id": "classify-the-sentiment-of-this-review-as-positive-or-negative-it-s-a-c-0ba9c31b-s1-cross-check",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "negative",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 14.334294361062348,
+      "prompt_tokens": 395,
+      "completion_tokens": 16,
+      "total_tokens": 411,
+      "model_load_s": 11.723581275,
+      "server_total_s": 14.332879907,
+      "error": null,
+      "result_value": "negative"
+    }
+  ],
+  "accounting": {
+    "model_call_count": 2,
+    "prompt_tokens": {
+      "total": 802,
+      "known_sum": 802,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 32,
+      "known_sum": 32,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 834,
+      "known_sum": 834,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 20.73740111105144,
+      "known_sum": 20.73740111105144,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "executor_wall_clock_s": 20.737685826141387
+  },
+  "request_id": "classify-the-sentiment-of-this-review-as-positive-or-negative-it-s-a-c-0ba9c31b-s1",
+  "final_attempt_tier": "small",
+  "cross_check": {
+    "performed": true,
+    "trigger_confidence_source": "self_reported",
+    "agreement": true,
+    "resolution": "kept_original_agreement",
+    "original_tier": "small",
+    "check_tier": "medium",
+    "trigger_confidence": 0.95,
+    "comparison_method": "deterministic",
+    "comparison_error": null
+  },
+  "escalation": {
+    "attempt_count": 2,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "purpose": "execution",
+        "outcome": {
+          "node_id": "s1",
+          "subtask": {
+            "id": "s1",
+            "description": "Classify the sentiment of this review as positive or negative: \"it's a cookie-cutter movie, a cut-and-paste job.\"",
+            "task_type": "classification",
+            "output_name": "sentiment",
+            "output_type": "label",
+            "depends_on": [],
+            "complexity": 1,
+            "inputs": [],
+            "is_terminal": true,
+            "reach": 1.0,
+            "is_bottleneck": true,
+            "dependency_impact": 1.0,
+            "impact_level": "very_high"
+          },
+          "assigned_tier": "small",
+          "status": "succeeded",
+          "result": "negative",
+          "confidence": 0.95,
+          "selected_model_tier": "small",
+          "executions": [
+            {
+              "request_id": "classify-the-sentiment-of-this-review-as-positive-or-negative-it-s-a-c-0ba9c31b-s1-1",
+              "tier": "small",
+              "model": "qwen3:4b-q4_K_M",
+              "output_text": "negative",
+              "confidence": 0.95,
+              "status": "succeeded",
+              "latency_s": 6.403106749989092,
+              "prompt_tokens": 407,
+              "completion_tokens": 16,
+              "total_tokens": 423,
+              "model_load_s": 4.504704435,
+              "server_total_s": 6.400806134,
+              "error": null,
+              "result_value": "negative"
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 407,
+              "known_sum": 407,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 16,
+              "known_sum": 16,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 423,
+              "known_sum": 423,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 6.403106749989092,
+              "known_sum": 6.403106749989092,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        }
+      },
+      {
+        "purpose": "cross_check",
+        "outcome": {
+          "node_id": "s1",
+          "subtask": {
+            "id": "s1",
+            "description": "Classify the sentiment of this review as positive or negative: \"it's a cookie-cutter movie, a cut-and-paste job.\"",
+            "task_type": "classification",
+            "output_name": "sentiment",
+            "output_type": "label",
+            "depends_on": [],
+            "complexity": 1,
+            "inputs": [],
+            "is_terminal": true,
+            "reach": 1.0,
+            "is_bottleneck": true,
+            "dependency_impact": 1.0,
+            "impact_level": "very_high"
+          },
+          "assigned_tier": "medium",
+          "status": "succeeded",
+          "result": "negative",
+          "confidence": 0.95,
+          "selected_model_tier": "medium",
+          "executions": [
+            {
+              "request_id": "classify-the-sentiment-of-this-review-as-positive-or-negative-it-s-a-c-0ba9c31b-s1-cross-check",
+              "tier": "medium",
+              "model": "qwen3:14b-q4_K_M",
+              "output_text": "negative",
+              "confidence": 0.95,
+              "status": "succeeded",
+              "latency_s": 14.334294361062348,
+              "prompt_tokens": 395,
+              "completion_tokens": 16,
+              "total_tokens": 411,
+              "model_load_s": 11.723581275,
+              "server_total_s": 14.332879907,
+              "error": null,
+              "result_value": "negative"
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 395,
+              "known_sum": 395,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 16,
+              "known_sum": 16,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 411,
+              "known_sum": 411,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 14.334294361062348,
+              "known_sum": 14.334294361062348,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        }
+      }
+    ],
+    "decisions": [],
+    "initial_supervisor_passed": null,
+    "initial_supervisor_confidence": null,
+    "accepted_with_low_confidence": false,
+    "needs_review": false
+  },
+  "log_id": "bfbf93d040b94c93852b09b7ea7508b4",
+  "saved_to": "execution_outputs/workflows/classify-the-sentiment-of-this-review-as-positive-or-negative-it-s-a-c-0ba9c31b/subtasks/s1.json"
+}
