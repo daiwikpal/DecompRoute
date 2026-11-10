@@ -2,6 +2,39 @@
 
 DecompRoute executes a query after it has been decomposed into a directed acyclic graph (DAG) of subtasks. Each subtask is routed to a model tier, receives the outputs of its direct dependencies, and returns a typed result. The executor can escalate uncertain or failed work, compare critical results, and save detailed JSON records for inspection.
 
+## Folder layout
+
+```text
+CS_6220_DecompRoute/
+└── executor/
+    ├── README.md
+    ├── requirements.txt
+    ├── executor.py
+    ├── Orchestration.ipynb
+    ├── 00_PACE_environment_and_model_serving.ipynb
+    ├── execution/
+    │   ├── __init__.py
+    │   ├── accounting.py
+    │   ├── agreement.py
+    │   ├── config.py
+    │   ├── ensemble.py
+    │   ├── escalation.py
+    │   ├── model_client.py
+    │   ├── persistence.py
+    │   ├── prompts.py
+    │   ├── records.py
+    │   ├── runner.py
+    │   └── workflow_executor.py
+    └── execution_outputs/
+        └── workflows/
+            └── <run-id>/
+                ├── final_answer.json
+                ├── workflow_summary.json
+                └── subtasks/
+                    └── <subtask-records>.json
+```
+
+`execution_outputs/workflows/` contains sample runs; each new run gets its own `<run-id>` directory. Model weights are stored outside the project in the directory configured by `OLLAMA_MODELS`. The orchestration notebook reads its decomposition from `decomposer/outputs/decompositions.jsonl` relative to the notebook working directory.
 ## Project contents
 
 | Path | Purpose |
@@ -119,3 +152,4 @@ Additional settings are defined in `execution/config.py`:
 Ollama responses are constrained to a JSON schema and checked against the requested result type. Per-call records include model tag, tier, latency, status, and token counts when provided by Ollama. Failed model calls and workflow errors are retained in the output records to support debugging.
 
 For PACE GPU or memory issues, check the allocated GPU and available memory, verify that `OLLAMA_MODELS` points to persistent storage with enough quota, and consider lowering `GENERATION_NUM_CTX`. The large model has the highest GPU memory requirement. The setup notebook includes PACE and Ollama references.
+
