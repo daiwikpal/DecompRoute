@@ -1,0 +1,39 @@
+{
+ "settings": {
+  "models": {
+   "large": "qwen3:32b-q4_K_M",
+   "medium": "qwen3:14b-q4_K_M",
+   "small": "qwen3:4b-q4_K_M"
+  },
+  "gen": {
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "seed": 0,
+   "think": false
+  },
+  "prompt_sha256": "913ef84061cf3e865c18646574185fd7975cb78e66d74a598c7c67498520a7f6",
+  "reference_tier": "large",
+  "swap_tiers": [
+   "small",
+   "medium"
+  ],
+  "direct_tiers": [
+   "small",
+   "medium",
+   "large"
+  ]
+ },
+ "model_digests": {
+  "large": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+  "medium": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+  "small": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0"
+ },
+ "endpoints": {
+  "large": "http://127.0.0.1:28339",
+  "medium": "http://127.0.0.1:28339",
+  "small": "http://127.0.0.1:28339"
+ },
+ "plans": "data/plans.jsonl",
+ "plans_sha256": "d0a17b25f52a7ae83b224e07692649f1018b8b6e0e09910bcc29b7e0093fe5c0",
+ "git_commit": "2bea2de1e288ba17ea598e0f61d4e354c3810943"
+}
