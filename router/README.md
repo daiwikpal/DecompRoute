@@ -11,8 +11,12 @@ router/
   warmstart/
     build_pool.py       step 1: download questions with gold answers, split fit/val/test
     decompose_pool.py   step 2: run the decomposer once on every pool query
+    swap_runs.py        step 3: counterfactual swap runs -> per-subtask, per-tier labels
+    executor.py         makeshift plan executor on Ollama (until the team executor lands)
+    scoring.py          deterministic answer scorers (mc, numeric, math, qa)
   scripts/pace/
     decompose.sbatch    Slurm job: Ollama on one GPU + decompose_pool
+    swap_runs.sbatch    Slurm job: Ollama serving the three tiers + swap_runs
 tests/                  pytest suite (no network needed)
 data/                   generated; pool.jsonl, splits.json, plans.jsonl (+ .meta.json) are committed
 logs/                   Slurm and Ollama logs, git-ignored
@@ -106,3 +110,70 @@ and `DECOMP_MODEL` (or `--base-url` / `--model`) to point it elsewhere.
 
 With `qwen2.5:3b` on one V100 and 8 concurrent requests, throughput is about
 1 query/s, so all 2,000 take about 35 minutes.
+
+## Step 3: swap runs (subtask labels)
+
+For each plan, `warmstart.swap_runs`:
+
+1. Runs every subtask on the reference tier (large) and scores the terminal
+   answer: `q_ref`.
+2. For each cheaper tier and each subtask, runs that subtask on the cheaper
+   tier with its parents' reference results, re-runs its descendants on large,
+   reuses the reference results everywhere else, and scores again.
+3. Runs the whole question directly on every tier (query-level baseline).
+
+`labels[subtask][tier]` is 1 if the final answer is still correct with that
+subtask on that tier (`labels[*][large] = q_ref`). Output: `data/swaps.jsonl`
+(one JSON line per query; schema in the module docstring) and
+`data/swaps.jsonl.meta.json` (models and digests, settings, input hash).
+
+| Tier | Model (`MODEL_BY_TIER`, env override) |
+|---|---|
+| small | `qwen3:4b-q4_K_M` (`OLLAMA_SMALL_MODEL`) |
+| medium | `qwen3:14b-q4_K_M` (`OLLAMA_MEDIUM_MODEL`) |
+| large | `qwen3:32b-q4_K_M` (`OLLAMA_LARGE_MODEL`) |
+
+The executor in `warmstart/executor.py` is a stand-in until the team's
+executor lands:
+
+- **Subtask inputs:** a subtask sees its description, with `{output_name}`
+  references filled in, plus its parents' results. The terminal node also sees
+  the original question and an answer-format hint, so its answer can be scored.
+- **Answer format:** every response ends with `ANSWER: <answer>`. Only that
+  extracted answer is passed downstream and scored.
+- **Generation settings:** Qwen3 thinking is off, temperature 0, seed 0, and at
+  most 1,024 output tokens.
+- **Cache:** all responses are cached in `data/swap_cache.sqlite`, so reruns
+  and repeated prompts are free.
+
+Scorers (`warmstart/scoring.py`):
+
+- `mc`: option letter.
+- `numeric`: last number.
+- `math`: math-verify.
+- `qa`: SQuAD-normalized match, or the gold tokens inside the prediction.
+
+Every gold answer in the pool scores as correct against itself.
+
+```
+sbatch -t 1:00:00 scripts/pace/swap_runs.sbatch --limit 20 --out data/pilot/swaps.jsonl
+sbatch -t 8:00:00 scripts/pace/swap_runs.sbatch          # all 2,000; resubmit to resume
+```
+
+Or split into 5 disjoint shards, one 80 GB GPU each, then merge:
+
+```
+for i in 0 1 2 3 4; do
+  sbatch -J dr-swaps-$i -p ice-gpu --gres=gpu:1 -C "H100|H200" -c 12 -t 2:00:00 scripts/pace/swap_runs.sbatch \
+    --shard $i/5 --out data/swaps/shard$i.jsonl --cache data/swaps/shard$i.sqlite
+done
+../.venv/bin/python -m warmstart.swap_runs --merge data/swaps/shard*.jsonl --out data/swaps.jsonl
+```
+
+Shards are assigned by a hash of the qid, so a resubmitted shard resumes the same
+queries. Each shard has its own cache, because several jobs writing one SQLite
+file on Lustre isn't safe.
+
+The job wants 2 GPUs with ~48 GB each: large on one, small and medium on the
+other. With one 80 GB GPU (`--gres=gpu:a100:1 -C A100-80GB`) all three tiers
+share it. The 2,000 plans need about 36k calls, 21k of them on large.
