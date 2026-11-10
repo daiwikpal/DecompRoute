@@ -5,8 +5,8 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 # Generated datasets and profiling outputs are rebuilt by scripts, never committed.
-# Exception: the 2,000-query pool, its planner output and the swap-run labels,
-# which every later step depends on (GPU runs that can't be regenerated identically).
+# Exception: the 2,000-query pool, its planner output the swap-run labels and the
+# router features, which every later step depends on (GPU runs that can't be regenerated identically).
 data/*
 !data/pool.jsonl
 !data/splits.json
@@ -14,4 +14,5 @@ data/*
 !data/plans.jsonl.meta.json
 !data/swaps.jsonl
 !data/swaps.jsonl.meta.json
+!data/features/
 logs/

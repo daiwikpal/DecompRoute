@@ -19,7 +19,7 @@ router/
     decompose.sbatch    Slurm job: Ollama on one GPU + decompose_pool
     swap_runs.sbatch    Slurm job: Ollama serving the three tiers + swap_runs
 tests/                  pytest suite (no network needed)
-data/                   generated; pool.jsonl, splits.json, plans.jsonl, swaps.jsonl (+ .meta.json) are committed
+data/                   generated; pool.jsonl, splits.json, plans.jsonl, swaps.jsonl, features/ (+ .meta.json) are committed
 logs/                   Slurm and Ollama logs, git-ignored
 ```
 
