@@ -5,6 +5,7 @@ DecompRoute: Evaluating Decomposition-Aware LLM Routing Under Cost and Latency C
 
 - `decomposer/`: query -> subtask DAG
 - `router/`: per-subtask model-tier routing
+- `executor/`: subtask execution with escalation, fallback, and cross-checking
 
 ## Setup
 
