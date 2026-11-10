@@ -4,3 +4,5 @@ pytest>=8.0
 httpx>=0.27
 networkx>=3.2
 math-verify==0.9.0
+sentence-transformers>=3.0
+scikit-learn>=1.5

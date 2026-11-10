@@ -14,6 +14,7 @@ router/
     swap_runs.py        step 3: counterfactual swap runs -> per-subtask, per-tier labels
     executor.py         makeshift plan executor on Ollama (until the team executor lands)
     scoring.py          deterministic answer scorers (mc, numeric, math, qa)
+    features.py         step 4: subtask features x, labels and per-tier costs for the bandit
   scripts/pace/
     decompose.sbatch    Slurm job: Ollama on one GPU + decompose_pool
     swap_runs.sbatch    Slurm job: Ollama serving the three tiers + swap_runs
@@ -177,3 +178,28 @@ file on Lustre isn't safe.
 The job wants 2 GPUs with ~48 GB each: large on one, small and medium on the
 other. With one 80 GB GPU (`--gres=gpu:a100:1 -C A100-80GB`) all three tiers
 share it. The 2,000 plans need about 36k calls, 21k of them on large.
+
+## Step 4: features (router input x)
+
+```
+HF_HOME=~/scratch/huggingface ../.venv/bin/python -m warmstart.features
+# options: --swaps --plans --out data/features --model BAAI/bge-small-en-v1.5 --pca-dim 64 --batch-size 64 --device cpu
+```
+
+One row per (qid, subtask) in plans.jsonl order. Each row's `x` is 67 features:
+64 PCA components of a `BAAI/bge-small-en-v1.5` embedding of
+`f"Task: {description}\nQuestion: {query}"` (Task first — bge truncates at 512
+tokens and the queries are long), plus `reach`, `is_bottleneck`, `is_terminal`.
+PCA and the standardizer are fit on the fit split only.
+
+Outputs in `data/features/`:
+
+- `features.npz`: `X` (float32 Nx67), `Y` (int8 Nx3, labels per tier in
+  `TIERS` order), `C` (float32 Nx3, `params_B * tokens` per tier, normalized so
+  the mean large cost on the fit split is 1.0), raw `prompt_tokens` /
+  `completion_tokens` per tier, and the `qid`/`sid`/`split`/`source` arrays.
+- `featurizer.npz`: fitted PCA + scaler + embed model name/revision;
+  `Featurizer.load(path).transform(query, subtasks)` reproduces the exact
+  training-time transform for inference.
+- `features.meta.json`: feature names, params_B, cost normalizer, PCA
+  explained variance, split counts, input sha256s, git commit.
