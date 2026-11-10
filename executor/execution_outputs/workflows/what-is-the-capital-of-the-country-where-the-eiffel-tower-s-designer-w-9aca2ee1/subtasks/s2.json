@@ -1,0 +1,186 @@
+{
+  "node_id": "s2",
+  "subtask": {
+    "id": "s2",
+    "description": "Find the country where the designer of the Eiffel Tower was born.",
+    "task_type": "lookup",
+    "output_name": "birth_country",
+    "output_type": "text",
+    "depends_on": [
+      "s1"
+    ],
+    "complexity": 1,
+    "inputs": [
+      {
+        "from_id": "s1",
+        "name": "eiffel_designer",
+        "type": "text"
+      }
+    ],
+    "is_terminal": false,
+    "reach": 0.6667,
+    "is_bottleneck": true,
+    "dependency_impact": 0.7667,
+    "impact_level": "high"
+  },
+  "assigned_tier": "medium",
+  "status": "succeeded",
+  "result": "France",
+  "confidence": 0.95,
+  "selected_model_tier": "medium",
+  "executions": [
+    {
+      "request_id": "what-is-the-capital-of-the-country-where-the-eiffel-tower-s-designer-w-9aca2ee1-s2-1",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "France",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 3.325246671680361,
+      "prompt_tokens": 482,
+      "completion_tokens": 16,
+      "total_tokens": 498,
+      "model_load_s": 0.093942351,
+      "server_total_s": 3.323793519,
+      "error": null,
+      "result_value": "France"
+    }
+  ],
+  "accounting": {
+    "model_call_count": 1,
+    "prompt_tokens": {
+      "total": 482,
+      "known_sum": 482,
+      "calls_with_data": 1,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 16,
+      "known_sum": 16,
+      "calls_with_data": 1,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 498,
+      "known_sum": 498,
+      "calls_with_data": 1,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 3.325246671680361,
+      "known_sum": 3.325246671680361,
+      "calls_with_data": 1,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "executor_wall_clock_s": 3.3255634768866003
+  },
+  "request_id": "what-is-the-capital-of-the-country-where-the-eiffel-tower-s-designer-w-9aca2ee1-s2",
+  "final_attempt_tier": "medium",
+  "cross_check": {
+    "performed": false,
+    "trigger_confidence_source": null,
+    "agreement": null,
+    "resolution": "not_requested"
+  },
+  "escalation": {
+    "attempt_count": 1,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "purpose": "execution",
+        "outcome": {
+          "node_id": "s2",
+          "subtask": {
+            "id": "s2",
+            "description": "Find the country where the designer of the Eiffel Tower was born.",
+            "task_type": "lookup",
+            "output_name": "birth_country",
+            "output_type": "text",
+            "depends_on": [
+              "s1"
+            ],
+            "complexity": 1,
+            "inputs": [
+              {
+                "from_id": "s1",
+                "name": "eiffel_designer",
+                "type": "text"
+              }
+            ],
+            "is_terminal": false,
+            "reach": 0.6667,
+            "is_bottleneck": true,
+            "dependency_impact": 0.7667,
+            "impact_level": "high"
+          },
+          "assigned_tier": "medium",
+          "status": "succeeded",
+          "result": "France",
+          "confidence": 0.95,
+          "selected_model_tier": "medium",
+          "executions": [
+            {
+              "request_id": "what-is-the-capital-of-the-country-where-the-eiffel-tower-s-designer-w-9aca2ee1-s2-1",
+              "tier": "medium",
+              "model": "qwen3:14b-q4_K_M",
+              "output_text": "France",
+              "confidence": 0.95,
+              "status": "succeeded",
+              "latency_s": 3.325246671680361,
+              "prompt_tokens": 482,
+              "completion_tokens": 16,
+              "total_tokens": 498,
+              "model_load_s": 0.093942351,
+              "server_total_s": 3.323793519,
+              "error": null,
+              "result_value": "France"
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 482,
+              "known_sum": 482,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 16,
+              "known_sum": 16,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 498,
+              "known_sum": 498,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 3.325246671680361,
+              "known_sum": 3.325246671680361,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        }
+      }
+    ],
+    "decisions": [],
+    "initial_supervisor_passed": null,
+    "initial_supervisor_confidence": null,
+    "accepted_with_low_confidence": false,
+    "needs_review": false
+  },
+  "log_id": "f5257d35d7954fe5af7d614039ee2b10",
+  "saved_to": "execution_outputs/workflows/what-is-the-capital-of-the-country-where-the-eiffel-tower-s-designer-w-9aca2ee1/subtasks/s2.json"
+}

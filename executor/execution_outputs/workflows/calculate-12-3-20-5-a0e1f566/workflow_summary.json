@@ -1,0 +1,655 @@
+{
+  "run_id": "calculate-12-3-20-5-a0e1f566",
+  "query": "Calculate (12 × 3) + (20 − 5).",
+  "status": "succeeded",
+  "terminal_id": "s3",
+  "final_answer": 51,
+  "needs_review": false,
+  "stopped_at": null,
+  "error": null,
+  "execution_order": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "initial_tiers": {
+    "s1": "small",
+    "s2": "small",
+    "s3": "small"
+  },
+  "outputs": {
+    "s1": 36,
+    "s2": 15,
+    "s3": 51
+  },
+  "node_results": {
+    "s1": {
+      "node_id": "s1",
+      "subtask": {
+        "id": "s1",
+        "description": "Calculate 12 multiplied by 3. Return only the number.",
+        "task_type": "reasoning",
+        "output_name": "product",
+        "output_type": "number",
+        "depends_on": [],
+        "complexity": 1,
+        "inputs": [],
+        "is_terminal": false,
+        "reach": 0.6667,
+        "is_bottleneck": true,
+        "dependency_impact": 0.7667,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 36,
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "calculate-12-3-20-5-a0e1f566-s1-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "36",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 7.404835178051144,
+          "prompt_tokens": 485,
+          "completion_tokens": 17,
+          "total_tokens": 502,
+          "model_load_s": 4.893780676,
+          "server_total_s": 7.401779153,
+          "error": null,
+          "result_value": 36
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 485,
+          "known_sum": 485,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 17,
+          "known_sum": 17,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 502,
+          "known_sum": 502,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 7.404835178051144,
+          "known_sum": 7.404835178051144,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 7.404976434074342
+      },
+      "request_id": "calculate-12-3-20-5-a0e1f566-s1",
+      "final_attempt_tier": "small",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested"
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate 12 multiplied by 3. Return only the number.",
+                "task_type": "reasoning",
+                "output_name": "product",
+                "output_type": "number",
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 0.6667,
+                "is_bottleneck": true,
+                "dependency_impact": 0.7667,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 36,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "calculate-12-3-20-5-a0e1f566-s1-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "36",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 7.404835178051144,
+                  "prompt_tokens": 485,
+                  "completion_tokens": 17,
+                  "total_tokens": 502,
+                  "model_load_s": 4.893780676,
+                  "server_total_s": 7.401779153,
+                  "error": null,
+                  "result_value": 36
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 485,
+                  "known_sum": 485,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 17,
+                  "known_sum": 17,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 502,
+                  "known_sum": 502,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 7.404835178051144,
+                  "known_sum": 7.404835178051144,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            }
+          }
+        ],
+        "decisions": [],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "904da285202e438194813bab931deb2c",
+      "saved_to": "execution_outputs/workflows/calculate-12-3-20-5-a0e1f566/subtasks/s1.json"
+    },
+    "s2": {
+      "node_id": "s2",
+      "subtask": {
+        "id": "s2",
+        "description": "Calculate 20 minus 5. Return only the number.",
+        "task_type": "reasoning",
+        "output_name": "difference",
+        "output_type": "number",
+        "depends_on": [],
+        "complexity": 1,
+        "inputs": [],
+        "is_terminal": false,
+        "reach": 0.6667,
+        "is_bottleneck": true,
+        "dependency_impact": 0.7667,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 15,
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "calculate-12-3-20-5-a0e1f566-s2-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "15",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 1.1335573690012097,
+          "prompt_tokens": 266,
+          "completion_tokens": 14,
+          "total_tokens": 280,
+          "model_load_s": 0.107081475,
+          "server_total_s": 1.131898953,
+          "error": null,
+          "result_value": 15
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 266,
+          "known_sum": 266,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 14,
+          "known_sum": 14,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 280,
+          "known_sum": 280,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 1.1335573690012097,
+          "known_sum": 1.1335573690012097,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 1.1336975330486894
+      },
+      "request_id": "calculate-12-3-20-5-a0e1f566-s2",
+      "final_attempt_tier": "small",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested"
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Calculate 20 minus 5. Return only the number.",
+                "task_type": "reasoning",
+                "output_name": "difference",
+                "output_type": "number",
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 0.6667,
+                "is_bottleneck": true,
+                "dependency_impact": 0.7667,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 15,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "calculate-12-3-20-5-a0e1f566-s2-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "15",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 1.1335573690012097,
+                  "prompt_tokens": 266,
+                  "completion_tokens": 14,
+                  "total_tokens": 280,
+                  "model_load_s": 0.107081475,
+                  "server_total_s": 1.131898953,
+                  "error": null,
+                  "result_value": 15
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 266,
+                  "known_sum": 266,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 280,
+                  "known_sum": 280,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 1.1335573690012097,
+                  "known_sum": 1.1335573690012097,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            }
+          }
+        ],
+        "decisions": [],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "4e5b1842bb8f4699bc288e75b1f2dd79",
+      "saved_to": "execution_outputs/workflows/calculate-12-3-20-5-a0e1f566/subtasks/s2.json"
+    },
+    "s3": {
+      "node_id": "s3",
+      "subtask": {
+        "id": "s3",
+        "description": "Add the supplied inputs 'product' and 'difference'. Use their supplied values rather than recomputing the original expressions. Return only the number.",
+        "task_type": "reasoning",
+        "output_name": "answer",
+        "output_type": "number",
+        "depends_on": [
+          "s1",
+          "s2"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "product",
+            "type": "number",
+            "result": 36
+          },
+          {
+            "from_id": "s2",
+            "name": "difference",
+            "type": "number",
+            "result": 15
+          }
+        ],
+        "is_terminal": true,
+        "reach": 0.3333,
+        "is_bottleneck": true,
+        "dependency_impact": 0.5333,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 51,
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "calculate-12-3-20-5-a0e1f566-s3-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "51",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 1.0785986883565784,
+          "prompt_tokens": 335,
+          "completion_tokens": 14,
+          "total_tokens": 349,
+          "model_load_s": 0.098390462,
+          "server_total_s": 1.077163597,
+          "error": null,
+          "result_value": 51
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 335,
+          "known_sum": 335,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 14,
+          "known_sum": 14,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 349,
+          "known_sum": 349,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 1.0785986883565784,
+          "known_sum": 1.0785986883565784,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 1.0789204207248986
+      },
+      "request_id": "calculate-12-3-20-5-a0e1f566-s3",
+      "final_attempt_tier": "small",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested"
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s3",
+              "subtask": {
+                "id": "s3",
+                "description": "Add the supplied inputs 'product' and 'difference'. Use their supplied values rather than recomputing the original expressions. Return only the number.",
+                "task_type": "reasoning",
+                "output_name": "answer",
+                "output_type": "number",
+                "depends_on": [
+                  "s1",
+                  "s2"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "product",
+                    "type": "number",
+                    "result": 36
+                  },
+                  {
+                    "from_id": "s2",
+                    "name": "difference",
+                    "type": "number",
+                    "result": 15
+                  }
+                ],
+                "is_terminal": true,
+                "reach": 0.3333,
+                "is_bottleneck": true,
+                "dependency_impact": 0.5333,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 51,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "calculate-12-3-20-5-a0e1f566-s3-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "51",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 1.0785986883565784,
+                  "prompt_tokens": 335,
+                  "completion_tokens": 14,
+                  "total_tokens": 349,
+                  "model_load_s": 0.098390462,
+                  "server_total_s": 1.077163597,
+                  "error": null,
+                  "result_value": 51
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 335,
+                  "known_sum": 335,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 349,
+                  "known_sum": 349,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 1.0785986883565784,
+                  "known_sum": 1.0785986883565784,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            }
+          }
+        ],
+        "decisions": [],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "c521978c72fe4233af54b9202558e675",
+      "saved_to": "execution_outputs/workflows/calculate-12-3-20-5-a0e1f566/subtasks/s3.json"
+    }
+  },
+  "executions": [
+    {
+      "request_id": "calculate-12-3-20-5-a0e1f566-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "36",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 7.404835178051144,
+      "prompt_tokens": 485,
+      "completion_tokens": 17,
+      "total_tokens": 502,
+      "model_load_s": 4.893780676,
+      "server_total_s": 7.401779153,
+      "error": null,
+      "result_value": 36
+    },
+    {
+      "request_id": "calculate-12-3-20-5-a0e1f566-s2-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "15",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 1.1335573690012097,
+      "prompt_tokens": 266,
+      "completion_tokens": 14,
+      "total_tokens": 280,
+      "model_load_s": 0.107081475,
+      "server_total_s": 1.131898953,
+      "error": null,
+      "result_value": 15
+    },
+    {
+      "request_id": "calculate-12-3-20-5-a0e1f566-s3-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "51",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 1.0785986883565784,
+      "prompt_tokens": 335,
+      "completion_tokens": 14,
+      "total_tokens": 349,
+      "model_load_s": 0.098390462,
+      "server_total_s": 1.077163597,
+      "error": null,
+      "result_value": 51
+    }
+  ],
+  "accounting": {
+    "model_call_count": 3,
+    "prompt_tokens": {
+      "total": 1086,
+      "known_sum": 1086,
+      "calls_with_data": 3,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 45,
+      "known_sum": 45,
+      "calls_with_data": 3,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 1131,
+      "known_sum": 1131,
+      "calls_with_data": 3,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 9.616991235408932,
+      "known_sum": 9.616991235408932,
+      "calls_with_data": 3,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "workflow_wall_clock_s": 9.627616245299578
+  },
+  "final_answer_file": "execution_outputs/workflows/calculate-12-3-20-5-a0e1f566/final_answer.json",
+  "final_answer_save_error": null,
+  "log_id": "6fee92a197ff473da9e00c9c5a50a812",
+  "saved_to": "execution_outputs/workflows/calculate-12-3-20-5-a0e1f566/workflow_summary.json"
+}

@@ -1,0 +1,1671 @@
+{
+  "run_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b",
+  "query": "Janet's ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?",
+  "status": "succeeded",
+  "terminal_id": "s6",
+  "final_answer": "Janet earns $18 per day at the farmers' market.",
+  "needs_review": true,
+  "stopped_at": null,
+  "error": null,
+  "execution_order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ],
+  "initial_tiers": {
+    "s1": "small",
+    "s2": "small",
+    "s3": "small",
+    "s4": "medium",
+    "s5": "medium",
+    "s6": "small"
+  },
+  "outputs": {
+    "s1": 16,
+    "s2": 3,
+    "s3": 4,
+    "s4": 9,
+    "s5": 18,
+    "s6": "Janet earns $18 per day at the farmers' market."
+  },
+  "node_results": {
+    "s1": {
+      "node_id": "s1",
+      "subtask": {
+        "id": "s1",
+        "description": "Calculate the total number of eggs laid per day by Janet's ducks: 16 eggs.",
+        "task_type": "arithmetic",
+        "output_name": "total_eggs",
+        "output_type": "number",
+        "depends_on": [],
+        "complexity": 1,
+        "inputs": [],
+        "is_terminal": false,
+        "reach": 1.0,
+        "is_bottleneck": true,
+        "dependency_impact": 1.0,
+        "impact_level": "very_high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 16,
+      "confidence": 0.7,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s1-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "16",
+          "confidence": 0.7,
+          "status": "succeeded",
+          "latency_s": 7.932211454026401,
+          "prompt_tokens": 714,
+          "completion_tokens": 16,
+          "total_tokens": 730,
+          "model_load_s": 4.332778012,
+          "server_total_s": 7.92998208,
+          "error": null,
+          "result_value": 16
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 714,
+          "known_sum": 714,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 16,
+          "known_sum": 16,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 730,
+          "known_sum": 730,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 7.932211454026401,
+          "known_sum": 7.932211454026401,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 7.92998208,
+          "known_sum": 7.92998208,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 7.93251503596548
+      },
+      "supervision": null,
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s1",
+      "final_attempt_tier": "small",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested"
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the total number of eggs laid per day by Janet's ducks: 16 eggs.",
+                "task_type": "arithmetic",
+                "output_name": "total_eggs",
+                "output_type": "number",
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 16,
+              "confidence": 0.7,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s1-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "16",
+                  "confidence": 0.7,
+                  "status": "succeeded",
+                  "latency_s": 7.932211454026401,
+                  "prompt_tokens": 714,
+                  "completion_tokens": 16,
+                  "total_tokens": 730,
+                  "model_load_s": 4.332778012,
+                  "server_total_s": 7.92998208,
+                  "error": null,
+                  "result_value": 16
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 714,
+                  "known_sum": 714,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 16,
+                  "known_sum": 16,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 730,
+                  "known_sum": 730,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 7.932211454026401,
+                  "known_sum": 7.932211454026401,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 7.92998208,
+                  "known_sum": 7.92998208,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": null
+          }
+        ],
+        "decisions": [],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "ac7a4512c8f747d089fe550edc009b1f",
+      "saved_to": "execution_outputs/workflows/janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b/subtasks/s1.json"
+    },
+    "s2": {
+      "node_id": "s2",
+      "subtask": {
+        "id": "s2",
+        "description": "Calculate the number of eggs eaten for breakfast: 3 eggs.",
+        "task_type": "arithmetic",
+        "output_name": "eggs_eaten",
+        "output_type": "number",
+        "depends_on": [
+          "s1"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "total_eggs",
+            "type": "number",
+            "result": 16
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.6667,
+        "is_bottleneck": false,
+        "dependency_impact": 0.4667,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 3,
+      "confidence": 1.0,
+      "selected_model_tier": "medium",
+      "executions": [
+        {
+          "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s2-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": null,
+          "confidence": null,
+          "status": "failed",
+          "latency_s": 12.064070824999362,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "model_load_s": null,
+          "server_total_s": null,
+          "error": "ValueError: Model response was cut off at a generation length limit.",
+          "result_value": null
+        },
+        {
+          "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s2-2",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "3",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 13.208706973004155,
+          "prompt_tokens": 470,
+          "completion_tokens": 15,
+          "total_tokens": 485,
+          "model_load_s": 10.070087177,
+          "server_total_s": 13.207419281,
+          "error": null,
+          "result_value": 3
+        }
+      ],
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": null,
+          "known_sum": 470,
+          "calls_with_data": 1,
+          "calls_missing_data": 1,
+          "complete": false
+        },
+        "completion_tokens": {
+          "total": null,
+          "known_sum": 15,
+          "calls_with_data": 1,
+          "calls_missing_data": 1,
+          "complete": false
+        },
+        "total_tokens": {
+          "total": null,
+          "known_sum": 485,
+          "calls_with_data": 1,
+          "calls_missing_data": 1,
+          "complete": false
+        },
+        "latency_s": {
+          "total": 25.272777798003517,
+          "known_sum": 25.272777798003517,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": null,
+          "known_sum": 13.207419281,
+          "calls_with_data": 1,
+          "calls_missing_data": 1,
+          "complete": false
+        },
+        "executor_wall_clock_s": 25.27323840209283
+      },
+      "supervision": null,
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s2",
+      "final_attempt_tier": "medium",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested"
+      },
+      "escalation": {
+        "attempt_count": 2,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Calculate the number of eggs eaten for breakfast: 3 eggs.",
+                "task_type": "arithmetic",
+                "output_name": "eggs_eaten",
+                "output_type": "number",
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "total_eggs",
+                    "type": "number",
+                    "result": 16
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.6667,
+                "is_bottleneck": false,
+                "dependency_impact": 0.4667,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "failed",
+              "result": null,
+              "confidence": null,
+              "selected_model_tier": null,
+              "executions": [
+                {
+                  "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s2-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": null,
+                  "confidence": null,
+                  "status": "failed",
+                  "latency_s": 12.064070824999362,
+                  "prompt_tokens": null,
+                  "completion_tokens": null,
+                  "total_tokens": null,
+                  "model_load_s": null,
+                  "server_total_s": null,
+                  "error": "ValueError: Model response was cut off at a generation length limit.",
+                  "result_value": null
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": null,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 1,
+                  "complete": false
+                },
+                "completion_tokens": {
+                  "total": null,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 1,
+                  "complete": false
+                },
+                "total_tokens": {
+                  "total": null,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 1,
+                  "complete": false
+                },
+                "latency_s": {
+                  "total": 12.064070824999362,
+                  "known_sum": 12.064070824999362,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": null,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 1,
+                  "complete": false
+                }
+              }
+            },
+            "supervision": null
+          },
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Calculate the number of eggs eaten for breakfast: 3 eggs.",
+                "task_type": "arithmetic",
+                "output_name": "eggs_eaten",
+                "output_type": "number",
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "total_eggs",
+                    "type": "number",
+                    "result": 16
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.6667,
+                "is_bottleneck": false,
+                "dependency_impact": 0.4667,
+                "impact_level": "high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 3,
+              "confidence": 1.0,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s2-2",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "3",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 13.208706973004155,
+                  "prompt_tokens": 470,
+                  "completion_tokens": 15,
+                  "total_tokens": 485,
+                  "model_load_s": 10.070087177,
+                  "server_total_s": 13.207419281,
+                  "error": null,
+                  "result_value": 3
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 470,
+                  "known_sum": 470,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 15,
+                  "known_sum": 15,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 485,
+                  "known_sum": 485,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 13.208706973004155,
+                  "known_sum": 13.208706973004155,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 13.207419281,
+                  "known_sum": 13.207419281,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": null
+          }
+        ],
+        "decisions": [
+          {
+            "from_tier": "small",
+            "to_tier": "medium",
+            "reason": "execution_failure",
+            "confidence_source": "self_reported"
+          }
+        ],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "089f12acf0734e8095e182be12b3a057",
+      "saved_to": "execution_outputs/workflows/janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b/subtasks/s2.json"
+    },
+    "s3": {
+      "node_id": "s3",
+      "subtask": {
+        "id": "s3",
+        "description": "Calculate the number of eggs used for muffins: 4 eggs.",
+        "task_type": "arithmetic",
+        "output_name": "eggs_for_muffins",
+        "output_type": "number",
+        "depends_on": [
+          "s1"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "total_eggs",
+            "type": "number",
+            "result": 16
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.6667,
+        "is_bottleneck": false,
+        "dependency_impact": 0.4667,
+        "impact_level": "very_high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 4,
+      "confidence": 0.6,
+      "selected_model_tier": "medium",
+      "executions": [
+        {
+          "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s3-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "16",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 6.447342767962255,
+          "prompt_tokens": 794,
+          "completion_tokens": 14,
+          "total_tokens": 808,
+          "model_load_s": 2.442465303,
+          "server_total_s": 6.445844099,
+          "error": null,
+          "result_value": 16
+        },
+        {
+          "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s3-cross-check",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "4",
+          "confidence": 0.6,
+          "status": "succeeded",
+          "latency_s": 15.67903016495984,
+          "prompt_tokens": 1473,
+          "completion_tokens": 12,
+          "total_tokens": 1485,
+          "model_load_s": 3.444163357,
+          "server_total_s": 15.677561527,
+          "error": null,
+          "result_value": 4
+        }
+      ],
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 2267,
+          "known_sum": 2267,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 26,
+          "known_sum": 26,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 2293,
+          "known_sum": 2293,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 22.126372932922095,
+          "known_sum": 22.126372932922095,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 22.123405626,
+          "known_sum": 22.123405626,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 22.12680839910172
+      },
+      "supervision": null,
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s3",
+      "final_attempt_tier": "medium",
+      "cross_check": {
+        "performed": true,
+        "trigger_confidence_source": "self_reported",
+        "agreement": false,
+        "resolution": "used_higher_tier_unresolved_disagreement",
+        "original_tier": "small",
+        "check_tier": "medium",
+        "trigger_confidence": 1.0,
+        "comparison_method": "deterministic",
+        "comparison_error": null
+      },
+      "escalation": {
+        "attempt_count": 2,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s3",
+              "subtask": {
+                "id": "s3",
+                "description": "Calculate the number of eggs used for muffins: 4 eggs.",
+                "task_type": "arithmetic",
+                "output_name": "eggs_for_muffins",
+                "output_type": "number",
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "total_eggs",
+                    "type": "number",
+                    "result": 16
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.6667,
+                "is_bottleneck": false,
+                "dependency_impact": 0.4667,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 16,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s3-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "16",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 6.447342767962255,
+                  "prompt_tokens": 794,
+                  "completion_tokens": 14,
+                  "total_tokens": 808,
+                  "model_load_s": 2.442465303,
+                  "server_total_s": 6.445844099,
+                  "error": null,
+                  "result_value": 16
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 794,
+                  "known_sum": 794,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 808,
+                  "known_sum": 808,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 6.447342767962255,
+                  "known_sum": 6.447342767962255,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 6.445844099,
+                  "known_sum": 6.445844099,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": null
+          },
+          {
+            "purpose": "cross_check",
+            "outcome": {
+              "node_id": "s3",
+              "subtask": {
+                "id": "s3",
+                "description": "Calculate the number of eggs used for muffins: 4 eggs.",
+                "task_type": "arithmetic",
+                "output_name": "eggs_for_muffins",
+                "output_type": "number",
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "total_eggs",
+                    "type": "number",
+                    "result": 16
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.6667,
+                "is_bottleneck": false,
+                "dependency_impact": 0.4667,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 4,
+              "confidence": 0.6,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s3-cross-check",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "4",
+                  "confidence": 0.6,
+                  "status": "succeeded",
+                  "latency_s": 15.67903016495984,
+                  "prompt_tokens": 1473,
+                  "completion_tokens": 12,
+                  "total_tokens": 1485,
+                  "model_load_s": 3.444163357,
+                  "server_total_s": 15.677561527,
+                  "error": null,
+                  "result_value": 4
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 1473,
+                  "known_sum": 1473,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 12,
+                  "known_sum": 12,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 1485,
+                  "known_sum": 1485,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 15.67903016495984,
+                  "known_sum": 15.67903016495984,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 15.677561527,
+                  "known_sum": 15.677561527,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": null
+          }
+        ],
+        "decisions": [],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": true
+      },
+      "log_id": "c8685c3c85044a118c3d281df049eed3",
+      "saved_to": "execution_outputs/workflows/janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b/subtasks/s3.json"
+    },
+    "s4": {
+      "node_id": "s4",
+      "subtask": {
+        "id": "s4",
+        "description": "Calculate the number of eggs sold at the farmers' market: total_eggs - eggs_eaten - eggs_for_muffins.",
+        "task_type": "arithmetic",
+        "output_name": "eggs_sold",
+        "output_type": "number",
+        "depends_on": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "total_eggs",
+            "type": "number",
+            "result": 16
+          },
+          {
+            "from_id": "s2",
+            "name": "eggs_eaten",
+            "type": "number",
+            "result": 3
+          },
+          {
+            "from_id": "s3",
+            "name": "eggs_for_muffins",
+            "type": "number",
+            "result": 4
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.5,
+        "is_bottleneck": true,
+        "dependency_impact": 0.65,
+        "impact_level": "high"
+      },
+      "assigned_tier": "medium",
+      "status": "succeeded",
+      "result": 9,
+      "confidence": 0.99,
+      "selected_model_tier": "medium",
+      "executions": [
+        {
+          "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s4-1",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "9",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 2.3680907749803737,
+          "prompt_tokens": 473,
+          "completion_tokens": 16,
+          "total_tokens": 489,
+          "model_load_s": 0.097297506,
+          "server_total_s": 2.366503459,
+          "error": null,
+          "result_value": 9
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 473,
+          "known_sum": 473,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 16,
+          "known_sum": 16,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 489,
+          "known_sum": 489,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 2.3680907749803737,
+          "known_sum": 2.3680907749803737,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 2.366503459,
+          "known_sum": 2.366503459,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 2.3684935070341453
+      },
+      "supervision": null,
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s4",
+      "final_attempt_tier": "medium",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested"
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s4",
+              "subtask": {
+                "id": "s4",
+                "description": "Calculate the number of eggs sold at the farmers' market: total_eggs - eggs_eaten - eggs_for_muffins.",
+                "task_type": "arithmetic",
+                "output_name": "eggs_sold",
+                "output_type": "number",
+                "depends_on": [
+                  "s1",
+                  "s2",
+                  "s3"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "total_eggs",
+                    "type": "number",
+                    "result": 16
+                  },
+                  {
+                    "from_id": "s2",
+                    "name": "eggs_eaten",
+                    "type": "number",
+                    "result": 3
+                  },
+                  {
+                    "from_id": "s3",
+                    "name": "eggs_for_muffins",
+                    "type": "number",
+                    "result": 4
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.5,
+                "is_bottleneck": true,
+                "dependency_impact": 0.65,
+                "impact_level": "high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 9,
+              "confidence": 0.99,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s4-1",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "9",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 2.3680907749803737,
+                  "prompt_tokens": 473,
+                  "completion_tokens": 16,
+                  "total_tokens": 489,
+                  "model_load_s": 0.097297506,
+                  "server_total_s": 2.366503459,
+                  "error": null,
+                  "result_value": 9
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 473,
+                  "known_sum": 473,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 16,
+                  "known_sum": 16,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 489,
+                  "known_sum": 489,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 2.3680907749803737,
+                  "known_sum": 2.3680907749803737,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 2.366503459,
+                  "known_sum": 2.366503459,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": null
+          }
+        ],
+        "decisions": [],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "5e91a33483264b679116d083437c0018",
+      "saved_to": "execution_outputs/workflows/janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b/subtasks/s4.json"
+    },
+    "s5": {
+      "node_id": "s5",
+      "subtask": {
+        "id": "s5",
+        "description": "Calculate the daily earnings at the farmers' market: eggs_sold * $2 per egg.",
+        "task_type": "arithmetic",
+        "output_name": "daily_earnings",
+        "output_type": "number",
+        "depends_on": [
+          "s4"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s4",
+            "name": "eggs_sold",
+            "type": "number",
+            "result": 9
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.3333,
+        "is_bottleneck": true,
+        "dependency_impact": 0.5333,
+        "impact_level": "high"
+      },
+      "assigned_tier": "medium",
+      "status": "succeeded",
+      "result": 18,
+      "confidence": 1.0,
+      "selected_model_tier": "medium",
+      "executions": [
+        {
+          "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s5-1",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "18",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 2.226091741002165,
+          "prompt_tokens": 374,
+          "completion_tokens": 16,
+          "total_tokens": 390,
+          "model_load_s": 0.096272081,
+          "server_total_s": 2.224473024,
+          "error": null,
+          "result_value": 18
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 374,
+          "known_sum": 374,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 16,
+          "known_sum": 16,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 390,
+          "known_sum": 390,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 2.226091741002165,
+          "known_sum": 2.226091741002165,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 2.224473024,
+          "known_sum": 2.224473024,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 2.226440271944739
+      },
+      "supervision": null,
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s5",
+      "final_attempt_tier": "medium",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested"
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s5",
+              "subtask": {
+                "id": "s5",
+                "description": "Calculate the daily earnings at the farmers' market: eggs_sold * $2 per egg.",
+                "task_type": "arithmetic",
+                "output_name": "daily_earnings",
+                "output_type": "number",
+                "depends_on": [
+                  "s4"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s4",
+                    "name": "eggs_sold",
+                    "type": "number",
+                    "result": 9
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.3333,
+                "is_bottleneck": true,
+                "dependency_impact": 0.5333,
+                "impact_level": "high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 18,
+              "confidence": 1.0,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s5-1",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "18",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 2.226091741002165,
+                  "prompt_tokens": 374,
+                  "completion_tokens": 16,
+                  "total_tokens": 390,
+                  "model_load_s": 0.096272081,
+                  "server_total_s": 2.224473024,
+                  "error": null,
+                  "result_value": 18
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 374,
+                  "known_sum": 374,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 16,
+                  "known_sum": 16,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 390,
+                  "known_sum": 390,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 2.226091741002165,
+                  "known_sum": 2.226091741002165,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 2.224473024,
+                  "known_sum": 2.224473024,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": null
+          }
+        ],
+        "decisions": [],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "ec100ebf53d94bc6805b49ae0dbf5848",
+      "saved_to": "execution_outputs/workflows/janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b/subtasks/s5.json"
+    },
+    "s6": {
+      "node_id": "s6",
+      "subtask": {
+        "id": "s6",
+        "description": "Janet makes {daily_earnings} dollars every day at the farmers' market.",
+        "task_type": "extraction",
+        "output_name": "final_answer",
+        "output_type": "text",
+        "depends_on": [
+          "s5"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s5",
+            "name": "daily_earnings",
+            "type": "number",
+            "result": 18
+          }
+        ],
+        "is_terminal": true,
+        "reach": 0.1667,
+        "is_bottleneck": true,
+        "dependency_impact": 0.4167,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": "Janet earns $18 per day at the farmers' market.",
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s6-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "Janet earns $18 per day at the farmers' market.",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 3.9636326750041917,
+          "prompt_tokens": 355,
+          "completion_tokens": 27,
+          "total_tokens": 382,
+          "model_load_s": 2.503151418,
+          "server_total_s": 3.961871978,
+          "error": null,
+          "result_value": "Janet earns $18 per day at the farmers' market."
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 355,
+          "known_sum": 355,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 27,
+          "known_sum": 27,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 382,
+          "known_sum": 382,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 3.9636326750041917,
+          "known_sum": 3.9636326750041917,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 3.961871978,
+          "known_sum": 3.961871978,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 3.9639709920156747
+      },
+      "supervision": null,
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s6",
+      "final_attempt_tier": "small",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested"
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "outcome": {
+              "node_id": "s6",
+              "subtask": {
+                "id": "s6",
+                "description": "Janet makes {daily_earnings} dollars every day at the farmers' market.",
+                "task_type": "extraction",
+                "output_name": "final_answer",
+                "output_type": "text",
+                "depends_on": [
+                  "s5"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s5",
+                    "name": "daily_earnings",
+                    "type": "number",
+                    "result": 18
+                  }
+                ],
+                "is_terminal": true,
+                "reach": 0.1667,
+                "is_bottleneck": true,
+                "dependency_impact": 0.4167,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": "Janet earns $18 per day at the farmers' market.",
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s6-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "Janet earns $18 per day at the farmers' market.",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 3.9636326750041917,
+                  "prompt_tokens": 355,
+                  "completion_tokens": 27,
+                  "total_tokens": 382,
+                  "model_load_s": 2.503151418,
+                  "server_total_s": 3.961871978,
+                  "error": null,
+                  "result_value": "Janet earns $18 per day at the farmers' market."
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 355,
+                  "known_sum": 355,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 27,
+                  "known_sum": 27,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 382,
+                  "known_sum": 382,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 3.9636326750041917,
+                  "known_sum": 3.9636326750041917,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 3.961871978,
+                  "known_sum": 3.961871978,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": null
+          }
+        ],
+        "decisions": [],
+        "initial_supervisor_passed": null,
+        "initial_supervisor_confidence": null,
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "cd1ca8f2bfee44caa90f9cb92e2d3f1c",
+      "saved_to": "execution_outputs/workflows/janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b/subtasks/s6.json"
+    }
+  },
+  "executions": [
+    {
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "16",
+      "confidence": 0.7,
+      "status": "succeeded",
+      "latency_s": 7.932211454026401,
+      "prompt_tokens": 714,
+      "completion_tokens": 16,
+      "total_tokens": 730,
+      "model_load_s": 4.332778012,
+      "server_total_s": 7.92998208,
+      "error": null,
+      "result_value": 16
+    },
+    {
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s2-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": null,
+      "confidence": null,
+      "status": "failed",
+      "latency_s": 12.064070824999362,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "total_tokens": null,
+      "model_load_s": null,
+      "server_total_s": null,
+      "error": "ValueError: Model response was cut off at a generation length limit.",
+      "result_value": null
+    },
+    {
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s2-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "3",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 13.208706973004155,
+      "prompt_tokens": 470,
+      "completion_tokens": 15,
+      "total_tokens": 485,
+      "model_load_s": 10.070087177,
+      "server_total_s": 13.207419281,
+      "error": null,
+      "result_value": 3
+    },
+    {
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s3-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "16",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 6.447342767962255,
+      "prompt_tokens": 794,
+      "completion_tokens": 14,
+      "total_tokens": 808,
+      "model_load_s": 2.442465303,
+      "server_total_s": 6.445844099,
+      "error": null,
+      "result_value": 16
+    },
+    {
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s3-cross-check",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "4",
+      "confidence": 0.6,
+      "status": "succeeded",
+      "latency_s": 15.67903016495984,
+      "prompt_tokens": 1473,
+      "completion_tokens": 12,
+      "total_tokens": 1485,
+      "model_load_s": 3.444163357,
+      "server_total_s": 15.677561527,
+      "error": null,
+      "result_value": 4
+    },
+    {
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s4-1",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "9",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 2.3680907749803737,
+      "prompt_tokens": 473,
+      "completion_tokens": 16,
+      "total_tokens": 489,
+      "model_load_s": 0.097297506,
+      "server_total_s": 2.366503459,
+      "error": null,
+      "result_value": 9
+    },
+    {
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s5-1",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "18",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 2.226091741002165,
+      "prompt_tokens": 374,
+      "completion_tokens": 16,
+      "total_tokens": 390,
+      "model_load_s": 0.096272081,
+      "server_total_s": 2.224473024,
+      "error": null,
+      "result_value": 18
+    },
+    {
+      "request_id": "janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b-s6-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "Janet earns $18 per day at the farmers' market.",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 3.9636326750041917,
+      "prompt_tokens": 355,
+      "completion_tokens": 27,
+      "total_tokens": 382,
+      "model_load_s": 2.503151418,
+      "server_total_s": 3.961871978,
+      "error": null,
+      "result_value": "Janet earns $18 per day at the farmers' market."
+    }
+  ],
+  "accounting": {
+    "model_call_count": 8,
+    "prompt_tokens": {
+      "total": null,
+      "known_sum": 4653,
+      "calls_with_data": 7,
+      "calls_missing_data": 1,
+      "complete": false
+    },
+    "completion_tokens": {
+      "total": null,
+      "known_sum": 116,
+      "calls_with_data": 7,
+      "calls_missing_data": 1,
+      "complete": false
+    },
+    "total_tokens": {
+      "total": null,
+      "known_sum": 4769,
+      "calls_with_data": 7,
+      "calls_missing_data": 1,
+      "complete": false
+    },
+    "latency_s": {
+      "total": 63.88917737593874,
+      "known_sum": 63.88917737593874,
+      "calls_with_data": 8,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": null,
+      "known_sum": 51.813655448,
+      "calls_with_data": 7,
+      "calls_missing_data": 1,
+      "complete": false
+    },
+    "workflow_wall_clock_s": 63.913291892036796
+  },
+  "final_answer_file": "execution_outputs/workflows/janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b/final_answer.json",
+  "final_answer_save_error": null,
+  "log_id": "7f577da78a684ca7ad3d0727474da3b4",
+  "saved_to": "execution_outputs/workflows/janet-s-ducks-lay-16-eggs-per-day-she-eats-three-for-breakfast-every-m-52273c3b/workflow_summary.json"
+}
