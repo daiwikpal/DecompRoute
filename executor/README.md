@@ -5,7 +5,7 @@ DecompRoute executes a query after it has been decomposed into a directed acycli
 ## Folder layout
 
 ```text
-CS_6220_DecompRoute/
+DecompRoute/
 └── executor/
     ├── README.md
     ├── requirements.txt
