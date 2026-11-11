@@ -12,12 +12,16 @@ router/
     build_pool.py       step 1: download questions with gold answers, split fit/val/test
     decompose_pool.py   step 2: run the decomposer once on every pool query
     swap_runs.py        step 3: counterfactual swap runs -> per-subtask, per-tier labels
+    fit_bandit.py       step 5: tune reg on val, sweep lambda, offline evaluation
     executor.py         makeshift plan executor on Ollama (until the team executor lands)
     scoring.py          deterministic answer scorers (mc, numeric, math, qa)
     features.py         step 4: subtask features x, labels and per-tier costs for the bandit
-  src/router/           public package (shared with the offline pipeline):
+  src/router/           public package (`from router import Router`, `python -m router`):
     tiers.py            TIERS and MODEL_BY_TIER
     featurizer.py       Featurizer: subtask -> 67-d x (shared train/inference transform)
+    linucb.py           step 5: one ridge per tier (warm start + online updates)
+    routing.py          step 6: Router + Decision -> per-subtask tier decisions
+    __main__.py         routing-only CLI
   scripts/pace/
     decompose.sbatch    Slurm job: Ollama on one GPU + decompose_pool
     swap_runs.sbatch    Slurm job: Ollama serving the three tiers + swap_runs
@@ -206,3 +210,60 @@ Outputs in `data/features/`:
   training-time transform for inference.
 - `features.meta.json`: feature names, params_B, cost normalizer, PCA
   explained variance, split counts, input sha256s, git commit.
+
+## Step 5: fit the bandit (LinUCB warm start)
+
+```
+../.venv/bin/python -m warmstart.fit_bandit
+# options: --features data/features/features.npz --plans data/plans.jsonl --out data/bandit --seed 0
+```
+
+`router.linucb.LinUCB` keeps one ridge regression per tier over
+`x_aug = [x, 1.0]`; `fit` warm-starts every arm on the full-information swap
+labels (closed form), `update` is the online Sherman-Morrison step used at
+deployment. The decision rule is `argmax_k ucb_k(x) - lam * cost_k` where
+`cost_k` is the tier's *expected* cost (fit-split mean of C) — realized
+tokens are unknown at decision time.
+
+`fit_bandit` tunes `reg` on val Brier (ablations: prior / meta / embed /
+full), sweeps `lam`, and selects three operating points on val only:
+`max_acc`, `match_large` (cheapest within 0.01 of always-large), and
+`half_cost`. NOTE: reported "accuracy" is a per-subtask single-swap estimate
+(the label assumes all other subtasks on large), not end-to-end accuracy.
+
+Outputs in `data/bandit/`:
+
+- `linucb.npz`: the full model, tuned reg, fit on the fit split only.
+- `curve.csv`: `model, split, lam, accuracy, cost, frac_small/medium/large`.
+- `results.json`: reg tables, per-arm Brier/AUC, operating points, baselines
+  (always-tier, random, cost-matched random, oracle), the forced-large
+  variant (terminal + first subtasks pinned to large), input hash, commit.
+
+## Step 6: router component (callable per-subtask picker)
+
+`router.Router` wraps the trained `LinUCB` + `Featurizer` into a
+per-subtask model picker. It only *decides* — the executor runs the models:
+
+```python
+router = Router.load()                        # data/bandit + data/features, lam from results.json
+decisions = router.route_plan(plan)           # {sid: Decision(tier, model, p, utility, forced, x)}
+tier = router.route_subtask(query, subtask).tier  # lone subtask (needs reach/is_bottleneck/is_terminal on it)
+assign = router(plan)                         # {sid: tier} -> the executor's assign argument
+results = execute_plan(plan_dict, chat, assign, scorer)
+
+# online feedback: reward each routed subtask (supervisor verdict, or the
+# final-answer score broadcast to all of them), then persist the bandit
+router.update(decisions, rewards)             # rewards = {sid: 0.0|1.0}
+router.save("data/bandit/linucb.npz")
+```
+
+`plan` may be a decomposer `Plan`, a plain `{query, subtasks, terminal_id}`
+dict, or a plans.jsonl row. `Router.load(..., force_large={"terminal","first"})`
+pins terminal and/or no-dependency subtasks to large; `alpha=` enables UCB
+exploration for online use.
+
+Routing-only CLI:
+
+```
+HF_HOME=~/scratch/huggingface ../.venv/bin/python -m router --qid gsm8k-01380 [--force terminal,first] [--lam 0.15] [--json]
+```
