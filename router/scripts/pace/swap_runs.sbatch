@@ -14,7 +14,7 @@
 # Environment overrides:
 #   OLLAMA_DIR       Ollama install (bin/ollama), default ~/scratch/ollama
 #   OLLAMA_MODELS    model store, default $OLLAMA_DIR/models
-#   OLLAMA_{SMALL,MEDIUM,LARGE}_MODEL   tier models (see warmstart/executor.py)
+#   OLLAMA_{SMALL,MEDIUM,LARGE}_MODEL   tier models (see src/warmstart/executor.py)
 #   OLLAMA_NUM_PARALLEL   concurrent sequences per model, default 8
 #   SWAP_WORKERS     queries in flight, default 24
 #SBATCH -J dr-swaps

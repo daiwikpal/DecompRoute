@@ -30,12 +30,7 @@ import networkx as nx
 
 from .build_pool import last_boxed
 
-MODEL_BY_TIER = {
-    "small": os.getenv("OLLAMA_SMALL_MODEL", "qwen3:4b-q4_K_M"),
-    "medium": os.getenv("OLLAMA_MEDIUM_MODEL", "qwen3:14b-q4_K_M"),
-    "large": os.getenv("OLLAMA_LARGE_MODEL", "qwen3:32b-q4_K_M"),
-}
-TIERS = ("small", "medium", "large")  # cheapest first
+from router.tiers import MODEL_BY_TIER, TIERS  # noqa: F401  (canonical home; re-exported)
 
 SYSTEM_PROMPT = (
     "Solve the task below. If results of earlier steps are given, use them. "

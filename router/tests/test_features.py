@@ -5,14 +5,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from router import META_NAMES, Featurizer, subtask_text
 from warmstart.executor import MODEL_BY_TIER, TIERS
-from warmstart.features import (
-    Featurizer,
-    META_NAMES,
-    build,
-    params_b,
-    subtask_text,
-)
+from warmstart.features import build, params_b
 
 EMB_DIM = 16
 PCA_DIM = 8

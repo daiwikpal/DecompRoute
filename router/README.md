@@ -8,13 +8,16 @@ commands below from this folder.
 
 ```
 router/
-  warmstart/
+  src/warmstart/        offline pipeline (`python -m warmstart.<module>`):
     build_pool.py       step 1: download questions with gold answers, split fit/val/test
     decompose_pool.py   step 2: run the decomposer once on every pool query
     swap_runs.py        step 3: counterfactual swap runs -> per-subtask, per-tier labels
     executor.py         makeshift plan executor on Ollama (until the team executor lands)
     scoring.py          deterministic answer scorers (mc, numeric, math, qa)
     features.py         step 4: subtask features x, labels and per-tier costs for the bandit
+  src/router/           public package (shared with the offline pipeline):
+    tiers.py            TIERS and MODEL_BY_TIER
+    featurizer.py       Featurizer: subtask -> 67-d x (shared train/inference transform)
   scripts/pace/
     decompose.sbatch    Slurm job: Ollama on one GPU + decompose_pool
     swap_runs.sbatch    Slurm job: Ollama serving the three tiers + swap_runs
@@ -134,7 +137,7 @@ subtask on that tier (`labels[*][large] = q_ref`). Output: `data/swaps.jsonl`
 | medium | `qwen3:14b-q4_K_M` (`OLLAMA_MEDIUM_MODEL`) |
 | large | `qwen3:32b-q4_K_M` (`OLLAMA_LARGE_MODEL`) |
 
-The executor in `warmstart/executor.py` is a stand-in until the team's
+The executor in `src/warmstart/executor.py` is a stand-in until the team's
 executor lands:
 
 - **Subtask inputs:** a subtask sees its description, with `{output_name}`
@@ -147,7 +150,7 @@ executor lands:
 - **Cache:** all responses are cached in `data/swap_cache.sqlite`, so reruns
   and repeated prompts are free.
 
-Scorers (`warmstart/scoring.py`):
+Scorers (`src/warmstart/scoring.py`):
 
 - `mc`: option letter.
 - `numeric`: last number.

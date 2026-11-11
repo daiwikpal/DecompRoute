@@ -4,3 +4,5 @@
 -r router/requirements.txt
 # The router imports the decomposer package (warmstart/decompose_pool.py).
 -e ./decomposer
+# The public router package (src/router/) plus the warmstart offline tools.
+-e ./router
