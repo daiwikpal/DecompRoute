@@ -1,0 +1,11 @@
+[project]
+name = "decomproute-shared-context"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["shared_context"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "../decomposer", "../router/src", "../executor"]
+testpaths = ["tests"]
