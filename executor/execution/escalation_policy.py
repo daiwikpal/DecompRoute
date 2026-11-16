@@ -88,12 +88,16 @@ class ResolvedEscalationPolicy:
         model_call_count: int,
         elapsed_s: float,
         tier: str,
+        review_call_required: bool = True,
     ) -> tuple[bool, str | None]:
         if attempt_count >= self.max_attempts:
             return False, "max_attempts_reached"
         if elapsed_s >= self.max_wall_clock_s:
             return False, "wall_clock_budget_exhausted"
-        reserve = 4 if tier == "ensemble" else 1
+        # Candidate execution reserves one call, or up to four for ensemble
+        # (three candidates plus possible semantic grouping). Reserve one more
+        # when the Supervisor's semantic reviewer is enabled.
+        reserve = (4 if tier == "ensemble" else 1) + int(review_call_required)
         if model_call_count + reserve > self.max_model_calls:
             return False, "model_call_budget_exhausted"
         return True, None

@@ -61,13 +61,15 @@ TEMPERATURE = float(os.getenv("GENERATION_TEMPERATURE", "0.0"))
 MAX_TOKENS = int(os.getenv("GENERATION_MAX_TOKENS", "2048"))
 NUM_CTX = int(os.getenv("GENERATION_NUM_CTX", "8192"))
 
-# The semantic reviewer remains intentionally unconfigured. The supervisor
-# still runs its deterministic output-contract checks.
+# Reuse the Combiner's Qwen model for semantic review by default. Set
+# SUPERVISOR_MODEL explicitly only when a different reviewer model is desired.
+COMBINER_MODEL = os.getenv("COMBINER_MODEL", "qwen3:4b-instruct")
 SUPERVISOR_ENABLED = _env_bool("SUPERVISOR_ENABLED", True)
-SUPERVISOR_MODEL = os.getenv("SUPERVISOR_MODEL") or None
+SUPERVISOR_MODEL = os.getenv("SUPERVISOR_MODEL") or COMBINER_MODEL
+SUPERVISOR_MAX_TOKENS = _env_int("SUPERVISOR_MAX_TOKENS", 512)
 
-# Hard execution budgets. Ensemble preflight reserves up to three candidate
-# calls plus one semantic-grouping call.
+# Hard execution budgets. Preflight also reserves the semantic review call;
+# ensemble reserves three candidate calls, possible grouping, and review.
 MAX_EXECUTION_ATTEMPTS = _env_int("MAX_EXECUTION_ATTEMPTS", 6)
 MAX_MODEL_CALLS = _env_int("MAX_MODEL_CALLS", 12)
 MAX_EXECUTOR_WALL_CLOCK_S = _env_float("MAX_EXECUTOR_WALL_CLOCK_S", 900.0)
@@ -77,3 +79,5 @@ if MAX_EXECUTION_ATTEMPTS < 1:
     raise ValueError("MAX_EXECUTION_ATTEMPTS must be at least 1.")
 if MAX_MODEL_CALLS < 1:
     raise ValueError("MAX_MODEL_CALLS must be at least 1.")
+if SUPERVISOR_MAX_TOKENS < 1:
+    raise ValueError("SUPERVISOR_MAX_TOKENS must be at least 1.")

@@ -276,6 +276,7 @@ def execute_with_escalation(
             model_call_count=len(execution_logs),
             elapsed_s=time.perf_counter() - executor_started,
             tier=run_tier,
+            review_call_required=bool(getattr(active_supervisor, "enabled", True)),
         )
         if not can_start:
             budget_exhaustion_reason = reason
@@ -486,6 +487,7 @@ def execute_with_escalation(
             model_call_count=len(execution_logs),
             elapsed_s=time.perf_counter() - executor_started,
             tier=check_tier,
+            review_call_required=bool(getattr(active_supervisor, "enabled", True)),
         )
         if not can_start:
             budget_exhaustion_reason = reason

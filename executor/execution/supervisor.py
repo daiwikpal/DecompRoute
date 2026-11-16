@@ -1,8 +1,4 @@
-"""Supervisor interface, deterministic checks, and LLM reviewer placeholder.
-
-The semantic reviewer is deliberately not implemented yet. A configured
-reviewer can be injected later without changing escalation.py's contract.
-"""
+"""Supervisor interface, deterministic checks, and semantic reviewer routing."""
 
 from __future__ import annotations
 
@@ -11,6 +7,7 @@ import time
 from typing import Any
 
 from .config import SUPERVISOR_ENABLED, SUPERVISOR_MODEL
+from .reviewer import OllamaReviewer
 
 
 VALID_VERDICTS = {"pass", "fail", "uncertain", None}
@@ -18,7 +15,7 @@ VALID_REVIEW_STATUSES = {"completed", "not_configured", "skipped", "error"}
 
 
 class LLMReviewerPlaceholder:
-    """A safe no-op reviewer used until a semantic model is selected."""
+    """Explicit no-op reviewer for tests or runs that intentionally disable semantics."""
 
     model_name = SUPERVISOR_MODEL
 
@@ -184,7 +181,7 @@ class Supervisor:
         enabled: bool = SUPERVISOR_ENABLED,
     ) -> None:
         self.enabled = enabled
-        self.reviewer = reviewer if reviewer is not None else LLMReviewerPlaceholder()
+        self.reviewer = reviewer if reviewer is not None else OllamaReviewer()
 
     def review(
         self,
