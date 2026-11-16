@@ -19,6 +19,8 @@ def execute_workflow(
     *,
     output_dir="execution_outputs/workflows",
     stop_on_review=False,
+    supervisor=None,
+    escalation_policy=None,
 ):
     #normalize tire values.
     initial_tiers = {
@@ -139,7 +141,8 @@ def execute_workflow(
                 parent_outputs=parent_outputs,
                 model_tier=initial_tiers[node_id],
                 request_id=f"{run_id}-{node_id}",
-                #supervisor=supervisor,
+                supervisor=supervisor,
+                escalation_policy=escalation_policy,
                 output_dir=subtask_dir,
             )
         except Exception as exc:

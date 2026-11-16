@@ -19,11 +19,13 @@ DecompRoute/
     │   ├── config.py
     │   ├── ensemble.py
     │   ├── escalation.py
+    │   ├── escalation_policy.py
     │   ├── model_client.py
     │   ├── persistence.py
     │   ├── prompts.py
     │   ├── records.py
     │   ├── runner.py
+    │   ├── supervisor.py
     │   └── workflow_executor.py
     └── execution_outputs/
         └── workflows/
@@ -40,7 +42,7 @@ DecompRoute/
 | Path | Purpose |
 | --- | --- |
 | `executor.py` | Public entry point. Exports `execute_workflow`, `execute_node`, `execute_with_escalation`, and `call_model`. |
-| `execution/` | Executor package: workflow scheduling, prompt and input validation, Ollama calls, response parsing, escalation, ensemble voting, result comparison, usage accounting, and JSON persistence. |
+| `execution/` | Executor package: workflow scheduling, prompt and input validation, Ollama calls, response parsing, supervisor review, dynamic escalation policy, ensemble voting, result comparison, usage accounting, and JSON persistence. |
 | `Orchestration.ipynb` | End-to-end example. Loads a decomposition JSONL file, assigns starting tiers to subtasks, executes the workflow, and displays its status and final answer. Includes a commented branching arithmetic example. |
 | `00_PACE_environment_and_model_serving.ipynb` | PACE setup notebook. Checks the compute environment, configures a persistent Ollama model store, starts a local Ollama service, and pulls the configured models. |
 | `requirements.txt` | Python dependencies: the Ollama client, plus pandas and Hugging Face datasets for analysis workflows. |
@@ -66,10 +68,12 @@ Model tags can be changed with `OLLAMA_SMALL_MODEL`, `OLLAMA_MEDIUM_MODEL`, and 
 2. `execute_workflow` validates subtask IDs, dependencies, impact values, and starting routes, and checks the graph for cycles before making model calls.
 3. Subtasks run in topological order. Each subtask receives its description and only its declared direct-parent outputs. Input types are checked before the model is called.
 4. The assigned tier generates a structured JSON response with `result` and self-reported `confidence`. Supported result types are `number`, `text`, `label`, `code`, `list`, and `boolean`.
-5. Failed calls or low-confidence results can escalate through higher tiers. Confidence below `0.55` is considered low by default. For high-impact work, escalation can continue through `small` → `medium` → `large` → `ensemble`; low-impact work advances from small to medium. Very-high-impact results at or above `0.90` confidence receive a higher-tier cross-check when available.
-6. Once the terminal subtask succeeds, its result becomes the workflow final answer. The run summary includes node outputs, attempts, status, review flags, errors, call counts, token usage when available, and timings.
+5. The supervisor applies deterministic output-contract checks and, when configured, a semantic reviewer. The semantic reviewer is currently a placeholder: it returns `not_configured` and no verdict. It never reports an automatic pass. A candidate that requires semantic review but has no configured reviewer remains provisional and sets `needs_review`.
+6. The escalation policy is resolved from `impact_level` and optional per-node overrides. The starting tier assigned by the Router is never reduced. Default caps are `low: small → medium`, `high: up to large`, and `very_high: up to ensemble`. Low-confidence candidates can escalate; explicit supervisor rejection or uncertainty can also escalate. Transient connection/time-out failures get one same-tier retry rather than immediately consuming a larger model tier.
+7. Very-high-impact candidates at or above `0.90` candidate confidence can receive a higher-tier cross-check. Agreement is recorded as consistency evidence, not proof of correctness. Disagreement is not automatically resolved in favor of the larger model; the controller can request one follow-up tier, subject to budgets, and otherwise marks the candidate for review.
+8. Every node is subject to attempt, model-call, same-tier-retry, and wall-clock budgets. The run summary records the resolved policy, reviewer status/verdict, separate candidate and reviewer confidence values, escalation decisions, cross-checks, usage, and timings.
 
-Confidence comes from the model response unless a supervisor callback is supplied through the Python API. It is a model-reported estimate and can be compared with correctness on an evaluation set before relying on it for routing decisions.
+Model confidence is a self-reported estimate. Supervisor confidence is recorded separately and is never substituted for or averaged with candidate confidence.
 
 ## Setup
 
@@ -119,13 +123,15 @@ Set `INITIAL_TIERS` in the notebook to provide one starting route for every node
 You can also call the workflow from Python:
 
 ```python
-from executor import execute_workflow
+from executor import EscalationPolicy, Supervisor, execute_workflow
 
 workflow_result = execute_workflow(
     decomposition,
     initial_tiers,
     output_dir="execution_outputs/workflows",
     stop_on_review=False,
+    supervisor=Supervisor(),  # semantic reviewer is not configured yet
+    escalation_policy=EscalationPolicy(),
 )
 print(workflow_result["final_answer"])
 ```
@@ -147,7 +153,13 @@ Additional settings are defined in `execution/config.py`:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `LOW_CONFIDENCE_THRESHOLD` | `0.55` | Confidence below this value can trigger escalation. |
-| `HIGH_CONFIDENCE_THRESHOLD` | `0.90` | Very-high-impact results at or above this value can receive a cross-check. |
+| `HIGH_CONFIDENCE_THRESHOLD` | `0.90` | Very-high-impact candidates at or above this value can receive a cross-check. |
+| `SUPERVISOR_ENABLED` | `true` | Enables deterministic supervisor checks and the reviewer interface. |
+| `SUPERVISOR_MODEL` | unset | Reserved for the future semantic reviewer; no model is selected yet. |
+| `MAX_EXECUTION_ATTEMPTS` | `6` | Maximum candidate executions, including retries and cross-checks. |
+| `MAX_MODEL_CALLS` | `12` | Maximum recorded model calls; ensemble preflight reserves up to four. |
+| `MAX_EXECUTOR_WALL_CLOCK_S` | `900` | Maximum wall-clock budget for one node execution. |
+| `MAX_SAME_TIER_RETRIES` | `1` | Same-tier retries for transient or malformed-output failures. |
 
 Ollama responses are constrained to a JSON schema and checked against the requested result type. Per-call records include model tag, tier, latency, status, and token counts when provided by Ollama. Failed model calls and workflow errors are retained in the output records to support debugging.
 

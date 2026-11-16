@@ -1,7 +1,31 @@
-"""Model configuration and escalation thresholds."""
+"""Model configuration and bounded supervisor/escalation defaults."""
+
+from __future__ import annotations
 
 import math
 import os
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().casefold() in {"1", "true", "yes", "on"}
+
+
+def _env_float(name: str, default: float) -> float:
+    value = float(os.getenv(name, str(default)))
+    if not math.isfinite(value) or value < 0:
+        raise ValueError(f"{name} must be a finite, non-negative number.")
+    return value
+
+
+def _env_int(name: str, default: int) -> int:
+    value = int(os.getenv(name, str(default)))
+    if value < 0:
+        raise ValueError(f"{name} must be a non-negative integer.")
+    return value
+
 
 MODEL_BY_TIER = {
     "small": os.getenv("OLLAMA_SMALL_MODEL", "qwen3:4b-q4_K_M"),
@@ -16,7 +40,6 @@ TIER_WEIGHTS = {
 }
 
 LOW_CONFIDENCE_THRESHOLD = float(os.getenv("LOW_CONFIDENCE_THRESHOLD", "0.55"))
-
 HIGH_CONFIDENCE_THRESHOLD = float(os.getenv("HIGH_CONFIDENCE_THRESHOLD", "0.90"))
 
 if any(not math.isfinite(weight) or weight <= 0 for weight in TIER_WEIGHTS.values()):
@@ -24,16 +47,33 @@ if any(not math.isfinite(weight) or weight <= 0 for weight in TIER_WEIGHTS.value
 
 if not (0.0 <= LOW_CONFIDENCE_THRESHOLD < HIGH_CONFIDENCE_THRESHOLD <= 1.0):
     raise ValueError("Confidence thresholds must satisfy 0 <= low < high <= 1.")
-    
+
 # Tuple created for tier sequence during escalations.
 TIERS = ("small", "medium", "large")
+TIER_ORDER = (*TIERS, "ensemble")
 
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "127.0.0.1:11434")
 if not OLLAMA_HOST.startswith(("http://", "https://")):
     OLLAMA_HOST = f"http://{OLLAMA_HOST}"
 
-OLLAMA_TIMEOUT_S = float(os.getenv("OLLAMA_TIMEOUT_S", "300"))
-
+OLLAMA_TIMEOUT_S = _env_float("OLLAMA_TIMEOUT_S", 300.0)
 TEMPERATURE = float(os.getenv("GENERATION_TEMPERATURE", "0.0"))
 MAX_TOKENS = int(os.getenv("GENERATION_MAX_TOKENS", "2048"))
 NUM_CTX = int(os.getenv("GENERATION_NUM_CTX", "8192"))
+
+# The semantic reviewer remains intentionally unconfigured. The supervisor
+# still runs its deterministic output-contract checks.
+SUPERVISOR_ENABLED = _env_bool("SUPERVISOR_ENABLED", True)
+SUPERVISOR_MODEL = os.getenv("SUPERVISOR_MODEL") or None
+
+# Hard execution budgets. Ensemble preflight reserves up to three candidate
+# calls plus one semantic-grouping call.
+MAX_EXECUTION_ATTEMPTS = _env_int("MAX_EXECUTION_ATTEMPTS", 6)
+MAX_MODEL_CALLS = _env_int("MAX_MODEL_CALLS", 12)
+MAX_EXECUTOR_WALL_CLOCK_S = _env_float("MAX_EXECUTOR_WALL_CLOCK_S", 900.0)
+MAX_SAME_TIER_RETRIES = _env_int("MAX_SAME_TIER_RETRIES", 1)
+
+if MAX_EXECUTION_ATTEMPTS < 1:
+    raise ValueError("MAX_EXECUTION_ATTEMPTS must be at least 1.")
+if MAX_MODEL_CALLS < 1:
+    raise ValueError("MAX_MODEL_CALLS must be at least 1.")
