@@ -1,0 +1,485 @@
+{
+  "node_id": "s1",
+  "subtask": {
+    "id": "s1",
+    "description": "Frederick is 2 times older than Tyson. If Tyson is 20, how old is Frederick?",
+    "task_type": "arithmetic",
+    "output_name": "frederick_age",
+    "output_type": "number",
+    "result_schema": null,
+    "depends_on": [],
+    "complexity": 1,
+    "inputs": [],
+    "is_terminal": false,
+    "reach": 1.0,
+    "is_bottleneck": true,
+    "dependency_impact": 1.0,
+    "impact_level": "very_high"
+  },
+  "assigned_tier": "small",
+  "status": "succeeded",
+  "result": 40,
+  "confidence": 0.95,
+  "selected_model_tier": "small",
+  "executions": [
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "40",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 18.76543090096675,
+      "prompt_tokens": 364,
+      "completion_tokens": 17,
+      "total_tokens": 381,
+      "model_load_s": 17.037692056,
+      "server_total_s": 18.7639655,
+      "error": null,
+      "result_value": 40
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.95, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.\", \"issues\": []}",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 2.706267859088257,
+      "prompt_tokens": 777,
+      "completion_tokens": 69,
+      "total_tokens": 846,
+      "model_load_s": 1.990972248,
+      "server_total_s": 2.704787836,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-cross_check-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "40",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 5.934506052872166,
+      "prompt_tokens": 339,
+      "completion_tokens": 17,
+      "total_tokens": 356,
+      "model_load_s": 2.806897116,
+      "server_total_s": 5.933353609,
+      "error": null,
+      "result_value": 40
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-cross_check-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.\", \"issues\": []}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 19.26787532796152,
+      "prompt_tokens": 779,
+      "completion_tokens": 69,
+      "total_tokens": 848,
+      "model_load_s": 18.635471942,
+      "server_total_s": 19.266303711,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.99,
+        "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.",
+        "issues": []
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 4,
+    "prompt_tokens": {
+      "total": 2259,
+      "known_sum": 2259,
+      "calls_with_data": 4,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 172,
+      "known_sum": 172,
+      "calls_with_data": 4,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 2431,
+      "known_sum": 2431,
+      "calls_with_data": 4,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 46.67408014088869,
+      "known_sum": 46.67408014088869,
+      "calls_with_data": 4,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 46.668410656000006,
+      "known_sum": 46.668410656000006,
+      "calls_with_data": 4,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "executor_wall_clock_s": 46.68080192711204
+  },
+  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1",
+  "final_attempt_tier": "small",
+  "accepted": true,
+  "acceptance_reason": "supervisor_pass",
+  "needs_review": false,
+  "review_reasons": [],
+  "supervision": {
+    "review_status": "completed",
+    "verdict": "pass",
+    "passed": true,
+    "confidence": 0.95,
+    "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.",
+    "checks": {
+      "execution_succeeded": true,
+      "output_type_matches": true,
+      "confidence_valid": true,
+      "declared_dependencies_available": true
+    },
+    "issues": [],
+    "reviewer_model": "qwen3:4b-instruct",
+    "review_latency_s": 2.706267859088257,
+    "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-1-supervision",
+    "executions": [
+      {
+        "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-1-supervision-reviewer",
+        "tier": "reviewer",
+        "model": "qwen3:4b-instruct",
+        "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.95, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.\", \"issues\": []}",
+        "confidence": 0.95,
+        "status": "succeeded",
+        "latency_s": 2.706267859088257,
+        "prompt_tokens": 777,
+        "completion_tokens": 69,
+        "total_tokens": 846,
+        "model_load_s": 1.990972248,
+        "server_total_s": 2.704787836,
+        "error": null,
+        "result_value": {
+          "verdict": "pass",
+          "confidence": 0.95,
+          "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.",
+          "issues": []
+        }
+      }
+    ]
+  },
+  "candidate_confidence": 0.95,
+  "supervisor_confidence": 0.95,
+  "supervisor_verdict": "pass",
+  "effective_confidence": 0.95,
+  "effective_confidence_source": "candidate_self_reported",
+  "cross_check": {
+    "performed": true,
+    "trigger_confidence_source": "supervisor",
+    "agreement": true,
+    "resolution": "consistent_across_tiers",
+    "follow_up_performed": false,
+    "original_tier": "small",
+    "check_tier": "medium",
+    "trigger_confidence": 0.95,
+    "trigger_candidate_confidence": 0.95,
+    "trigger_supervisor_confidence": 0.95,
+    "comparison_method": "deterministic",
+    "comparison_error": null
+  },
+  "escalation": {
+    "attempt_count": 2,
+    "escalation_count": 0,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "purpose": "execution",
+        "tier": "small",
+        "outcome": {
+          "node_id": "s1",
+          "subtask": {
+            "id": "s1",
+            "description": "Frederick is 2 times older than Tyson. If Tyson is 20, how old is Frederick?",
+            "task_type": "arithmetic",
+            "output_name": "frederick_age",
+            "output_type": "number",
+            "result_schema": null,
+            "depends_on": [],
+            "complexity": 1,
+            "inputs": [],
+            "is_terminal": false,
+            "reach": 1.0,
+            "is_bottleneck": true,
+            "dependency_impact": 1.0,
+            "impact_level": "very_high"
+          },
+          "assigned_tier": "small",
+          "status": "succeeded",
+          "result": 40,
+          "confidence": 0.95,
+          "selected_model_tier": "small",
+          "executions": [
+            {
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-1",
+              "tier": "small",
+              "model": "qwen3:4b-q4_K_M",
+              "output_text": "40",
+              "confidence": 0.95,
+              "status": "succeeded",
+              "latency_s": 18.76543090096675,
+              "prompt_tokens": 364,
+              "completion_tokens": 17,
+              "total_tokens": 381,
+              "model_load_s": 17.037692056,
+              "server_total_s": 18.7639655,
+              "error": null,
+              "result_value": 40
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 364,
+              "known_sum": 364,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 17,
+              "known_sum": 17,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 381,
+              "known_sum": 381,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 18.76543090096675,
+              "known_sum": 18.76543090096675,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "server_total_s": {
+              "total": 18.7639655,
+              "known_sum": 18.7639655,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        },
+        "supervision": {
+          "review_status": "completed",
+          "verdict": "pass",
+          "passed": true,
+          "confidence": 0.95,
+          "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.",
+          "checks": {
+            "execution_succeeded": true,
+            "output_type_matches": true,
+            "confidence_valid": true,
+            "declared_dependencies_available": true
+          },
+          "issues": [],
+          "reviewer_model": "qwen3:4b-instruct",
+          "review_latency_s": 2.706267859088257,
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-1-supervision",
+          "executions": [
+            {
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-1-supervision-reviewer",
+              "tier": "reviewer",
+              "model": "qwen3:4b-instruct",
+              "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.95, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.\", \"issues\": []}",
+              "confidence": 0.95,
+              "status": "succeeded",
+              "latency_s": 2.706267859088257,
+              "prompt_tokens": 777,
+              "completion_tokens": 69,
+              "total_tokens": 846,
+              "model_load_s": 1.990972248,
+              "server_total_s": 2.704787836,
+              "error": null,
+              "result_value": {
+                "verdict": "pass",
+                "confidence": 0.95,
+                "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.",
+                "issues": []
+              }
+            }
+          ]
+        },
+        "decision": "ACCEPT",
+        "decision_reason": "supervisor_pass"
+      },
+      {
+        "purpose": "cross_check",
+        "tier": "medium",
+        "outcome": {
+          "node_id": "s1",
+          "subtask": {
+            "id": "s1",
+            "description": "Frederick is 2 times older than Tyson. If Tyson is 20, how old is Frederick?",
+            "task_type": "arithmetic",
+            "output_name": "frederick_age",
+            "output_type": "number",
+            "result_schema": null,
+            "depends_on": [],
+            "complexity": 1,
+            "inputs": [],
+            "is_terminal": false,
+            "reach": 1.0,
+            "is_bottleneck": true,
+            "dependency_impact": 1.0,
+            "impact_level": "very_high"
+          },
+          "assigned_tier": "medium",
+          "status": "succeeded",
+          "result": 40,
+          "confidence": 0.99,
+          "selected_model_tier": "medium",
+          "executions": [
+            {
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-cross_check-2",
+              "tier": "medium",
+              "model": "qwen3:14b-q4_K_M",
+              "output_text": "40",
+              "confidence": 0.99,
+              "status": "succeeded",
+              "latency_s": 5.934506052872166,
+              "prompt_tokens": 339,
+              "completion_tokens": 17,
+              "total_tokens": 356,
+              "model_load_s": 2.806897116,
+              "server_total_s": 5.933353609,
+              "error": null,
+              "result_value": 40
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 339,
+              "known_sum": 339,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 17,
+              "known_sum": 17,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 356,
+              "known_sum": 356,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 5.934506052872166,
+              "known_sum": 5.934506052872166,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "server_total_s": {
+              "total": 5.933353609,
+              "known_sum": 5.933353609,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        },
+        "supervision": {
+          "review_status": "completed",
+          "verdict": "pass",
+          "passed": true,
+          "confidence": 0.99,
+          "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.",
+          "checks": {
+            "execution_succeeded": true,
+            "output_type_matches": true,
+            "confidence_valid": true,
+            "declared_dependencies_available": true
+          },
+          "issues": [],
+          "reviewer_model": "qwen3:4b-instruct",
+          "review_latency_s": 19.26787532796152,
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-cross_check-2-supervision",
+          "executions": [
+            {
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f-s1-cross_check-2-supervision-reviewer",
+              "tier": "reviewer",
+              "model": "qwen3:4b-instruct",
+              "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.\", \"issues\": []}",
+              "confidence": 0.99,
+              "status": "succeeded",
+              "latency_s": 19.26787532796152,
+              "prompt_tokens": 779,
+              "completion_tokens": 69,
+              "total_tokens": 848,
+              "model_load_s": 18.635471942,
+              "server_total_s": 19.266303711,
+              "error": null,
+              "result_value": {
+                "verdict": "pass",
+                "confidence": 0.99,
+                "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 2 × 20 = 40. The arithmetic is valid and supported by the task.",
+                "issues": []
+              }
+            }
+          ]
+        },
+        "decision": null
+      }
+    ],
+    "decisions": [],
+    "termination_reason": "candidate_accepted",
+    "budget_exhaustion_reason": null,
+    "same_tier_retries": [],
+    "policy": {
+      "impact": "very_high",
+      "max_escalations": 3,
+      "max_tier": "ensemble",
+      "max_attempts": 6,
+      "max_model_calls": 12,
+      "max_wall_clock_s": 900.0,
+      "max_same_tier_retries": 1,
+      "review_every_success": true,
+      "cross_check": true,
+      "structural_priority": true,
+      "tier_ceiling_adjusted": false,
+      "source": "default"
+    },
+    "accepted_with_low_confidence": false,
+    "needs_review": false
+  },
+  "log_id": "a5185aed0f474f549db97caf7cc63067",
+  "saved_to": "executor/execution_outputs/workflows/kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-68473d3f/subtasks/s1.json"
+}

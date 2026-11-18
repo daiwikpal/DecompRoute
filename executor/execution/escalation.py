@@ -6,7 +6,9 @@ import re
 import time
 from pathlib import Path
 from typing import Any
+import asyncio
 
+from .combiner_adapter import generate_combiner_candidate
 from .accounting import summarize_executions
 from .agreement import compare_attempts
 from .config import HIGH_CONFIDENCE_THRESHOLD, LOW_CONFIDENCE_THRESHOLD, TIER_ORDER
@@ -149,12 +151,19 @@ def _acceptance_decision(
     confidence = result.get("confidence")
 
     if result.get("status") != "succeeded":
-        return "FAILURE", "execution_failed"
+        return "FAILURE", "execution_failed"  
+    if review_status == "error":
+        return "NEEDS_REVIEW", "supervisor_error"
     if verdict == "pass":
-        return "ACCEPT", "supervisor_pass"
+        supervisor_confidence = supervision.get("confidence")
+        if supervisor_confidence is None:
+            return "NEEDS_REVIEW", "supervisor_confidence_unknown"
+        if supervisor_confidence < LOW_CONFIDENCE_THRESHOLD:
+            return "ESCALATE", "low_supervisor_confidence"
+        return "ACCEPT", "supervisor_pass"  
     if verdict == "fail":
         return "ESCALATE", "supervisor_rejected_candidate"
-    if verdict == "uncertain" or review_status == "error":
+    if verdict == "uncertain":
         return "ESCALATE", "supervisor_uncertain"
 
     # A missing confidence remains unknown. It is not silently converted to 0.
@@ -169,7 +178,7 @@ def _acceptance_decision(
     if review_required and verdict is None:
         return "NEEDS_REVIEW", "semantic_verdict_missing"
 
-    return "ACCEPT", "confidence_sufficient_no_review_required"
+    return "ACCEPT", "candidate_confidence_sufficient"
 
 
 def _run_supervision(
@@ -202,6 +211,408 @@ def _run_supervision(
         request_id=request_id,
     )
     return review, True
+
+
+def _review_combiner_candidate(
+    *,
+    supervisor: Any,
+    policy: ResolvedEscalationPolicy,
+    node: dict,
+    parent_outputs: dict,
+    result: dict,
+    tier: str,
+    request_id: str,
+    executor_started: float,
+    execution_logs: list[dict],
+    decisions: list[dict],
+) -> tuple[dict, str | None]:
+    """Review one Combiner candidate, retrying reviewer errors once.
+
+    Mutates execution_logs and decisions.
+    Returns (final_review, budget_exhaustion_reason).
+
+    Review is mandatory for a successful Combiner candidate.
+    This helper never regenerates the candidate or escalates its tier.
+    """
+
+    if result.get("status") != "succeeded":
+        return (
+            _skipped_supervision(
+                request_id,
+                "Semantic review is skipped because Combiner execution failed.",
+            ),
+            None,
+        )
+
+    if not bool(getattr(supervisor, "enabled", True)):
+        decisions.append({
+            "action": "COMBINER_REVIEW_UNAVAILABLE",
+            "tier": tier,
+            "reason": "supervisor_disabled",
+        })
+
+        return (
+            _skipped_supervision(
+                request_id,
+                "Combiner output requires semantic review, "
+                "but the supervisor is disabled.",
+            ),
+            None,
+        )
+
+    def blocked_reason() -> str | None:
+        if len(execution_logs) + 1 > policy.max_model_calls:
+            return "model_call_budget_exhausted"
+
+        if (
+            time.perf_counter() - executor_started
+            >= policy.max_wall_clock_s
+        ):
+            return "wall_clock_budget_exhausted"
+
+        return None
+
+    # Initial review, followed by at most one reviewer-only retry.
+    for review_index in range(2):
+        reason = blocked_reason()
+
+        if reason is not None:
+            decisions.append({
+                "action": (
+                    "COMBINER_REVIEW_BLOCKED"
+                    if review_index == 0
+                    else "REVIEWER_RETRY_BLOCKED"
+                ),
+                "tier": tier,
+                "reason": reason,
+                "candidate_request_id": result.get("request_id"),
+            })
+
+            if review_index == 0:
+                return (
+                    _skipped_supervision(
+                        request_id,
+                        "Required Combiner review was blocked "
+                        f"by the resource budget: {reason}.",
+                    ),
+                    reason,
+                )
+
+            # Preserve the initial errored review when retry is blocked.
+            return review, reason
+
+        if review_index == 1:
+            decisions.append({
+                "action": "RETRY_REVIEWER",
+                "tier": tier,
+                "reason": "reviewer_error",
+                "retry_number": 1,
+                "candidate_request_id": result.get("request_id"),
+            })
+
+        review_request_id = (
+            request_id
+            if review_index == 0
+            else f"{request_id}-retry-1"
+        )
+
+        review = _invoke_supervisor(
+            supervisor,
+            node=node,
+            parent_outputs=parent_outputs,
+            result=result,
+            tier=tier,
+            request_id=review_request_id,
+        )
+
+        execution_logs.extend(review.get("executions", []))
+
+        if review.get("review_status") != "error":
+            return review, None
+
+    return review, None
+
+
+def execute_combiner_node(
+    *,
+    node: dict,
+    parent_outputs: dict,
+    parent_results: dict,
+    original_query: str,
+    model_tier: str,
+    request_id: str,
+    supervisor: Any | None = None,
+    escalation_policy: EscalationPolicy | None = None,
+    output_dir: str | Path | None = "execution_outputs",
+) -> dict:
+    """Generate and review one Combiner candidate without tier escalation."""
+
+    # This wrapper is for the current synchronous orchestration.
+    # Refuse nested event-loop execution before starting any model call.
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        pass
+    else:
+        raise RuntimeError(
+            "execute_combiner_node() requires a synchronous caller. "
+            "An async workflow needs an async integration instead."
+        )
+
+    started = time.perf_counter()
+
+    if node.get("impact_level") not in {"low", "high", "very_high"}:
+        raise ValueError("Combiner node has an invalid impact_level.")
+
+    if model_tier not in TIER_ORDER:
+        raise ValueError(f"Unknown tier {model_tier!r}")
+
+    policy_resolver = escalation_policy or EscalationPolicy()
+    policy = policy_resolver.resolve(node, model_tier)
+    active_supervisor = (
+        supervisor if supervisor is not None else Supervisor()
+    )
+
+    execution_logs: list[dict] = []
+    decisions: list[dict] = []
+    attempts: list[dict] = []
+    budget_reason = None
+    accounting_incomplete = False
+    attempt_count = 0
+
+    result = {
+        "node_id": node["id"],
+        "subtask": node,
+        "request_id": request_id,
+        "execution_route": "combiner",
+        "status": "failed",
+        "result": None,
+        "confidence": None,
+        "candidate_confidence": None,
+        "effective_confidence": None,
+        "effective_confidence_source": "unknown",
+        "combination_confidence": None,
+        "combination_confidence_reason": None,
+        "parent_confidences": [],
+        "parent_review_task_ids": [],
+        "executions": [],
+        "error": None,
+    }
+
+    # One synthesis call plus one mandatory semantic-review call.
+    # The optional reviewer retry is checked immediately before it runs.
+    if policy.max_attempts < 1:
+        budget_reason = "max_attempts_reached"
+    elif time.perf_counter() - started >= policy.max_wall_clock_s:
+        budget_reason = "wall_clock_budget_exhausted"
+    elif policy.max_model_calls < 2:
+        budget_reason = "model_call_budget_exhausted"
+
+    if budget_reason is not None:
+        result["error"] = budget_reason
+        decisions.append({
+            "action": "COMBINER_EXECUTION_BLOCKED",
+            "tier": model_tier,
+            "reason": budget_reason,
+        })
+    else:
+        attempt_count = 1
+
+        decisions.append({
+            "action": "RUN_COMBINER",
+            "tier": model_tier,
+            "reason": "multi_parent_synthesis",
+        })
+
+        try:
+            result = asyncio.run(
+                generate_combiner_candidate(
+                    node=node,
+                    parent_results=parent_results,
+                    original_query=original_query,
+                    request_id=request_id,
+                )
+            )
+            execution_logs.extend(result["executions"])
+
+        except Exception as exc:
+            # A transport failure may occur after server-side generation.
+            # Do not claim that missing records prove zero calls occurred.
+            accounting_incomplete = True
+            result["error"] = f"{type(exc).__name__}: {exc}"
+
+            decisions.append({
+                "action": "COMBINER_CALL_FAILED",
+                "tier": model_tier,
+                "reason": "combiner_call_or_response_error",
+                "accounting_incomplete": True,
+            })
+
+    if result.get("status") == "succeeded":
+        review, review_budget_reason = _review_combiner_candidate(
+            supervisor=active_supervisor,
+            policy=policy,
+            node=node,
+            parent_outputs=parent_outputs,
+            result=result,
+            tier=model_tier,
+            request_id=f"{request_id}-supervision",
+            executor_started=started,
+            execution_logs=execution_logs,
+            decisions=decisions,
+        )
+
+        if review_budget_reason is not None:
+            budget_reason = review_budget_reason
+
+        review_required = True
+
+    else:
+        review = _skipped_supervision(
+            f"{request_id}-supervision",
+            "No successful Combiner candidate is available for review.",
+        )
+        review_required = False
+
+    action, acceptance_reason = _acceptance_decision(
+        result=result,
+        supervision=review,
+        review_required=review_required,
+    )
+
+    # No generation retry or tier escalation in the initial Combiner path.
+    if action == "ESCALATE":
+        decisions.append({
+            "action": "COMBINER_ESCALATION_NOT_IMPLEMENTED",
+            "tier": model_tier,
+            "reason": acceptance_reason,
+        })
+
+    accepted = action == "ACCEPT"
+
+    parent_review_ids = list(
+        result.get("parent_review_task_ids") or []
+    )
+
+    # Also preserve partial/failed/unexecuted input accounting.
+    combined = result.get("combiner") or {}
+    incomplete_parent_ids = list(dict.fromkeys([
+        *(combined.get("partial_task_ids") or []),
+        *(combined.get("failed_task_ids") or []),
+        *(combined.get("unexecuted_task_ids") or []),
+    ]))
+
+    review_reasons = []
+
+    if not accepted:
+        review_reasons.append(acceptance_reason)
+
+    if budget_reason is not None:
+        review_reasons.append(budget_reason)
+
+    if parent_review_ids:
+        review_reasons.append("parent_results_require_review")
+
+    if incomplete_parent_ids:
+        review_reasons.append("incomplete_parent_results")
+
+    if accounting_incomplete:
+        review_reasons.append("combiner_accounting_incomplete")
+
+    review_reasons = list(dict.fromkeys(review_reasons))
+    needs_review = bool(review_reasons)
+
+    if budget_reason is not None:
+        termination_reason = "resource_budget_exhausted"
+    elif result.get("status") != "succeeded":
+        termination_reason = "combiner_execution_failed"
+    elif accepted:
+        termination_reason = "combiner_candidate_accepted"
+    else:
+        termination_reason = acceptance_reason
+
+    if attempt_count:
+        attempts.append({
+            "purpose": "combiner_synthesis",
+            "tier": model_tier,
+            "execution_route": "combiner",
+            "status": result.get("status"),
+            "decision": action,
+            "decision_reason": acceptance_reason,
+            "supervision": review,
+        })
+
+    accounting = summarize_executions(execution_logs)
+    accounting["executor_wall_clock_s"] = (
+        time.perf_counter() - started
+    )
+    accounting["complete"] = not accounting_incomplete
+    accounting["known_model_call_count"] = len(execution_logs)
+
+    if accounting_incomplete:
+        accounting["model_call_count"] = None
+
+        # Known records remain available, but aggregate totals are unknown.
+        for field in (
+            "prompt_tokens",
+            "completion_tokens",
+            "total_tokens",
+            "latency_s",
+            "server_total_s",
+        ):
+            accounting[field]["total"] = None
+            accounting[field]["complete"] = False
+
+    result.update({
+        "request_id": request_id,
+        "assigned_tier": model_tier,
+        "final_attempt_tier": model_tier,
+        "execution_route": "combiner",
+        "accepted": accepted,
+        "acceptance_reason": acceptance_reason,
+        "needs_review": needs_review,
+        "review_reasons": review_reasons,
+        "supervision": review,
+        "supervisor_confidence": review.get("confidence"),
+        "supervisor_verdict": review.get("verdict"),
+        "executions": execution_logs,
+        "accounting_incomplete": accounting_incomplete,
+        "accounting": accounting,
+        "incomplete_parent_task_ids": incomplete_parent_ids,
+        "cross_check": {
+            "performed": False,
+            "resolution": "not_requested",
+            "follow_up_performed": False,
+        },
+        "escalation": {
+            "attempt_count": attempt_count,
+            "escalation_count": 0,
+            "fallback_used": False,
+            "fallback_reason": None,
+            "attempts": attempts,
+            "decisions": decisions,
+            "termination_reason": termination_reason,
+            "budget_exhaustion_reason": budget_reason,
+            "same_tier_retries": [],
+            "accepted_with_low_confidence": False,
+            "needs_review": needs_review,
+        },
+    })
+
+    if output_dir is not None:
+        node_filename = re.sub(
+            r"[^A-Za-z0-9_.-]+",
+            "_",
+            str(node["id"]),
+        )
+        save_execution_log(
+            result,
+            output_dir,
+            request_id,
+            filename=f"{node_filename}.json",
+        )
+
+    return result
 
 
 def _candidate_snapshot(
@@ -282,7 +693,11 @@ def execute_with_escalation(
             budget_exhaustion_reason = reason
             return None, None, False
 
-        attempt_id = f"{base_id}-{len(attempts) + 1}"
+        attempt_id = (
+            f"{base_id}-{len(attempts) + 1}"
+            if purpose == "execution"
+            else f"{base_id}-{purpose}-{len(attempts) + 1}"
+        )
         outcome = execute_node(
             node,
             parent_outputs,
@@ -292,7 +707,7 @@ def execute_with_escalation(
             candidate_cache=candidate_cache,
         )
         execution_logs.extend(outcome.get("executions", []))
-        review, review_required = (None, False)
+        
         if outcome.get("status") == "succeeded":
             review, review_required = _run_supervision(
                 supervisor=active_supervisor,
@@ -304,12 +719,51 @@ def execute_with_escalation(
                 request_id=f"{attempt_id}-supervision",
             )
             execution_logs.extend(review.get("executions", []))
+            
+            # Retry a failed review once without regenerating the candidate.
+            if review.get("review_status") == "error":
+                retry_blocked_reason = None
+
+                if len(execution_logs) + 1 > policy.max_model_calls:
+                    retry_blocked_reason = "model_call_budget_exhausted"
+                elif (
+                    time.perf_counter() - executor_started
+                    >= policy.max_wall_clock_s
+                ):
+                    retry_blocked_reason = "wall_clock_budget_exhausted"
+
+                if retry_blocked_reason is not None:
+                    budget_exhaustion_reason = retry_blocked_reason
+                    decisions.append({
+                        "action": "REVIEWER_RETRY_BLOCKED",
+                        "tier": run_tier,
+                        "reason": retry_blocked_reason,
+                        "candidate_request_id": attempt_id,
+                    })
+                else:
+                    decisions.append({
+                        "action": "RETRY_REVIEWER",
+                        "tier": run_tier,
+                        "reason": "reviewer_error",
+                        "retry_number": 1,
+                        "candidate_request_id": attempt_id,
+                    })
+                    review = _invoke_supervisor(
+                        active_supervisor,
+                        node=node,
+                        parent_outputs=parent_outputs,
+                        result=outcome,
+                        tier=run_tier,
+                        request_id=f"{attempt_id}-supervision-retry-1",
+                    )
+                    execution_logs.extend(review.get("executions", []))
+            
         else:
             review = _skipped_supervision(
                 f"{attempt_id}-supervision",
                 "Semantic review is skipped when model execution fails.",
             )
-
+            review_required = False
         attempts.append(
             _attempt_record(
                 purpose=purpose,
@@ -421,8 +875,6 @@ def execute_with_escalation(
     fallback_used = False
     if accepted_candidate is not None:
         retained = accepted_candidate
-        if last_candidate is not None and last_candidate["attempt_number"] > accepted_candidate["attempt_number"]:
-            fallback_used = True
     elif last_candidate is not None:
         retained = last_candidate
         fallback_used = bool(attempts and attempts[-1]["outcome"].get("status") != "succeeded")
@@ -471,68 +923,43 @@ def execute_with_escalation(
     }
 
     candidate_confidence = final_result.get("confidence")
+    supervisor_confidence = retained_supervision.get("confidence")
+    supervisor_verdict = retained_supervision.get("verdict")
+    review_status = retained_supervision.get("review_status")
+    
+    if review_status == "completed" and supervisor_verdict == "pass":
+        trigger_confidence = supervisor_confidence
+        trigger_confidence_source = "supervisor"
+    elif (
+        not retained_review_required
+        and review_status in {"skipped", "not_configured"}
+        and supervisor_verdict is None
+    ):
+        trigger_confidence = candidate_confidence
+        trigger_confidence_source = "candidate_self_reported"
+    else:
+        trigger_confidence = None
+        trigger_confidence_source = None
+    
     cross_check_allowed = (
         policy.cross_check
         and final_result.get("status") == "succeeded"
-        and candidate_confidence is not None
-        and candidate_confidence >= HIGH_CONFIDENCE_THRESHOLD
+        and trigger_confidence is not None
+        and trigger_confidence >= HIGH_CONFIDENCE_THRESHOLD
         and retained_tier != "ensemble"
-        and retained_supervision.get("verdict") not in {"fail", "uncertain"}
+        and supervisor_verdict not in {"fail", "uncertain"}
     )
 
-    def run_cross_check(check_tier: str, purpose: str) -> tuple[dict | None, dict | None, bool]:
-        nonlocal budget_exhaustion_reason
-        can_start, reason = policy.can_start(
-            attempt_count=len(attempts),
-            model_call_count=len(execution_logs),
-            elapsed_s=time.perf_counter() - executor_started,
-            tier=check_tier,
-            review_call_required=bool(getattr(active_supervisor, "enabled", True)),
-        )
-        if not can_start:
-            budget_exhaustion_reason = reason
-            return None, None, False
-
-        check_id = f"{base_id}-{purpose}-{len(attempts) + 1}"
-        checked = execute_node(
-            node,
-            parent_outputs,
-            check_tier,
-            request_id=check_id,
-            save=False,
-            candidate_cache=candidate_cache,
-        )
-        execution_logs.extend(checked.get("executions", []))
-        if checked.get("status") == "succeeded":
-            checked_review, checked_review_required = _run_supervision(
-                supervisor=active_supervisor,
-                policy=policy,
-                node=node,
-                parent_outputs=parent_outputs,
-                result=checked,
-                tier=check_tier,
-                request_id=f"{check_id}-supervision",
-            )
-            execution_logs.extend(checked_review.get("executions", []))
-        else:
-            checked_review = _skipped_supervision(
-                f"{check_id}-supervision",
-                "Semantic review is skipped when model execution fails.",
-            )
-            checked_review_required = False
-        attempts.append(
-            _attempt_record(
-                purpose=purpose,
-                outcome=checked,
-                supervision=checked_review,
-                tier=check_tier,
-            )
-        )
-        return checked, checked_review, checked_review_required
-
-    if cross_check_allowed:
-        check_tier = TIER_ORDER[TIER_ORDER.index(retained_tier) + 1]
-        check_result, check_supervision, check_review_required = run_cross_check(
+    check_tier = (
+        _next_tier(policy, retained_tier, escalation_count)
+        if cross_check_allowed
+        else None
+    )
+    
+    if cross_check_allowed and check_tier is None:
+        cross_check["resolution"] = "not_run_policy_limit"
+    elif cross_check_allowed:
+        check_result, check_supervision, check_review_required = run_candidate(
             check_tier,
             "cross_check",
         )
@@ -546,14 +973,32 @@ def execute_with_escalation(
                 "performed": True,
                 "original_tier": retained_tier,
                 "check_tier": check_tier,
+                "trigger_confidence": trigger_confidence,
+                "trigger_confidence_source": trigger_confidence_source,
                 "trigger_candidate_confidence": candidate_confidence,
-                "trigger_confidence_source": "candidate_self_reported",
+                "trigger_supervisor_confidence": supervisor_confidence,
             })
 
+            check_action, check_reason = _acceptance_decision(
+                result=check_result,
+                supervision=check_supervision,
+                review_required=check_review_required,
+            )
+
+            check_eligible = (
+                check_result.get("status") == "succeeded"
+                and check_supervision.get("review_status")
+                in {"completed", "skipped", "not_configured"}
+                and check_supervision.get("verdict")
+                not in {"fail", "uncertain"}
+                and check_action == "ACCEPT"
+            )
+            
             if check_result.get("status") != "succeeded":
                 cross_check["resolution"] = "unresolved_check_execution_failed"
-            elif check_supervision.get("verdict") in {"fail", "uncertain"}:
+            elif not check_eligible:
                 cross_check["resolution"] = "unresolved_check_supervision_concern"
+                cross_check["check_acceptance_reason"] = check_reason
             else:
                 comparison = compare_attempts(
                     final_result,
@@ -572,7 +1017,10 @@ def execute_with_escalation(
 
                 if comparison["agreement"] is True:
                     cross_check["resolution"] = "consistent_across_tiers"
-                elif check_supervision.get("verdict") == "pass":
+                elif (
+                    check_supervision.get("review_status") == "completed"
+                    and check_supervision.get("verdict") == "pass"
+                ):
                     # An explicit semantic pass can approve this candidate;
                     # model tier alone never determines which answer is correct.
                     retained = _candidate_snapshot(
@@ -595,7 +1043,7 @@ def execute_with_escalation(
                     # it cannot overrule an earlier candidate by rank alone.
                     followup_tier = _next_tier(policy, check_tier, escalation_count)
                     if followup_tier is not None:
-                        followup_result, followup_supervision, followup_review_required = run_cross_check(
+                        followup_result, followup_supervision, followup_review_required = run_candidate(
                             followup_tier,
                             "cross_check_follow_up",
                         )
@@ -607,7 +1055,33 @@ def execute_with_escalation(
                                 "to_tier": followup_tier,
                                 "reason": "cross_tier_disagreement",
                             })
-                            if followup_result.get("status") == "succeeded":
+                                    
+                            followup_action, followup_reason = (
+                                _acceptance_decision(
+                                    result=followup_result,
+                                    supervision=followup_supervision,
+                                    review_required=followup_review_required,
+                                )
+                            )
+
+                            followup_eligible = (
+                                followup_result.get("status") == "succeeded"
+                                and followup_supervision.get("review_status")
+                                in {"completed", "skipped", "not_configured"}
+                                and followup_supervision.get("verdict")
+                                not in {"fail", "uncertain"}
+                                and followup_action == "ACCEPT"
+                            )
+
+                            if not followup_eligible:
+                                cross_check["resolution"] = (
+                                    "unresolved_after_follow_up"
+                                )
+                                cross_check["follow_up_acceptance_reason"] = (
+                                    followup_reason
+                                )
+
+                            else:
                                 followup_comparison = compare_attempts(
                                     final_result,
                                     followup_result,
@@ -630,7 +1104,10 @@ def execute_with_escalation(
                                 if check_followup_comparison["execution"] is not None:
                                     execution_logs.append(check_followup_comparison["execution"])
 
-                                if followup_supervision.get("verdict") == "pass":
+                                if (
+                                    followup_supervision.get("review_status") == "completed"
+                                    and followup_supervision.get("verdict") == "pass"
+                                ):
                                     final_result = followup_result.copy()
                                     retained_supervision = followup_supervision
                                     retained_tier = followup_tier
@@ -653,6 +1130,8 @@ def execute_with_escalation(
                                     cross_check["resolution"] = "unresolved_after_follow_up"
                         else:
                             cross_check["follow_up_budget_reason"] = budget_exhaustion_reason
+                    else:
+                        cross_check["resolution"] = "unresolved_follow_up_policy_limit"
                 else:
                     cross_check["resolution"] = "unresolved_comparison_failed"
 
@@ -673,45 +1152,54 @@ def execute_with_escalation(
         or (retained_review_required and final_supervisor_verdict is None)
     )
     cross_check_unresolved = (
-        cross_check["performed"]
-        and cross_check["resolution"] in {
+        cross_check["resolution"] in {
+            "not_run_policy_limit",
+            "not_run_budget_exhausted",
             "unresolved_check_execution_failed",
             "unresolved_check_supervision_concern",
             "unresolved_disagreement",
             "unresolved_after_follow_up",
+            "unresolved_follow_up_policy_limit",
             "higher_tiers_agree_but_original_disagrees",
             "unresolved_comparison_failed",
         }
     )
-    accepted = bool(retained.get("accepted", False))
-    if final_supervisor_verdict == "pass":
-        accepted = True
-    elif retained_review_required and final_supervisor_verdict is None:
-        accepted = False
-    elif final_supervisor_verdict in {"fail", "uncertain"}:
-        accepted = False
 
+    final_action, final_acceptance_reason = _acceptance_decision(
+        result=final_result,
+        supervision=retained_supervision,
+        review_required=retained_review_required,
+    )
+    accepted = final_action == "ACCEPT"
+    
     needs_review = (
         final_failed
+        or not accepted
         or fallback_used
         or unresolved_supervisor_issue
         or reviewer_unavailable
         or cross_check_unresolved
-        or (final_confidence is None)
-        or (
-            final_supervisor_verdict != "pass"
-            and final_confidence is not None
-            and final_confidence < LOW_CONFIDENCE_THRESHOLD
-        )
-        or (policy.structural_priority and not accepted)
     )
 
+    review_reasons = []
+
+    if budget_exhaustion_reason is not None:
+        review_reasons.append(budget_exhaustion_reason)
+
+    if cross_check_unresolved:
+        review_reasons.append(cross_check["resolution"])
+
+    if not accepted:
+        review_reasons.append(final_acceptance_reason)
+    
     final_result.update({
         "request_id": base_id,
         "assigned_tier": model_tier,
         "final_attempt_tier": retained_tier,
         "accepted": accepted,
+        "acceptance_reason": final_acceptance_reason,
         "needs_review": needs_review,
+        "review_reasons": review_reasons,
         "supervision": retained_supervision,
         "candidate_confidence": final_confidence,
         "supervisor_confidence": final_supervisor_confidence,
@@ -728,9 +1216,7 @@ def execute_with_escalation(
             "escalation_count": escalation_count,
             "fallback_used": fallback_used,
             "fallback_reason": (
-                "A later attempt did not produce an accepted candidate; retained the last accepted candidate."
-                if fallback_used and accepted_candidate is not None
-                else "No candidate passed the acceptance gate; retained the latest successful candidate for review."
+                "A later main-loop attempt failed; retained the latest successful candidate for review."
                 if fallback_used
                 else None
             ),

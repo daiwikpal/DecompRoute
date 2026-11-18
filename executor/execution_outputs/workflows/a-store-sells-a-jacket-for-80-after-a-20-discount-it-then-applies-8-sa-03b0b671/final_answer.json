@@ -1,0 +1,18 @@
+{
+  "run_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-03b0b671",
+  "query": "A store sells a jacket for $80 after a 20% discount. It then applies 8% sales tax to the discounted price. What is the final price, and how much did the customer save compared with the original price before tax?",
+  "status": "failed",
+  "terminal_id": "s5",
+  "final_answer": null,
+  "needs_review": true,
+  "stopped_at": "s5",
+  "error": "RuntimeError: execute_combiner_node() requires a synchronous caller. An async workflow needs an async integration instead.",
+  "subtask_outputs": {
+    "s1": 64.0,
+    "s2": 5.12,
+    "s3": 69.12,
+    "s4": 10.88
+  },
+  "log_id": "f71e16812be64fc7a8c86a19547708c7",
+  "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-03b0b671/final_answer.json"
+}

@@ -1,0 +1,2044 @@
+{
+  "run_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c",
+  "query": "A store sells a jacket for $80 after a 20% discount. It then applies 8% sales tax to the discounted price. What is the final price, and how much did the customer save compared with the original price before tax?",
+  "status": "succeeded",
+  "terminal_id": "s5",
+  "final_answer": [
+    {
+      "final_price": 69.12
+    },
+    {
+      "amount_saved": 10.88
+    }
+  ],
+  "needs_review": false,
+  "stopped_at": null,
+  "error": null,
+  "execution_order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+  ],
+  "initial_tiers": {
+    "s1": "small",
+    "s2": "small",
+    "s3": "small",
+    "s4": "small",
+    "s5": "small"
+  },
+  "combiner_enabled": true,
+  "outputs": {
+    "s1": 64.0,
+    "s2": 5.12,
+    "s3": 69.12,
+    "s4": 10.88,
+    "s5": [
+      {
+        "final_price": 69.12
+      },
+      {
+        "amount_saved": 10.88
+      }
+    ]
+  },
+  "node_results": {
+    "s1": {
+      "node_id": "s1",
+      "subtask": {
+        "id": "s1",
+        "description": "Calculate the discounted price of the jacket after a 20% discount on the original price of $80.",
+        "task_type": "arithmetic",
+        "output_name": "discounted_price",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [],
+        "complexity": 1,
+        "inputs": [],
+        "is_terminal": false,
+        "reach": 1.0,
+        "is_bottleneck": true,
+        "dependency_impact": 1.0,
+        "impact_level": "very_high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 64.0,
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "64.0",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 4.491807229118422,
+          "prompt_tokens": 386,
+          "completion_tokens": 18,
+          "total_tokens": 404,
+          "model_load_s": 2.087608153,
+          "server_total_s": 4.490589497,
+          "error": null,
+          "result_value": 64.0
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"A 20% discount on $80 results in a discount amount of $16, leaving a final price of $64, which matches the candidate result.\",\n  \"issues\": []\n}",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 13.263172938022763,
+          "prompt_tokens": 777,
+          "completion_tokens": 65,
+          "total_tokens": 842,
+          "model_load_s": 12.631270087,
+          "server_total_s": 13.227594677,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 1.0,
+            "reason": "A 20% discount on $80 results in a discount amount of $16, leaving a final price of $64, which matches the candidate result.",
+            "issues": []
+          }
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-cross_check-2",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "64",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 9.475686981808394,
+          "prompt_tokens": 421,
+          "completion_tokens": 14,
+          "total_tokens": 435,
+          "model_load_s": 2.830273223,
+          "server_total_s": 9.464553529,
+          "error": null,
+          "result_value": 64
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-cross_check-2-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate correctly calculates a 20% discount on $80, resulting in $64, which matches the expected arithmetic outcome.\", \"issues\": []}",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 2.7592443351168185,
+          "prompt_tokens": 778,
+          "completion_tokens": 54,
+          "total_tokens": 832,
+          "model_load_s": 1.993903847,
+          "server_total_s": 2.757602849,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.99,
+            "reason": "The candidate correctly calculates a 20% discount on $80, resulting in $64, which matches the expected arithmetic outcome.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 4,
+        "prompt_tokens": {
+          "total": 2362,
+          "known_sum": 2362,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 151,
+          "known_sum": 151,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 2513,
+          "known_sum": 2513,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 29.989911484066397,
+          "known_sum": 29.989911484066397,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 29.940340552000002,
+          "known_sum": 29.940340552000002,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 29.996511129895225
+      },
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "supervisor_pass",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 1.0,
+        "reason": "A 20% discount on $80 results in a discount amount of $16, leaving a final price of $64, which matches the candidate result.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 13.263172938022763,
+        "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-1-supervision",
+        "executions": [
+          {
+            "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-1-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"A 20% discount on $80 results in a discount amount of $16, leaving a final price of $64, which matches the candidate result.\",\n  \"issues\": []\n}",
+            "confidence": 1.0,
+            "status": "succeeded",
+            "latency_s": 13.263172938022763,
+            "prompt_tokens": 777,
+            "completion_tokens": 65,
+            "total_tokens": 842,
+            "model_load_s": 12.631270087,
+            "server_total_s": 13.227594677,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 1.0,
+              "reason": "A 20% discount on $80 results in a discount amount of $16, leaving a final price of $64, which matches the candidate result.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": 1.0,
+      "supervisor_verdict": "pass",
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": true,
+        "trigger_confidence_source": "supervisor",
+        "agreement": true,
+        "resolution": "consistent_across_tiers",
+        "follow_up_performed": false,
+        "original_tier": "small",
+        "check_tier": "medium",
+        "trigger_confidence": 1.0,
+        "trigger_candidate_confidence": 1.0,
+        "trigger_supervisor_confidence": 1.0,
+        "comparison_method": "deterministic",
+        "comparison_error": null
+      },
+      "escalation": {
+        "attempt_count": 2,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the discounted price of the jacket after a 20% discount on the original price of $80.",
+                "task_type": "arithmetic",
+                "output_name": "discounted_price",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 64.0,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "64.0",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 4.491807229118422,
+                  "prompt_tokens": 386,
+                  "completion_tokens": 18,
+                  "total_tokens": 404,
+                  "model_load_s": 2.087608153,
+                  "server_total_s": 4.490589497,
+                  "error": null,
+                  "result_value": 64.0
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 386,
+                  "known_sum": 386,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 18,
+                  "known_sum": 18,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 404,
+                  "known_sum": 404,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 4.491807229118422,
+                  "known_sum": 4.491807229118422,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 4.490589497,
+                  "known_sum": 4.490589497,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 1.0,
+              "reason": "A 20% discount on $80 results in a discount amount of $16, leaving a final price of $64, which matches the candidate result.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 13.263172938022763,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-1-supervision",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"A 20% discount on $80 results in a discount amount of $16, leaving a final price of $64, which matches the candidate result.\",\n  \"issues\": []\n}",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 13.263172938022763,
+                  "prompt_tokens": 777,
+                  "completion_tokens": 65,
+                  "total_tokens": 842,
+                  "model_load_s": 12.631270087,
+                  "server_total_s": 13.227594677,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 1.0,
+                    "reason": "A 20% discount on $80 results in a discount amount of $16, leaving a final price of $64, which matches the candidate result.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass"
+          },
+          {
+            "purpose": "cross_check",
+            "tier": "medium",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the discounted price of the jacket after a 20% discount on the original price of $80.",
+                "task_type": "arithmetic",
+                "output_name": "discounted_price",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 64,
+              "confidence": 0.99,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-cross_check-2",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "64",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 9.475686981808394,
+                  "prompt_tokens": 421,
+                  "completion_tokens": 14,
+                  "total_tokens": 435,
+                  "model_load_s": 2.830273223,
+                  "server_total_s": 9.464553529,
+                  "error": null,
+                  "result_value": 64
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 421,
+                  "known_sum": 421,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 435,
+                  "known_sum": 435,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 9.475686981808394,
+                  "known_sum": 9.475686981808394,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 9.464553529,
+                  "known_sum": 9.464553529,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.99,
+              "reason": "The candidate correctly calculates a 20% discount on $80, resulting in $64, which matches the expected arithmetic outcome.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 2.7592443351168185,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-cross_check-2-supervision",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-cross_check-2-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate correctly calculates a 20% discount on $80, resulting in $64, which matches the expected arithmetic outcome.\", \"issues\": []}",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 2.7592443351168185,
+                  "prompt_tokens": 778,
+                  "completion_tokens": 54,
+                  "total_tokens": 832,
+                  "model_load_s": 1.993903847,
+                  "server_total_s": 2.757602849,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.99,
+                    "reason": "The candidate correctly calculates a 20% discount on $80, resulting in $64, which matches the expected arithmetic outcome.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": null
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "very_high",
+          "max_escalations": 3,
+          "max_tier": "ensemble",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": true,
+          "structural_priority": true,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "6683b4b6f5f8478e87dd1a2c896e42ae",
+      "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c/subtasks/s1.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s2": {
+      "node_id": "s2",
+      "subtask": {
+        "id": "s2",
+        "description": "Calculate the sales tax amount by applying an 8% rate to the discounted price.",
+        "task_type": "arithmetic",
+        "output_name": "sales_tax_amount",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [
+          "s1"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "discounted_price",
+            "type": "number",
+            "result": 64.0
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.8,
+        "is_bottleneck": false,
+        "dependency_impact": 0.56,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 5.12,
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s2-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "5.12",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 4.258466021157801,
+          "prompt_tokens": 414,
+          "completion_tokens": 19,
+          "total_tokens": 433,
+          "model_load_s": 1.817257225,
+          "server_total_s": 4.257196096,
+          "error": null,
+          "result_value": 5.12
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s2-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The discounted price is 64.0, and applying an 8% sales tax results in 64.0 * 0.08 = 5.12, which matches the candidate result.\",\n  \"issues\": []\n}",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 2.9138256527949125,
+          "prompt_tokens": 814,
+          "completion_tokens": 75,
+          "total_tokens": 889,
+          "model_load_s": 1.995535093,
+          "server_total_s": 2.912250198,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.99,
+            "reason": "The discounted price is 64.0, and applying an 8% sales tax results in 64.0 * 0.08 = 5.12, which matches the candidate result.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 1228,
+          "known_sum": 1228,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 94,
+          "known_sum": 94,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 1322,
+          "known_sum": 1322,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 7.172291673952714,
+          "known_sum": 7.172291673952714,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 7.169446294,
+          "known_sum": 7.169446294,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 7.178797231987119
+      },
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s2",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "supervisor_pass",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 0.99,
+        "reason": "The discounted price is 64.0, and applying an 8% sales tax results in 64.0 * 0.08 = 5.12, which matches the candidate result.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 2.9138256527949125,
+        "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s2-1-supervision",
+        "executions": [
+          {
+            "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s2-1-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The discounted price is 64.0, and applying an 8% sales tax results in 64.0 * 0.08 = 5.12, which matches the candidate result.\",\n  \"issues\": []\n}",
+            "confidence": 0.99,
+            "status": "succeeded",
+            "latency_s": 2.9138256527949125,
+            "prompt_tokens": 814,
+            "completion_tokens": 75,
+            "total_tokens": 889,
+            "model_load_s": 1.995535093,
+            "server_total_s": 2.912250198,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 0.99,
+              "reason": "The discounted price is 64.0, and applying an 8% sales tax results in 64.0 * 0.08 = 5.12, which matches the candidate result.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 0.95,
+      "supervisor_confidence": 0.99,
+      "supervisor_verdict": "pass",
+      "effective_confidence": 0.95,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Calculate the sales tax amount by applying an 8% rate to the discounted price.",
+                "task_type": "arithmetic",
+                "output_name": "sales_tax_amount",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "discounted_price",
+                    "type": "number",
+                    "result": 64.0
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.8,
+                "is_bottleneck": false,
+                "dependency_impact": 0.56,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 5.12,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s2-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "5.12",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 4.258466021157801,
+                  "prompt_tokens": 414,
+                  "completion_tokens": 19,
+                  "total_tokens": 433,
+                  "model_load_s": 1.817257225,
+                  "server_total_s": 4.257196096,
+                  "error": null,
+                  "result_value": 5.12
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 414,
+                  "known_sum": 414,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 19,
+                  "known_sum": 19,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 433,
+                  "known_sum": 433,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 4.258466021157801,
+                  "known_sum": 4.258466021157801,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 4.257196096,
+                  "known_sum": 4.257196096,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.99,
+              "reason": "The discounted price is 64.0, and applying an 8% sales tax results in 64.0 * 0.08 = 5.12, which matches the candidate result.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 2.9138256527949125,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s2-1-supervision",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s2-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The discounted price is 64.0, and applying an 8% sales tax results in 64.0 * 0.08 = 5.12, which matches the candidate result.\",\n  \"issues\": []\n}",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 2.9138256527949125,
+                  "prompt_tokens": 814,
+                  "completion_tokens": 75,
+                  "total_tokens": 889,
+                  "model_load_s": 1.995535093,
+                  "server_total_s": 2.912250198,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.99,
+                    "reason": "The discounted price is 64.0, and applying an 8% sales tax results in 64.0 * 0.08 = 5.12, which matches the candidate result.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "high",
+          "max_escalations": 2,
+          "max_tier": "large",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "31631f1a266c48489754a4df2f0df2f4",
+      "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c/subtasks/s2.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s3": {
+      "node_id": "s3",
+      "subtask": {
+        "id": "s3",
+        "description": "Calculate the final price by adding the sales tax to the discounted price.",
+        "task_type": "arithmetic",
+        "output_name": "final_price",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [
+          "s1",
+          "s2"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "discounted_price",
+            "type": "number",
+            "result": 64.0
+          },
+          {
+            "from_id": "s2",
+            "name": "sales_tax_amount",
+            "type": "number",
+            "result": 5.12
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.6,
+        "is_bottleneck": false,
+        "dependency_impact": 0.42,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 69.12,
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s3-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "69.12",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 12.062782309018075,
+          "prompt_tokens": 424,
+          "completion_tokens": 20,
+          "total_tokens": 444,
+          "model_load_s": 10.452010534,
+          "server_total_s": 12.059193732,
+          "error": null,
+          "result_value": 69.12
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 424,
+          "known_sum": 424,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 20,
+          "known_sum": 20,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 444,
+          "known_sum": 444,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 12.062782309018075,
+          "known_sum": 12.062782309018075,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 12.059193732,
+          "known_sum": 12.059193732,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 12.069635375868529
+      },
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s3",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "candidate_confidence_sufficient",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "skipped",
+        "verdict": null,
+        "passed": null,
+        "confidence": null,
+        "reason": "Dynamic policy did not require semantic review for this candidate.",
+        "checks": {},
+        "issues": [],
+        "reviewer_model": null,
+        "review_latency_s": 0.0,
+        "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s3-1-supervision",
+        "executions": []
+      },
+      "candidate_confidence": 0.95,
+      "supervisor_confidence": null,
+      "supervisor_verdict": null,
+      "effective_confidence": 0.95,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s3",
+              "subtask": {
+                "id": "s3",
+                "description": "Calculate the final price by adding the sales tax to the discounted price.",
+                "task_type": "arithmetic",
+                "output_name": "final_price",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s1",
+                  "s2"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "discounted_price",
+                    "type": "number",
+                    "result": 64.0
+                  },
+                  {
+                    "from_id": "s2",
+                    "name": "sales_tax_amount",
+                    "type": "number",
+                    "result": 5.12
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.6,
+                "is_bottleneck": false,
+                "dependency_impact": 0.42,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 69.12,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s3-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "69.12",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 12.062782309018075,
+                  "prompt_tokens": 424,
+                  "completion_tokens": 20,
+                  "total_tokens": 444,
+                  "model_load_s": 10.452010534,
+                  "server_total_s": 12.059193732,
+                  "error": null,
+                  "result_value": 69.12
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 424,
+                  "known_sum": 424,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 20,
+                  "known_sum": 20,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 444,
+                  "known_sum": 444,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 12.062782309018075,
+                  "known_sum": 12.062782309018075,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 12.059193732,
+                  "known_sum": 12.059193732,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "skipped",
+              "verdict": null,
+              "passed": null,
+              "confidence": null,
+              "reason": "Dynamic policy did not require semantic review for this candidate.",
+              "checks": {},
+              "issues": [],
+              "reviewer_model": null,
+              "review_latency_s": 0.0,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s3-1-supervision",
+              "executions": []
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "candidate_confidence_sufficient"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "low",
+          "max_escalations": 1,
+          "max_tier": "medium",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": false,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "dbb70b8145754f91af45f97f16c174ed",
+      "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c/subtasks/s3.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s4": {
+      "node_id": "s4",
+      "subtask": {
+        "id": "s4",
+        "description": "Calculate how much the customer saved by subtracting the final price from the original price ($80).",
+        "task_type": "arithmetic",
+        "output_name": "amount_saved",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [
+          "s1",
+          "s3"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "discounted_price",
+            "type": "number",
+            "result": 64.0
+          },
+          {
+            "from_id": "s3",
+            "name": "final_price",
+            "type": "number",
+            "result": 69.12
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.4,
+        "is_bottleneck": false,
+        "dependency_impact": 0.28,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 10.88,
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s4-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "10.88",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 7.386266578920186,
+          "prompt_tokens": 1004,
+          "completion_tokens": 20,
+          "total_tokens": 1024,
+          "model_load_s": 0.096874673,
+          "server_total_s": 7.385026427,
+          "error": null,
+          "result_value": 10.88
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 1004,
+          "known_sum": 1004,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 20,
+          "known_sum": 20,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 1024,
+          "known_sum": 1024,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 7.386266578920186,
+          "known_sum": 7.386266578920186,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 7.385026427,
+          "known_sum": 7.385026427,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 7.4395266759675
+      },
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s4",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "candidate_confidence_sufficient",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "skipped",
+        "verdict": null,
+        "passed": null,
+        "confidence": null,
+        "reason": "Dynamic policy did not require semantic review for this candidate.",
+        "checks": {},
+        "issues": [],
+        "reviewer_model": null,
+        "review_latency_s": 0.0,
+        "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s4-1-supervision",
+        "executions": []
+      },
+      "candidate_confidence": 0.95,
+      "supervisor_confidence": null,
+      "supervisor_verdict": null,
+      "effective_confidence": 0.95,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s4",
+              "subtask": {
+                "id": "s4",
+                "description": "Calculate how much the customer saved by subtracting the final price from the original price ($80).",
+                "task_type": "arithmetic",
+                "output_name": "amount_saved",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s1",
+                  "s3"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "discounted_price",
+                    "type": "number",
+                    "result": 64.0
+                  },
+                  {
+                    "from_id": "s3",
+                    "name": "final_price",
+                    "type": "number",
+                    "result": 69.12
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.4,
+                "is_bottleneck": false,
+                "dependency_impact": 0.28,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 10.88,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s4-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "10.88",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 7.386266578920186,
+                  "prompt_tokens": 1004,
+                  "completion_tokens": 20,
+                  "total_tokens": 1024,
+                  "model_load_s": 0.096874673,
+                  "server_total_s": 7.385026427,
+                  "error": null,
+                  "result_value": 10.88
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 1004,
+                  "known_sum": 1004,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 20,
+                  "known_sum": 20,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 1024,
+                  "known_sum": 1024,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 7.386266578920186,
+                  "known_sum": 7.386266578920186,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 7.385026427,
+                  "known_sum": 7.385026427,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "skipped",
+              "verdict": null,
+              "passed": null,
+              "confidence": null,
+              "reason": "Dynamic policy did not require semantic review for this candidate.",
+              "checks": {},
+              "issues": [],
+              "reviewer_model": null,
+              "review_latency_s": 0.0,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s4-1-supervision",
+              "executions": []
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "candidate_confidence_sufficient"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "low",
+          "max_escalations": 1,
+          "max_tier": "medium",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": false,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "c48d3cfa424245fbabdd4b1f7f522d72",
+      "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c/subtasks/s4.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s5": {
+      "node_id": "s5",
+      "subtask": {
+        "id": "s5",
+        "description": "Output both the final price and the amount saved.",
+        "task_type": "synthesis",
+        "output_name": "final_price_and_saved_amount",
+        "output_type": "list",
+        "result_schema": null,
+        "depends_on": [
+          "s1",
+          "s3",
+          "s4"
+        ],
+        "complexity": 2,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "discounted_price",
+            "type": "number",
+            "result": 64.0
+          },
+          {
+            "from_id": "s3",
+            "name": "final_price",
+            "type": "number",
+            "result": 69.12
+          },
+          {
+            "from_id": "s4",
+            "name": "amount_saved",
+            "type": "number",
+            "result": 10.88
+          }
+        ],
+        "is_terminal": true,
+        "reach": 0.2,
+        "is_bottleneck": true,
+        "dependency_impact": 0.44,
+        "impact_level": "low"
+      },
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s5",
+      "execution_route": "combiner",
+      "status": "succeeded",
+      "result": [
+        {
+          "final_price": 69.12
+        },
+        {
+          "amount_saved": 10.88
+        }
+      ],
+      "confidence": null,
+      "candidate_confidence": null,
+      "effective_confidence": null,
+      "effective_confidence_source": "unknown",
+      "parent_confidences": [
+        {
+          "task_id": "s1",
+          "candidate_confidence": 1.0,
+          "confidence_source": "candidate_self_reported",
+          "supervisor_confidence": 1.0,
+          "supervisor_verdict": "pass",
+          "accepted": true,
+          "needs_review": false
+        },
+        {
+          "task_id": "s3",
+          "candidate_confidence": 0.95,
+          "confidence_source": "candidate_self_reported",
+          "supervisor_confidence": null,
+          "supervisor_verdict": null,
+          "accepted": true,
+          "needs_review": false
+        },
+        {
+          "task_id": "s4",
+          "candidate_confidence": 0.95,
+          "confidence_source": "candidate_self_reported",
+          "supervisor_confidence": null,
+          "supervisor_verdict": null,
+          "accepted": true,
+          "needs_review": false
+        }
+      ],
+      "combination_confidence": 0.95,
+      "combination_confidence_reason": "All relevant subtask outputs (discounted price, final price, amount saved) are successfully computed and consistent with the workflow. The confidence of each subtask (0.95 for final_price and amount_saved) is self-reported and validated by execution status. Cross-checks were not performed for final_price, but the chain of dependencies is logically sound and all outputs are derived from correct arithmetic steps. The combination of results is internally consistent and directly addresses the query.",
+      "executions": [
+        {
+          "request_id": "combiner-e5fb2b0e6b554e18b1174ee14b0b8e21",
+          "tier": "combiner",
+          "purpose": "synthesis",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"answer\": \"The final price of the jacket is $69.12, and the customer saved $10.88 compared to the original price of $80.\",\n  \"result_value\": [\n    \t{\"final_price\": 69.12},\n   \t{\"amount_saved\": 10.88}\n  ],\n  \"combination_confidence\": 0.95,\n  \"confidence_reason\": \"All relevant subtask outputs (discounted price, final price, amount saved) are successfully computed and consistent with the workflow. The confidence of each subtask (0.95 for final_price and amount_saved) is self-reported and validated by execution status. Cross-checks were not performed for final_price, but the chain of dependencies is logically sound and all outputs are derived from correct arithmetic steps. The combination of results is internally consistent and directly addresses the query.\"\n}",
+          "confidence": null,
+          "status": "succeeded",
+          "latency_s": 3.9894066320266575,
+          "prompt_tokens": 1320,
+          "completion_tokens": 188,
+          "total_tokens": 1508,
+          "model_load_s": 2.010172539,
+          "server_total_s": 3.963924093,
+          "error": null,
+          "result_value": [
+            {
+              "final_price": 69.12
+            },
+            {
+              "amount_saved": 10.88
+            }
+          ],
+          "combination_confidence": 0.95,
+          "node_id": "s5",
+          "candidate_request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s5"
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s5-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate output correctly provides both the final price and the amount saved, matching the parent outputs and fulfilling the task requirement.\", \"issues\": []}",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 0.8830108288675547,
+          "prompt_tokens": 908,
+          "completion_tokens": 50,
+          "total_tokens": 958,
+          "model_load_s": 0.106760984,
+          "server_total_s": 0.881463727,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.99,
+            "reason": "The candidate output correctly provides both the final price and the amount saved, matching the parent outputs and fulfilling the task requirement.",
+            "issues": []
+          }
+        }
+      ],
+      "parent_review_task_ids": [],
+      "combiner": {
+        "answer": "The final price of the jacket is $69.12, and the customer saved $10.88 compared to the original price of $80.",
+        "result_value": [
+          {
+            "final_price": 69.12
+          },
+          {
+            "amount_saved": 10.88
+          }
+        ],
+        "result_type": "list",
+        "source_task_ids": [
+          "s1",
+          "s3",
+          "s4"
+        ],
+        "combination_confidence": 0.95,
+        "confidence_reason": "All relevant subtask outputs (discounted price, final price, amount saved) are successfully computed and consistent with the workflow. The confidence of each subtask (0.95 for final_price and amount_saved) is self-reported and validated by execution status. Cross-checks were not performed for final_price, but the chain of dependencies is logically sound and all outputs are derived from correct arithmetic steps. The combination of results is internally consistent and directly addresses the query.",
+        "executions": [
+          {
+            "request_id": "combiner-e5fb2b0e6b554e18b1174ee14b0b8e21",
+            "tier": "combiner",
+            "purpose": "synthesis",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"answer\": \"The final price of the jacket is $69.12, and the customer saved $10.88 compared to the original price of $80.\",\n  \"result_value\": [\n    \t{\"final_price\": 69.12},\n   \t{\"amount_saved\": 10.88}\n  ],\n  \"combination_confidence\": 0.95,\n  \"confidence_reason\": \"All relevant subtask outputs (discounted price, final price, amount saved) are successfully computed and consistent with the workflow. The confidence of each subtask (0.95 for final_price and amount_saved) is self-reported and validated by execution status. Cross-checks were not performed for final_price, but the chain of dependencies is logically sound and all outputs are derived from correct arithmetic steps. The combination of results is internally consistent and directly addresses the query.\"\n}",
+            "confidence": null,
+            "status": "succeeded",
+            "latency_s": 3.9894066320266575,
+            "prompt_tokens": 1320,
+            "completion_tokens": 188,
+            "total_tokens": 1508,
+            "model_load_s": 2.010172539,
+            "server_total_s": 3.963924093,
+            "error": null,
+            "result_value": [
+              {
+                "final_price": 69.12
+              },
+              {
+                "amount_saved": 10.88
+              }
+            ],
+            "combination_confidence": 0.95
+          }
+        ],
+        "workflow_metadata": {
+          "scope": "direct_parent_synthesis",
+          "original_query": "A store sells a jacket for $80 after a 20% discount. It then applies 8% sales tax to the discounted price. What is the final price, and how much did the customer save compared with the original price before tax?",
+          "target_node_id": "s5",
+          "target_request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s5",
+          "expected_task_ids": [
+            "s1",
+            "s3",
+            "s4"
+          ],
+          "expected_node_count": 3,
+          "parent_review_task_ids": []
+        },
+        "unexecuted_task_ids": [],
+        "failed_task_ids": [],
+        "partial_task_ids": [],
+        "unidentified_unexecuted_count": 0,
+        "verification_results": [],
+        "unresolved_issues": [],
+        "validation_errors": [],
+        "status": "succeeded"
+      },
+      "error": null,
+      "assigned_tier": "small",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "supervisor_pass",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 0.99,
+        "reason": "The candidate output correctly provides both the final price and the amount saved, matching the parent outputs and fulfilling the task requirement.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 0.8830108288675547,
+        "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s5-supervision",
+        "executions": [
+          {
+            "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s5-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate output correctly provides both the final price and the amount saved, matching the parent outputs and fulfilling the task requirement.\", \"issues\": []}",
+            "confidence": 0.99,
+            "status": "succeeded",
+            "latency_s": 0.8830108288675547,
+            "prompt_tokens": 908,
+            "completion_tokens": 50,
+            "total_tokens": 958,
+            "model_load_s": 0.106760984,
+            "server_total_s": 0.881463727,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 0.99,
+              "reason": "The candidate output correctly provides both the final price and the amount saved, matching the parent outputs and fulfilling the task requirement.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "supervisor_confidence": 0.99,
+      "supervisor_verdict": "pass",
+      "accounting_incomplete": false,
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 2228,
+          "known_sum": 2228,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 238,
+          "known_sum": 238,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 2466,
+          "known_sum": 2466,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 4.872417460894212,
+          "known_sum": 4.872417460894212,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 4.84538782,
+          "known_sum": 4.84538782,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 32.17072788113728,
+        "complete": true,
+        "known_model_call_count": 2
+      },
+      "incomplete_parent_task_ids": [],
+      "cross_check": {
+        "performed": false,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "combiner_synthesis",
+            "tier": "small",
+            "execution_route": "combiner",
+            "status": "succeeded",
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass",
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.99,
+              "reason": "The candidate output correctly provides both the final price and the amount saved, matching the parent outputs and fulfilling the task requirement.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 0.8830108288675547,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s5-supervision",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s5-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate output correctly provides both the final price and the amount saved, matching the parent outputs and fulfilling the task requirement.\", \"issues\": []}",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 0.8830108288675547,
+                  "prompt_tokens": 908,
+                  "completion_tokens": 50,
+                  "total_tokens": 958,
+                  "model_load_s": 0.106760984,
+                  "server_total_s": 0.881463727,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.99,
+                    "reason": "The candidate output correctly provides both the final price and the amount saved, matching the parent outputs and fulfilling the task requirement.",
+                    "issues": []
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "action": "RUN_COMBINER",
+            "tier": "small",
+            "reason": "multi_parent_synthesis"
+          }
+        ],
+        "termination_reason": "combiner_candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "7d123c0e8a534249b7881d0ff9858e67",
+      "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c/subtasks/s5.json"
+    }
+  },
+  "executions": [
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "64.0",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 4.491807229118422,
+      "prompt_tokens": 386,
+      "completion_tokens": 18,
+      "total_tokens": 404,
+      "model_load_s": 2.087608153,
+      "server_total_s": 4.490589497,
+      "error": null,
+      "result_value": 64.0
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"A 20% discount on $80 results in a discount amount of $16, leaving a final price of $64, which matches the candidate result.\",\n  \"issues\": []\n}",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 13.263172938022763,
+      "prompt_tokens": 777,
+      "completion_tokens": 65,
+      "total_tokens": 842,
+      "model_load_s": 12.631270087,
+      "server_total_s": 13.227594677,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "reason": "A 20% discount on $80 results in a discount amount of $16, leaving a final price of $64, which matches the candidate result.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-cross_check-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "64",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 9.475686981808394,
+      "prompt_tokens": 421,
+      "completion_tokens": 14,
+      "total_tokens": 435,
+      "model_load_s": 2.830273223,
+      "server_total_s": 9.464553529,
+      "error": null,
+      "result_value": 64
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s1-cross_check-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate correctly calculates a 20% discount on $80, resulting in $64, which matches the expected arithmetic outcome.\", \"issues\": []}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 2.7592443351168185,
+      "prompt_tokens": 778,
+      "completion_tokens": 54,
+      "total_tokens": 832,
+      "model_load_s": 1.993903847,
+      "server_total_s": 2.757602849,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.99,
+        "reason": "The candidate correctly calculates a 20% discount on $80, resulting in $64, which matches the expected arithmetic outcome.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s2-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "5.12",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 4.258466021157801,
+      "prompt_tokens": 414,
+      "completion_tokens": 19,
+      "total_tokens": 433,
+      "model_load_s": 1.817257225,
+      "server_total_s": 4.257196096,
+      "error": null,
+      "result_value": 5.12
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s2-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The discounted price is 64.0, and applying an 8% sales tax results in 64.0 * 0.08 = 5.12, which matches the candidate result.\",\n  \"issues\": []\n}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 2.9138256527949125,
+      "prompt_tokens": 814,
+      "completion_tokens": 75,
+      "total_tokens": 889,
+      "model_load_s": 1.995535093,
+      "server_total_s": 2.912250198,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.99,
+        "reason": "The discounted price is 64.0, and applying an 8% sales tax results in 64.0 * 0.08 = 5.12, which matches the candidate result.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s3-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "69.12",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 12.062782309018075,
+      "prompt_tokens": 424,
+      "completion_tokens": 20,
+      "total_tokens": 444,
+      "model_load_s": 10.452010534,
+      "server_total_s": 12.059193732,
+      "error": null,
+      "result_value": 69.12
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s4-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "10.88",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 7.386266578920186,
+      "prompt_tokens": 1004,
+      "completion_tokens": 20,
+      "total_tokens": 1024,
+      "model_load_s": 0.096874673,
+      "server_total_s": 7.385026427,
+      "error": null,
+      "result_value": 10.88
+    },
+    {
+      "request_id": "combiner-e5fb2b0e6b554e18b1174ee14b0b8e21",
+      "tier": "combiner",
+      "purpose": "synthesis",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"answer\": \"The final price of the jacket is $69.12, and the customer saved $10.88 compared to the original price of $80.\",\n  \"result_value\": [\n    \t{\"final_price\": 69.12},\n   \t{\"amount_saved\": 10.88}\n  ],\n  \"combination_confidence\": 0.95,\n  \"confidence_reason\": \"All relevant subtask outputs (discounted price, final price, amount saved) are successfully computed and consistent with the workflow. The confidence of each subtask (0.95 for final_price and amount_saved) is self-reported and validated by execution status. Cross-checks were not performed for final_price, but the chain of dependencies is logically sound and all outputs are derived from correct arithmetic steps. The combination of results is internally consistent and directly addresses the query.\"\n}",
+      "confidence": null,
+      "status": "succeeded",
+      "latency_s": 3.9894066320266575,
+      "prompt_tokens": 1320,
+      "completion_tokens": 188,
+      "total_tokens": 1508,
+      "model_load_s": 2.010172539,
+      "server_total_s": 3.963924093,
+      "error": null,
+      "result_value": [
+        {
+          "final_price": 69.12
+        },
+        {
+          "amount_saved": 10.88
+        }
+      ],
+      "combination_confidence": 0.95,
+      "node_id": "s5",
+      "candidate_request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s5"
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c-s5-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate output correctly provides both the final price and the amount saved, matching the parent outputs and fulfilling the task requirement.\", \"issues\": []}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 0.8830108288675547,
+      "prompt_tokens": 908,
+      "completion_tokens": 50,
+      "total_tokens": 958,
+      "model_load_s": 0.106760984,
+      "server_total_s": 0.881463727,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.99,
+        "reason": "The candidate output correctly provides both the final price and the amount saved, matching the parent outputs and fulfilling the task requirement.",
+        "issues": []
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 10,
+    "prompt_tokens": {
+      "total": 7246,
+      "known_sum": 7246,
+      "calls_with_data": 10,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 523,
+      "known_sum": 523,
+      "calls_with_data": 10,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 7769,
+      "known_sum": 7769,
+      "calls_with_data": 10,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 61.483669506851584,
+      "known_sum": 61.483669506851584,
+      "calls_with_data": 10,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 61.39939482500001,
+      "known_sum": 61.39939482500001,
+      "calls_with_data": 10,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "known_model_call_count": 10,
+    "complete": true,
+    "incomplete_node_ids": [],
+    "workflow_wall_clock_s": 88.95333321299404
+  },
+  "execution_summary": {
+    "completed_subtask_count": 5,
+    "total_subtask_count": 5,
+    "model_call_count": 10,
+    "reviewer_model_call_count": 4,
+    "escalation_count": 0,
+    "same_tier_retry_count": 0,
+    "cross_check_count": 1,
+    "cross_check_follow_up_count": 0,
+    "known_model_call_count": 10,
+    "accounting_complete": true,
+    "combiner_node_count": 1,
+    "combiner_model_call_count": 1,
+    "workflow_wall_clock_s": 88.95333321299404
+  },
+  "final_answer_file": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c/final_answer.json",
+  "final_answer_save_error": null,
+  "log_id": "ba7fd5af03c6474da80aba4f42df0c4f",
+  "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-efccbb4c/workflow_summary.json"
+}

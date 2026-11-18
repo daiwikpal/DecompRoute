@@ -1,0 +1,2561 @@
+{
+  "run_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873",
+  "query": "Kyle is 5 years older than Julian. Julian is 20 years younger than Frederick. Frederick is 2 times older than Tyson. If Tyson is 20, how old is Kyle?",
+  "status": "succeeded",
+  "terminal_id": "s4",
+  "final_answer": 25,
+  "needs_review": true,
+  "stopped_at": null,
+  "error": null,
+  "execution_order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ],
+  "max_concurrent_nodes": 1,
+  "submitted_order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ],
+  "completion_order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ],
+  "unexecuted_node_ids": [],
+  "exception_node_ids": [],
+  "initial_tiers": {
+    "s1": "small",
+    "s2": "small",
+    "s3": "small",
+    "s4": "small"
+  },
+  "combiner_enabled": true,
+  "outputs": {
+    "s1": 40,
+    "s2": 20,
+    "s3": 25,
+    "s4": 25
+  },
+  "node_results": {
+    "s1": {
+      "node_id": "s1",
+      "subtask": {
+        "id": "s1",
+        "description": "Frederick is 2 times older than Tyson. If Tyson is 20, how old is Frederick?",
+        "task_type": "arithmetic",
+        "output_name": "frederick_age",
+        "output_type": "number",
+        "depends_on": [],
+        "complexity": 1,
+        "inputs": [],
+        "is_terminal": false,
+        "reach": 1.0,
+        "is_bottleneck": true,
+        "dependency_impact": 1.0,
+        "impact_level": "very_high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 40,
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "40",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 6.2141197950113565,
+          "prompt_tokens": 364,
+          "completion_tokens": 17,
+          "total_tokens": 381,
+          "model_load_s": 4.404795413,
+          "server_total_s": 6.072662256,
+          "error": null,
+          "result_value": 40
+        },
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.95, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.\", \"issues\": []}",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 5.872112452052534,
+          "prompt_tokens": 776,
+          "completion_tokens": 63,
+          "total_tokens": 839,
+          "model_load_s": 5.100716755,
+          "server_total_s": 5.870629794,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.95,
+            "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.",
+            "issues": []
+          }
+        },
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-cross_check-2",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "40",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 26.41437904909253,
+          "prompt_tokens": 339,
+          "completion_tokens": 17,
+          "total_tokens": 356,
+          "model_load_s": 20.643583414,
+          "server_total_s": 26.412855356,
+          "error": null,
+          "result_value": 40
+        },
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-cross_check-2-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.\", \"issues\": []}",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 4.368820040021092,
+          "prompt_tokens": 778,
+          "completion_tokens": 63,
+          "total_tokens": 841,
+          "model_load_s": 3.386805368,
+          "server_total_s": 4.367288882,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.99,
+            "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 4,
+        "prompt_tokens": {
+          "total": 2257,
+          "known_sum": 2257,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 160,
+          "known_sum": 160,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 2417,
+          "known_sum": 2417,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 42.86943133617751,
+          "known_sum": 42.86943133617751,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 42.723436288,
+          "known_sum": 42.723436288,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 42.91527465591207
+      },
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "supervisor_pass",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 0.95,
+        "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 5.872112452052534,
+        "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-1-supervision",
+        "executions": [
+          {
+            "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-1-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.95, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.\", \"issues\": []}",
+            "confidence": 0.95,
+            "status": "succeeded",
+            "latency_s": 5.872112452052534,
+            "prompt_tokens": 776,
+            "completion_tokens": 63,
+            "total_tokens": 839,
+            "model_load_s": 5.100716755,
+            "server_total_s": 5.870629794,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 0.95,
+              "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 0.95,
+      "supervisor_confidence": 0.95,
+      "supervisor_verdict": "pass",
+      "effective_confidence": 0.95,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": true,
+        "trigger_confidence_source": "supervisor",
+        "agreement": true,
+        "resolution": "consistent_across_tiers",
+        "follow_up_performed": false,
+        "original_tier": "small",
+        "check_tier": "medium",
+        "trigger_confidence": 0.95,
+        "trigger_candidate_confidence": 0.95,
+        "trigger_supervisor_confidence": 0.95,
+        "comparison_method": "deterministic",
+        "comparison_error": null
+      },
+      "escalation": {
+        "attempt_count": 2,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Frederick is 2 times older than Tyson. If Tyson is 20, how old is Frederick?",
+                "task_type": "arithmetic",
+                "output_name": "frederick_age",
+                "output_type": "number",
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 40,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "40",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 6.2141197950113565,
+                  "prompt_tokens": 364,
+                  "completion_tokens": 17,
+                  "total_tokens": 381,
+                  "model_load_s": 4.404795413,
+                  "server_total_s": 6.072662256,
+                  "error": null,
+                  "result_value": 40
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 364,
+                  "known_sum": 364,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 17,
+                  "known_sum": 17,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 381,
+                  "known_sum": 381,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 6.2141197950113565,
+                  "known_sum": 6.2141197950113565,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 6.072662256,
+                  "known_sum": 6.072662256,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.95,
+              "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 5.872112452052534,
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-1-supervision",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.95, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.\", \"issues\": []}",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 5.872112452052534,
+                  "prompt_tokens": 776,
+                  "completion_tokens": 63,
+                  "total_tokens": 839,
+                  "model_load_s": 5.100716755,
+                  "server_total_s": 5.870629794,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.95,
+                    "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass"
+          },
+          {
+            "purpose": "cross_check",
+            "tier": "medium",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Frederick is 2 times older than Tyson. If Tyson is 20, how old is Frederick?",
+                "task_type": "arithmetic",
+                "output_name": "frederick_age",
+                "output_type": "number",
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 40,
+              "confidence": 0.99,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-cross_check-2",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "40",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 26.41437904909253,
+                  "prompt_tokens": 339,
+                  "completion_tokens": 17,
+                  "total_tokens": 356,
+                  "model_load_s": 20.643583414,
+                  "server_total_s": 26.412855356,
+                  "error": null,
+                  "result_value": 40
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 339,
+                  "known_sum": 339,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 17,
+                  "known_sum": 17,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 356,
+                  "known_sum": 356,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 26.41437904909253,
+                  "known_sum": 26.41437904909253,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 26.412855356,
+                  "known_sum": 26.412855356,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.99,
+              "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 4.368820040021092,
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-cross_check-2-supervision",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-cross_check-2-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.\", \"issues\": []}",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 4.368820040021092,
+                  "prompt_tokens": 778,
+                  "completion_tokens": 63,
+                  "total_tokens": 841,
+                  "model_load_s": 3.386805368,
+                  "server_total_s": 4.367288882,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.99,
+                    "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": null
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "very_high",
+          "max_escalations": 3,
+          "max_tier": "ensemble",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": true,
+          "structural_priority": true,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "4798df3a5ba14d3c946cc50fcac81045",
+      "saved_to": "executor/execution_outputs/workflows/kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873/subtasks/s1.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s2": {
+      "node_id": "s2",
+      "subtask": {
+        "id": "s2",
+        "description": "Julian is 20 years younger than Frederick. If Frederick is {frederick_age} years old, how old is Julian?",
+        "task_type": "arithmetic",
+        "output_name": "julian_age",
+        "output_type": "number",
+        "depends_on": [
+          "s1"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "frederick_age",
+            "type": "number",
+            "result": 40
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.75,
+        "is_bottleneck": true,
+        "dependency_impact": 0.825,
+        "impact_level": "very_high"
+      },
+      "assigned_tier": "small",
+      "ensemble_candidates": [
+        {
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "status": "succeeded",
+          "reused": true,
+          "source_request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-1"
+        },
+        {
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "status": "succeeded",
+          "reused": true,
+          "source_request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-2"
+        },
+        {
+          "tier": "large",
+          "model": "qwen3:32b-q4_K_M",
+          "status": "succeeded",
+          "reused": true,
+          "source_request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-3"
+        }
+      ],
+      "ensemble_reused_models": 3,
+      "ensemble_fresh_model_calls": 0,
+      "status": "succeeded",
+      "result": 20,
+      "confidence": 1.0,
+      "selected_model_confidence": 1.0,
+      "ensemble_support": {
+        "winning_support": 6.0,
+        "total_support": 6.0,
+        "support_fraction": 1.0,
+        "agreement_count": 3,
+        "successful_model_count": 3
+      },
+      "selected_model_tier": "large",
+      "ensemble_degraded": false,
+      "ensemble_successful_models": 3,
+      "ensemble_expected_models": 3,
+      "ensemble_failed_tiers": [],
+      "ensemble_vote": [
+        {
+          "tier": "small",
+          "status": "succeeded",
+          "confidence": 1.0,
+          "weight": 1.0,
+          "weighted_support": 1.0,
+          "group_id": 0,
+          "group_support": 6.0,
+          "in_winning_group": true,
+          "selected_output": false
+        },
+        {
+          "tier": "medium",
+          "status": "succeeded",
+          "confidence": 1.0,
+          "weight": 2.0,
+          "weighted_support": 2.0,
+          "group_id": 0,
+          "group_support": 6.0,
+          "in_winning_group": true,
+          "selected_output": false
+        },
+        {
+          "tier": "large",
+          "status": "succeeded",
+          "confidence": 1.0,
+          "weight": 3.0,
+          "weighted_support": 3.0,
+          "group_id": 0,
+          "group_support": 6.0,
+          "in_winning_group": true,
+          "selected_output": true
+        }
+      ],
+      "semantic_grouping": {
+        "method": "deterministic",
+        "fallback_reason": null
+      },
+      "executions": [
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "20",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 3.789366403128952,
+          "prompt_tokens": 363,
+          "completion_tokens": 14,
+          "total_tokens": 377,
+          "model_load_s": 1.821459365,
+          "server_total_s": 3.788145984,
+          "error": null,
+          "result_value": 20
+        },
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.\",\n  \"issues\": [\n    \"The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. This is a material error in understanding the relationship.\"\n  ]\n}",
+          "confidence": 0.1,
+          "status": "succeeded",
+          "latency_s": 4.52644804189913,
+          "prompt_tokens": 821,
+          "completion_tokens": 242,
+          "total_tokens": 1063,
+          "model_load_s": 2.002715696,
+          "server_total_s": 4.525134777,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.1,
+            "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.",
+            "issues": [
+              "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. This is a material error in understanding the relationship."
+            ]
+          }
+        },
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-2",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "20",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 17.38860208587721,
+          "prompt_tokens": 360,
+          "completion_tokens": 14,
+          "total_tokens": 374,
+          "model_load_s": 11.446137208,
+          "server_total_s": 17.374957162,
+          "error": null,
+          "result_value": 20
+        },
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-2-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate fails to apply the correct arithmetic: 40 - 20 = 20, which is correct, but the output is presented as if it were the age of Julian, which it is. However, the task asks for Julian's age given Frederick's age, and the arithmetic is correct. Thus, the result is correct, and the verdict should be 'pass'. This indicates a contradiction in the evaluation. After reevaluation: the candidate's result of 20 is correct given Frederick is 40 and Julian is 20 years younger. Therefore, the verdict is actually 'pass'.\",\n  \"issues\": []\n}\n",
+          "confidence": 0.1,
+          "status": "succeeded",
+          "latency_s": 5.305845194961876,
+          "prompt_tokens": 821,
+          "completion_tokens": 243,
+          "total_tokens": 1064,
+          "model_load_s": 2.021592438,
+          "server_total_s": 5.304244051,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.1,
+            "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate fails to apply the correct arithmetic: 40 - 20 = 20, which is correct, but the output is presented as if it were the age of Julian, which it is. However, the task asks for Julian's age given Frederick's age, and the arithmetic is correct. Thus, the result is correct, and the verdict should be 'pass'. This indicates a contradiction in the evaluation. After reevaluation: the candidate's result of 20 is correct given Frederick is 40 and Julian is 20 years younger. Therefore, the verdict is actually 'pass'.",
+            "issues": []
+          }
+        },
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-3",
+          "tier": "large",
+          "model": "qwen3:32b-q4_K_M",
+          "output_text": "20",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 43.78651247499511,
+          "prompt_tokens": 351,
+          "completion_tokens": 14,
+          "total_tokens": 365,
+          "model_load_s": 30.744620662,
+          "server_total_s": 43.784990131,
+          "error": null,
+          "result_value": 20
+        },
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-3-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.\",\n  \"issues\": [\n    \"The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. However, if Julian is 20 years younger than Frederick and Frederick is 40, then Julian is 20 years old. This is mathematically correct. Therefore, the candidate answer is actually correct in value. The error in reasoning is not present. Thus, the verdict should be 'pass'.\"\n  ]\n}",
+          "confidence": 0.1,
+          "status": "succeeded",
+          "latency_s": 11.21503969305195,
+          "prompt_tokens": 821,
+          "completion_tokens": 296,
+          "total_tokens": 1117,
+          "model_load_s": 7.213686895,
+          "server_total_s": 11.213467292,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.1,
+            "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.",
+            "issues": [
+              "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. However, if Julian is 20 years younger than Frederick and Frederick is 40, then Julian is 20 years old. This is mathematically correct. Therefore, the candidate answer is actually correct in value. The error in reasoning is not present. Thus, the verdict should be 'pass'."
+            ]
+          }
+        },
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-4-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate result of 20 is correct, but the task states that Julian is 20 years younger than Frederick, not that Julian is 20 years old. The candidate output is numerically correct but misinterprets the question. The task asks for Julian's age given Frederick's age, and the candidate incorrectly returns 20 as the answer, which is the age difference, not Julian's actual age. Thus, the answer is factually incorrect in context.\",\n  \"issues\": [\n    \"The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct only if the age difference is 20. However, the task states Julian is 20 years younger than Frederick, so Julian's age is 40 - 20 = 20. This calculation is correct, but the reasoning is flawed because the output is presented as Julian's age, not the difference. The candidate result is numerically correct, but the interpretation of the task is incorrect. Therefore, the answer fails to satisfy the task as posed.\"\n  ]\n}",
+          "confidence": 0.1,
+          "status": "succeeded",
+          "latency_s": 4.015976882074028,
+          "prompt_tokens": 821,
+          "completion_tokens": 300,
+          "total_tokens": 1121,
+          "model_load_s": 0.109026915,
+          "server_total_s": 4.0147978,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.1,
+            "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate result of 20 is correct, but the task states that Julian is 20 years younger than Frederick, not that Julian is 20 years old. The candidate output is numerically correct but misinterprets the question. The task asks for Julian's age given Frederick's age, and the candidate incorrectly returns 20 as the answer, which is the age difference, not Julian's actual age. Thus, the answer is factually incorrect in context.",
+            "issues": [
+              "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct only if the age difference is 20. However, the task states Julian is 20 years younger than Frederick, so Julian's age is 40 - 20 = 20. This calculation is correct, but the reasoning is flawed because the output is presented as Julian's age, not the difference. The candidate result is numerically correct, but the interpretation of the task is incorrect. Therefore, the answer fails to satisfy the task as posed."
+            ]
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 7,
+        "prompt_tokens": {
+          "total": 4358,
+          "known_sum": 4358,
+          "calls_with_data": 7,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 1123,
+          "known_sum": 1123,
+          "calls_with_data": 7,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 5481,
+          "known_sum": 5481,
+          "calls_with_data": 7,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 90.02779077598825,
+          "known_sum": 90.02779077598825,
+          "calls_with_data": 7,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 90.005737197,
+          "known_sum": 90.005737197,
+          "calls_with_data": 7,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 90.03526737401262
+      },
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2",
+      "final_attempt_tier": "ensemble",
+      "accepted": false,
+      "acceptance_reason": "supervisor_rejected_candidate",
+      "needs_review": true,
+      "review_reasons": [
+        "supervisor_rejected_candidate"
+      ],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "fail",
+        "passed": false,
+        "confidence": 0.1,
+        "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate result of 20 is correct, but the task states that Julian is 20 years younger than Frederick, not that Julian is 20 years old. The candidate output is numerically correct but misinterprets the question. The task asks for Julian's age given Frederick's age, and the candidate incorrectly returns 20 as the answer, which is the age difference, not Julian's actual age. Thus, the answer is factually incorrect in context.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [
+          "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct only if the age difference is 20. However, the task states Julian is 20 years younger than Frederick, so Julian's age is 40 - 20 = 20. This calculation is correct, but the reasoning is flawed because the output is presented as Julian's age, not the difference. The candidate result is numerically correct, but the interpretation of the task is incorrect. Therefore, the answer fails to satisfy the task as posed."
+        ],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 4.015976882074028,
+        "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-4-supervision",
+        "executions": [
+          {
+            "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-4-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate result of 20 is correct, but the task states that Julian is 20 years younger than Frederick, not that Julian is 20 years old. The candidate output is numerically correct but misinterprets the question. The task asks for Julian's age given Frederick's age, and the candidate incorrectly returns 20 as the answer, which is the age difference, not Julian's actual age. Thus, the answer is factually incorrect in context.\",\n  \"issues\": [\n    \"The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct only if the age difference is 20. However, the task states Julian is 20 years younger than Frederick, so Julian's age is 40 - 20 = 20. This calculation is correct, but the reasoning is flawed because the output is presented as Julian's age, not the difference. The candidate result is numerically correct, but the interpretation of the task is incorrect. Therefore, the answer fails to satisfy the task as posed.\"\n  ]\n}",
+            "confidence": 0.1,
+            "status": "succeeded",
+            "latency_s": 4.015976882074028,
+            "prompt_tokens": 821,
+            "completion_tokens": 300,
+            "total_tokens": 1121,
+            "model_load_s": 0.109026915,
+            "server_total_s": 4.0147978,
+            "error": null,
+            "result_value": {
+              "verdict": "fail",
+              "confidence": 0.1,
+              "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate result of 20 is correct, but the task states that Julian is 20 years younger than Frederick, not that Julian is 20 years old. The candidate output is numerically correct but misinterprets the question. The task asks for Julian's age given Frederick's age, and the candidate incorrectly returns 20 as the answer, which is the age difference, not Julian's actual age. Thus, the answer is factually incorrect in context.",
+              "issues": [
+                "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct only if the age difference is 20. However, the task states Julian is 20 years younger than Frederick, so Julian's age is 40 - 20 = 20. This calculation is correct, but the reasoning is flawed because the output is presented as Julian's age, not the difference. The candidate result is numerically correct, but the interpretation of the task is incorrect. Therefore, the answer fails to satisfy the task as posed."
+              ]
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": 0.1,
+      "supervisor_verdict": "fail",
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 4,
+        "escalation_count": 3,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Julian is 20 years younger than Frederick. If Frederick is {frederick_age} years old, how old is Julian?",
+                "task_type": "arithmetic",
+                "output_name": "julian_age",
+                "output_type": "number",
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "frederick_age",
+                    "type": "number",
+                    "result": 40
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.75,
+                "is_bottleneck": true,
+                "dependency_impact": 0.825,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 20,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "20",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 3.789366403128952,
+                  "prompt_tokens": 363,
+                  "completion_tokens": 14,
+                  "total_tokens": 377,
+                  "model_load_s": 1.821459365,
+                  "server_total_s": 3.788145984,
+                  "error": null,
+                  "result_value": 20
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 363,
+                  "known_sum": 363,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 377,
+                  "known_sum": 377,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 3.789366403128952,
+                  "known_sum": 3.789366403128952,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 3.788145984,
+                  "known_sum": 3.788145984,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.1,
+              "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. This is a material error in understanding the relationship."
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 4.52644804189913,
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-1-supervision",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.\",\n  \"issues\": [\n    \"The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. This is a material error in understanding the relationship.\"\n  ]\n}",
+                  "confidence": 0.1,
+                  "status": "succeeded",
+                  "latency_s": 4.52644804189913,
+                  "prompt_tokens": 821,
+                  "completion_tokens": 242,
+                  "total_tokens": 1063,
+                  "model_load_s": 2.002715696,
+                  "server_total_s": 4.525134777,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.1,
+                    "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.",
+                    "issues": [
+                      "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. This is a material error in understanding the relationship."
+                    ]
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          },
+          {
+            "purpose": "execution",
+            "tier": "medium",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Julian is 20 years younger than Frederick. If Frederick is {frederick_age} years old, how old is Julian?",
+                "task_type": "arithmetic",
+                "output_name": "julian_age",
+                "output_type": "number",
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "frederick_age",
+                    "type": "number",
+                    "result": 40
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.75,
+                "is_bottleneck": true,
+                "dependency_impact": 0.825,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 20,
+              "confidence": 1.0,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-2",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "20",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 17.38860208587721,
+                  "prompt_tokens": 360,
+                  "completion_tokens": 14,
+                  "total_tokens": 374,
+                  "model_load_s": 11.446137208,
+                  "server_total_s": 17.374957162,
+                  "error": null,
+                  "result_value": 20
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 360,
+                  "known_sum": 360,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 374,
+                  "known_sum": 374,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 17.38860208587721,
+                  "known_sum": 17.38860208587721,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 17.374957162,
+                  "known_sum": 17.374957162,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.1,
+              "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate fails to apply the correct arithmetic: 40 - 20 = 20, which is correct, but the output is presented as if it were the age of Julian, which it is. However, the task asks for Julian's age given Frederick's age, and the arithmetic is correct. Thus, the result is correct, and the verdict should be 'pass'. This indicates a contradiction in the evaluation. After reevaluation: the candidate's result of 20 is correct given Frederick is 40 and Julian is 20 years younger. Therefore, the verdict is actually 'pass'.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 5.305845194961876,
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-2-supervision",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-2-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate fails to apply the correct arithmetic: 40 - 20 = 20, which is correct, but the output is presented as if it were the age of Julian, which it is. However, the task asks for Julian's age given Frederick's age, and the arithmetic is correct. Thus, the result is correct, and the verdict should be 'pass'. This indicates a contradiction in the evaluation. After reevaluation: the candidate's result of 20 is correct given Frederick is 40 and Julian is 20 years younger. Therefore, the verdict is actually 'pass'.\",\n  \"issues\": []\n}\n",
+                  "confidence": 0.1,
+                  "status": "succeeded",
+                  "latency_s": 5.305845194961876,
+                  "prompt_tokens": 821,
+                  "completion_tokens": 243,
+                  "total_tokens": 1064,
+                  "model_load_s": 2.021592438,
+                  "server_total_s": 5.304244051,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.1,
+                    "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate fails to apply the correct arithmetic: 40 - 20 = 20, which is correct, but the output is presented as if it were the age of Julian, which it is. However, the task asks for Julian's age given Frederick's age, and the arithmetic is correct. Thus, the result is correct, and the verdict should be 'pass'. This indicates a contradiction in the evaluation. After reevaluation: the candidate's result of 20 is correct given Frederick is 40 and Julian is 20 years younger. Therefore, the verdict is actually 'pass'.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          },
+          {
+            "purpose": "execution",
+            "tier": "large",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Julian is 20 years younger than Frederick. If Frederick is {frederick_age} years old, how old is Julian?",
+                "task_type": "arithmetic",
+                "output_name": "julian_age",
+                "output_type": "number",
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "frederick_age",
+                    "type": "number",
+                    "result": 40
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.75,
+                "is_bottleneck": true,
+                "dependency_impact": 0.825,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "large",
+              "status": "succeeded",
+              "result": 20,
+              "confidence": 1.0,
+              "selected_model_tier": "large",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-3",
+                  "tier": "large",
+                  "model": "qwen3:32b-q4_K_M",
+                  "output_text": "20",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 43.78651247499511,
+                  "prompt_tokens": 351,
+                  "completion_tokens": 14,
+                  "total_tokens": 365,
+                  "model_load_s": 30.744620662,
+                  "server_total_s": 43.784990131,
+                  "error": null,
+                  "result_value": 20
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 351,
+                  "known_sum": 351,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 365,
+                  "known_sum": 365,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 43.78651247499511,
+                  "known_sum": 43.78651247499511,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 43.784990131,
+                  "known_sum": 43.784990131,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.1,
+              "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. However, if Julian is 20 years younger than Frederick and Frederick is 40, then Julian is 20 years old. This is mathematically correct. Therefore, the candidate answer is actually correct in value. The error in reasoning is not present. Thus, the verdict should be 'pass'."
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 11.21503969305195,
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-3-supervision",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-3-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.\",\n  \"issues\": [\n    \"The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. However, if Julian is 20 years younger than Frederick and Frederick is 40, then Julian is 20 years old. This is mathematically correct. Therefore, the candidate answer is actually correct in value. The error in reasoning is not present. Thus, the verdict should be 'pass'.\"\n  ]\n}",
+                  "confidence": 0.1,
+                  "status": "succeeded",
+                  "latency_s": 11.21503969305195,
+                  "prompt_tokens": 821,
+                  "completion_tokens": 296,
+                  "total_tokens": 1117,
+                  "model_load_s": 7.213686895,
+                  "server_total_s": 11.213467292,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.1,
+                    "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.",
+                    "issues": [
+                      "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. However, if Julian is 20 years younger than Frederick and Frederick is 40, then Julian is 20 years old. This is mathematically correct. Therefore, the candidate answer is actually correct in value. The error in reasoning is not present. Thus, the verdict should be 'pass'."
+                    ]
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          },
+          {
+            "purpose": "execution",
+            "tier": "ensemble",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Julian is 20 years younger than Frederick. If Frederick is {frederick_age} years old, how old is Julian?",
+                "task_type": "arithmetic",
+                "output_name": "julian_age",
+                "output_type": "number",
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "frederick_age",
+                    "type": "number",
+                    "result": 40
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.75,
+                "is_bottleneck": true,
+                "dependency_impact": 0.825,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "ensemble",
+              "ensemble_candidates": [
+                {
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "status": "succeeded",
+                  "reused": true,
+                  "source_request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-1"
+                },
+                {
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "status": "succeeded",
+                  "reused": true,
+                  "source_request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-2"
+                },
+                {
+                  "tier": "large",
+                  "model": "qwen3:32b-q4_K_M",
+                  "status": "succeeded",
+                  "reused": true,
+                  "source_request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-3"
+                }
+              ],
+              "ensemble_reused_models": 3,
+              "ensemble_fresh_model_calls": 0,
+              "status": "succeeded",
+              "result": 20,
+              "confidence": 1.0,
+              "selected_model_confidence": 1.0,
+              "ensemble_support": {
+                "winning_support": 6.0,
+                "total_support": 6.0,
+                "support_fraction": 1.0,
+                "agreement_count": 3,
+                "successful_model_count": 3
+              },
+              "selected_model_tier": "large",
+              "ensemble_degraded": false,
+              "ensemble_successful_models": 3,
+              "ensemble_expected_models": 3,
+              "ensemble_failed_tiers": [],
+              "ensemble_vote": [
+                {
+                  "tier": "small",
+                  "status": "succeeded",
+                  "confidence": 1.0,
+                  "weight": 1.0,
+                  "weighted_support": 1.0,
+                  "group_id": 0,
+                  "group_support": 6.0,
+                  "in_winning_group": true,
+                  "selected_output": false
+                },
+                {
+                  "tier": "medium",
+                  "status": "succeeded",
+                  "confidence": 1.0,
+                  "weight": 2.0,
+                  "weighted_support": 2.0,
+                  "group_id": 0,
+                  "group_support": 6.0,
+                  "in_winning_group": true,
+                  "selected_output": false
+                },
+                {
+                  "tier": "large",
+                  "status": "succeeded",
+                  "confidence": 1.0,
+                  "weight": 3.0,
+                  "weighted_support": 3.0,
+                  "group_id": 0,
+                  "group_support": 6.0,
+                  "in_winning_group": true,
+                  "selected_output": true
+                }
+              ],
+              "semantic_grouping": {
+                "method": "deterministic",
+                "fallback_reason": null
+              },
+              "executions": [],
+              "accounting": {
+                "model_call_count": 0,
+                "prompt_tokens": {
+                  "total": 0,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 0,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 0,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 0,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 0,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.1,
+              "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate result of 20 is correct, but the task states that Julian is 20 years younger than Frederick, not that Julian is 20 years old. The candidate output is numerically correct but misinterprets the question. The task asks for Julian's age given Frederick's age, and the candidate incorrectly returns 20 as the answer, which is the age difference, not Julian's actual age. Thus, the answer is factually incorrect in context.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct only if the age difference is 20. However, the task states Julian is 20 years younger than Frederick, so Julian's age is 40 - 20 = 20. This calculation is correct, but the reasoning is flawed because the output is presented as Julian's age, not the difference. The candidate result is numerically correct, but the interpretation of the task is incorrect. Therefore, the answer fails to satisfy the task as posed."
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 4.015976882074028,
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-4-supervision",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-4-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate result of 20 is correct, but the task states that Julian is 20 years younger than Frederick, not that Julian is 20 years old. The candidate output is numerically correct but misinterprets the question. The task asks for Julian's age given Frederick's age, and the candidate incorrectly returns 20 as the answer, which is the age difference, not Julian's actual age. Thus, the answer is factually incorrect in context.\",\n  \"issues\": [\n    \"The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct only if the age difference is 20. However, the task states Julian is 20 years younger than Frederick, so Julian's age is 40 - 20 = 20. This calculation is correct, but the reasoning is flawed because the output is presented as Julian's age, not the difference. The candidate result is numerically correct, but the interpretation of the task is incorrect. Therefore, the answer fails to satisfy the task as posed.\"\n  ]\n}",
+                  "confidence": 0.1,
+                  "status": "succeeded",
+                  "latency_s": 4.015976882074028,
+                  "prompt_tokens": 821,
+                  "completion_tokens": 300,
+                  "total_tokens": 1121,
+                  "model_load_s": 0.109026915,
+                  "server_total_s": 4.0147978,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.1,
+                    "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate result of 20 is correct, but the task states that Julian is 20 years younger than Frederick, not that Julian is 20 years old. The candidate output is numerically correct but misinterprets the question. The task asks for Julian's age given Frederick's age, and the candidate incorrectly returns 20 as the answer, which is the age difference, not Julian's actual age. Thus, the answer is factually incorrect in context.",
+                    "issues": [
+                      "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct only if the age difference is 20. However, the task states Julian is 20 years younger than Frederick, so Julian's age is 40 - 20 = 20. This calculation is correct, but the reasoning is flawed because the output is presented as Julian's age, not the difference. The candidate result is numerically correct, but the interpretation of the task is incorrect. Therefore, the answer fails to satisfy the task as posed."
+                    ]
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          }
+        ],
+        "decisions": [
+          {
+            "action": "ESCALATE",
+            "from_tier": "small",
+            "to_tier": "medium",
+            "reason": "supervisor_rejected_candidate",
+            "candidate_confidence": 1.0,
+            "supervisor_confidence": 0.1,
+            "supervisor_verdict": "fail"
+          },
+          {
+            "action": "ESCALATE",
+            "from_tier": "medium",
+            "to_tier": "large",
+            "reason": "supervisor_rejected_candidate",
+            "candidate_confidence": 1.0,
+            "supervisor_confidence": 0.1,
+            "supervisor_verdict": "fail"
+          },
+          {
+            "action": "ESCALATE",
+            "from_tier": "large",
+            "to_tier": "ensemble",
+            "reason": "supervisor_rejected_candidate",
+            "candidate_confidence": 1.0,
+            "supervisor_confidence": 0.1,
+            "supervisor_verdict": "fail"
+          }
+        ],
+        "termination_reason": "supervisor_rejected_candidate_no_escalation_remaining",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "very_high",
+          "max_escalations": 3,
+          "max_tier": "ensemble",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": true,
+          "structural_priority": true,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": true
+      },
+      "log_id": "aa4af89f684f40b58f3ad204686fcc19",
+      "saved_to": "executor/execution_outputs/workflows/kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873/subtasks/s2.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s3": {
+      "node_id": "s3",
+      "subtask": {
+        "id": "s3",
+        "description": "Kyle is 5 years older than Julian. If Julian is {julian_age} years old, how old is Kyle?",
+        "task_type": "arithmetic",
+        "output_name": "kyle_age",
+        "output_type": "number",
+        "depends_on": [
+          "s2"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s2",
+            "name": "julian_age",
+            "type": "number",
+            "result": 20
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.5,
+        "is_bottleneck": true,
+        "dependency_impact": 0.65,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 25,
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s3-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "25",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 3.9138271110132337,
+          "prompt_tokens": 322,
+          "completion_tokens": 14,
+          "total_tokens": 336,
+          "model_load_s": 1.809206421,
+          "server_total_s": 3.912418487,
+          "error": null,
+          "result_value": 25
+        },
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s3-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"The input specifies that Julian is 20 years old, and Kyle is 5 years older than Julian. Therefore, Kyle is 20 + 5 = 25 years old, which matches the candidate result.\",\n  \"issues\": []\n}",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 13.416284745093435,
+          "prompt_tokens": 817,
+          "completion_tokens": 75,
+          "total_tokens": 892,
+          "model_load_s": 12.623121034,
+          "server_total_s": 13.414726629,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 1.0,
+            "reason": "The input specifies that Julian is 20 years old, and Kyle is 5 years older than Julian. Therefore, Kyle is 20 + 5 = 25 years old, which matches the candidate result.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 1139,
+          "known_sum": 1139,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 89,
+          "known_sum": 89,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 1228,
+          "known_sum": 1228,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 17.33011185610667,
+          "known_sum": 17.33011185610667,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 17.327145116,
+          "known_sum": 17.327145116,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 17.336692207027227
+      },
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s3",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "supervisor_pass",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 1.0,
+        "reason": "The input specifies that Julian is 20 years old, and Kyle is 5 years older than Julian. Therefore, Kyle is 20 + 5 = 25 years old, which matches the candidate result.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 13.416284745093435,
+        "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s3-1-supervision",
+        "executions": [
+          {
+            "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s3-1-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"The input specifies that Julian is 20 years old, and Kyle is 5 years older than Julian. Therefore, Kyle is 20 + 5 = 25 years old, which matches the candidate result.\",\n  \"issues\": []\n}",
+            "confidence": 1.0,
+            "status": "succeeded",
+            "latency_s": 13.416284745093435,
+            "prompt_tokens": 817,
+            "completion_tokens": 75,
+            "total_tokens": 892,
+            "model_load_s": 12.623121034,
+            "server_total_s": 13.414726629,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 1.0,
+              "reason": "The input specifies that Julian is 20 years old, and Kyle is 5 years older than Julian. Therefore, Kyle is 20 + 5 = 25 years old, which matches the candidate result.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": 1.0,
+      "supervisor_verdict": "pass",
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s3",
+              "subtask": {
+                "id": "s3",
+                "description": "Kyle is 5 years older than Julian. If Julian is {julian_age} years old, how old is Kyle?",
+                "task_type": "arithmetic",
+                "output_name": "kyle_age",
+                "output_type": "number",
+                "depends_on": [
+                  "s2"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s2",
+                    "name": "julian_age",
+                    "type": "number",
+                    "result": 20
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.5,
+                "is_bottleneck": true,
+                "dependency_impact": 0.65,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 25,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s3-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "25",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 3.9138271110132337,
+                  "prompt_tokens": 322,
+                  "completion_tokens": 14,
+                  "total_tokens": 336,
+                  "model_load_s": 1.809206421,
+                  "server_total_s": 3.912418487,
+                  "error": null,
+                  "result_value": 25
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 322,
+                  "known_sum": 322,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 336,
+                  "known_sum": 336,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 3.9138271110132337,
+                  "known_sum": 3.9138271110132337,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 3.912418487,
+                  "known_sum": 3.912418487,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 1.0,
+              "reason": "The input specifies that Julian is 20 years old, and Kyle is 5 years older than Julian. Therefore, Kyle is 20 + 5 = 25 years old, which matches the candidate result.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 13.416284745093435,
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s3-1-supervision",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s3-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"The input specifies that Julian is 20 years old, and Kyle is 5 years older than Julian. Therefore, Kyle is 20 + 5 = 25 years old, which matches the candidate result.\",\n  \"issues\": []\n}",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 13.416284745093435,
+                  "prompt_tokens": 817,
+                  "completion_tokens": 75,
+                  "total_tokens": 892,
+                  "model_load_s": 12.623121034,
+                  "server_total_s": 13.414726629,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 1.0,
+                    "reason": "The input specifies that Julian is 20 years old, and Kyle is 5 years older than Julian. Therefore, Kyle is 20 + 5 = 25 years old, which matches the candidate result.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "high",
+          "max_escalations": 2,
+          "max_tier": "large",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": false,
+          "structural_priority": true,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "c51a660036c54d91aeb1557969af802e",
+      "saved_to": "executor/execution_outputs/workflows/kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873/subtasks/s3.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s4": {
+      "node_id": "s4",
+      "subtask": {
+        "id": "s4",
+        "description": "Kyle's age is {kyle_age}. What is the final answer?",
+        "task_type": "arithmetic",
+        "output_name": "final_answer",
+        "output_type": "number",
+        "depends_on": [
+          "s3"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s3",
+            "name": "kyle_age",
+            "type": "number",
+            "result": 25
+          }
+        ],
+        "is_terminal": true,
+        "reach": 0.25,
+        "is_bottleneck": true,
+        "dependency_impact": 0.475,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 25,
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s4-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "25",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 3.5507825780659914,
+          "prompt_tokens": 309,
+          "completion_tokens": 14,
+          "total_tokens": 323,
+          "model_load_s": 1.83382122,
+          "server_total_s": 3.549371745,
+          "error": null,
+          "result_value": 25
+        },
+        {
+          "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s4-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"pass\", \"confidence\": 1.0, \"reason\": \"The candidate output matches the provided input value for kyle_age, and the task requires only the final answer, which is correctly returned as 25.\", \"issues\": []}",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 10.946925245923921,
+          "prompt_tokens": 806,
+          "completion_tokens": 56,
+          "total_tokens": 862,
+          "model_load_s": 2.019742957,
+          "server_total_s": 10.945465487,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 1.0,
+            "reason": "The candidate output matches the provided input value for kyle_age, and the task requires only the final answer, which is correctly returned as 25.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 1115,
+          "known_sum": 1115,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 70,
+          "known_sum": 70,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 1185,
+          "known_sum": 1185,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 14.497707823989913,
+          "known_sum": 14.497707823989913,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 14.494837232,
+          "known_sum": 14.494837232,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 14.5041372270789
+      },
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s4",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "supervisor_pass",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 1.0,
+        "reason": "The candidate output matches the provided input value for kyle_age, and the task requires only the final answer, which is correctly returned as 25.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 10.946925245923921,
+        "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s4-1-supervision",
+        "executions": [
+          {
+            "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s4-1-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\"verdict\": \"pass\", \"confidence\": 1.0, \"reason\": \"The candidate output matches the provided input value for kyle_age, and the task requires only the final answer, which is correctly returned as 25.\", \"issues\": []}",
+            "confidence": 1.0,
+            "status": "succeeded",
+            "latency_s": 10.946925245923921,
+            "prompt_tokens": 806,
+            "completion_tokens": 56,
+            "total_tokens": 862,
+            "model_load_s": 2.019742957,
+            "server_total_s": 10.945465487,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 1.0,
+              "reason": "The candidate output matches the provided input value for kyle_age, and the task requires only the final answer, which is correctly returned as 25.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": 1.0,
+      "supervisor_verdict": "pass",
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s4",
+              "subtask": {
+                "id": "s4",
+                "description": "Kyle's age is {kyle_age}. What is the final answer?",
+                "task_type": "arithmetic",
+                "output_name": "final_answer",
+                "output_type": "number",
+                "depends_on": [
+                  "s3"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s3",
+                    "name": "kyle_age",
+                    "type": "number",
+                    "result": 25
+                  }
+                ],
+                "is_terminal": true,
+                "reach": 0.25,
+                "is_bottleneck": true,
+                "dependency_impact": 0.475,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 25,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s4-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "25",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 3.5507825780659914,
+                  "prompt_tokens": 309,
+                  "completion_tokens": 14,
+                  "total_tokens": 323,
+                  "model_load_s": 1.83382122,
+                  "server_total_s": 3.549371745,
+                  "error": null,
+                  "result_value": 25
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 309,
+                  "known_sum": 309,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 323,
+                  "known_sum": 323,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 3.5507825780659914,
+                  "known_sum": 3.5507825780659914,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 3.549371745,
+                  "known_sum": 3.549371745,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 1.0,
+              "reason": "The candidate output matches the provided input value for kyle_age, and the task requires only the final answer, which is correctly returned as 25.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 10.946925245923921,
+              "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s4-1-supervision",
+              "executions": [
+                {
+                  "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s4-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"pass\", \"confidence\": 1.0, \"reason\": \"The candidate output matches the provided input value for kyle_age, and the task requires only the final answer, which is correctly returned as 25.\", \"issues\": []}",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 10.946925245923921,
+                  "prompt_tokens": 806,
+                  "completion_tokens": 56,
+                  "total_tokens": 862,
+                  "model_load_s": 2.019742957,
+                  "server_total_s": 10.945465487,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 1.0,
+                    "reason": "The candidate output matches the provided input value for kyle_age, and the task requires only the final answer, which is correctly returned as 25.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "high",
+          "max_escalations": 2,
+          "max_tier": "large",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": false,
+          "structural_priority": true,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "60b539a00f1d4ecebe0da10b88f300d3",
+      "saved_to": "executor/execution_outputs/workflows/kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873/subtasks/s4.json",
+      "execution_route": "ordinary_executor"
+    }
+  },
+  "executions": [
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "40",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 6.2141197950113565,
+      "prompt_tokens": 364,
+      "completion_tokens": 17,
+      "total_tokens": 381,
+      "model_load_s": 4.404795413,
+      "server_total_s": 6.072662256,
+      "error": null,
+      "result_value": 40
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.95, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.\", \"issues\": []}",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 5.872112452052534,
+      "prompt_tokens": 776,
+      "completion_tokens": 63,
+      "total_tokens": 839,
+      "model_load_s": 5.100716755,
+      "server_total_s": 5.870629794,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-cross_check-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "40",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 26.41437904909253,
+      "prompt_tokens": 339,
+      "completion_tokens": 17,
+      "total_tokens": 356,
+      "model_load_s": 20.643583414,
+      "server_total_s": 26.412855356,
+      "error": null,
+      "result_value": 40
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s1-cross_check-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.\", \"issues\": []}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 4.368820040021092,
+      "prompt_tokens": 778,
+      "completion_tokens": 63,
+      "total_tokens": 841,
+      "model_load_s": 3.386805368,
+      "server_total_s": 4.367288882,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.99,
+        "reason": "The candidate correctly computes that if Tyson is 20 and Frederick is 2 times older, then Frederick is 40. The arithmetic is valid and supported by the task description.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "20",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 3.789366403128952,
+      "prompt_tokens": 363,
+      "completion_tokens": 14,
+      "total_tokens": 377,
+      "model_load_s": 1.821459365,
+      "server_total_s": 3.788145984,
+      "error": null,
+      "result_value": 20
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.\",\n  \"issues\": [\n    \"The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. This is a material error in understanding the relationship.\"\n  ]\n}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 4.52644804189913,
+      "prompt_tokens": 821,
+      "completion_tokens": 242,
+      "total_tokens": 1063,
+      "model_load_s": 2.002715696,
+      "server_total_s": 4.525134777,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.",
+        "issues": [
+          "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. This is a material error in understanding the relationship."
+        ]
+      }
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "20",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 17.38860208587721,
+      "prompt_tokens": 360,
+      "completion_tokens": 14,
+      "total_tokens": 374,
+      "model_load_s": 11.446137208,
+      "server_total_s": 17.374957162,
+      "error": null,
+      "result_value": 20
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate fails to apply the correct arithmetic: 40 - 20 = 20, which is correct, but the output is presented as if it were the age of Julian, which it is. However, the task asks for Julian's age given Frederick's age, and the arithmetic is correct. Thus, the result is correct, and the verdict should be 'pass'. This indicates a contradiction in the evaluation. After reevaluation: the candidate's result of 20 is correct given Frederick is 40 and Julian is 20 years younger. Therefore, the verdict is actually 'pass'.\",\n  \"issues\": []\n}\n",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 5.305845194961876,
+      "prompt_tokens": 821,
+      "completion_tokens": 243,
+      "total_tokens": 1064,
+      "model_load_s": 2.021592438,
+      "server_total_s": 5.304244051,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate fails to apply the correct arithmetic: 40 - 20 = 20, which is correct, but the output is presented as if it were the age of Julian, which it is. However, the task asks for Julian's age given Frederick's age, and the arithmetic is correct. Thus, the result is correct, and the verdict should be 'pass'. This indicates a contradiction in the evaluation. After reevaluation: the candidate's result of 20 is correct given Frederick is 40 and Julian is 20 years younger. Therefore, the verdict is actually 'pass'.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-3",
+      "tier": "large",
+      "model": "qwen3:32b-q4_K_M",
+      "output_text": "20",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 43.78651247499511,
+      "prompt_tokens": 351,
+      "completion_tokens": 14,
+      "total_tokens": 365,
+      "model_load_s": 30.744620662,
+      "server_total_s": 43.784990131,
+      "error": null,
+      "result_value": 20
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-3-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.\",\n  \"issues\": [\n    \"The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. However, if Julian is 20 years younger than Frederick and Frederick is 40, then Julian is 20 years old. This is mathematically correct. Therefore, the candidate answer is actually correct in value. The error in reasoning is not present. Thus, the verdict should be 'pass'.\"\n  ]\n}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 11.21503969305195,
+      "prompt_tokens": 821,
+      "completion_tokens": 296,
+      "total_tokens": 1117,
+      "model_load_s": 7.213686895,
+      "server_total_s": 11.213467292,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate correctly computes 20, but the task states Julian is 20 years younger than Frederick, not that Julian is 20 years old. The result 20 is numerically correct for age, but the reasoning is flawed because the candidate output does not reflect the correct interpretation of the relationship. The task asks for Julian's age given Frederick's age, and the candidate returns 20, which is the age difference, not Julian's actual age. Thus, the answer is incorrect in context.",
+        "issues": [
+          "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct numerically, but the task is misinterpreted as returning the difference rather than the actual age. However, if Julian is 20 years younger than Frederick and Frederick is 40, then Julian is 20 years old. This is mathematically correct. Therefore, the candidate answer is actually correct in value. The error in reasoning is not present. Thus, the verdict should be 'pass'."
+        ]
+      }
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s2-4-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate result of 20 is correct, but the task states that Julian is 20 years younger than Frederick, not that Julian is 20 years old. The candidate output is numerically correct but misinterprets the question. The task asks for Julian's age given Frederick's age, and the candidate incorrectly returns 20 as the answer, which is the age difference, not Julian's actual age. Thus, the answer is factually incorrect in context.\",\n  \"issues\": [\n    \"The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct only if the age difference is 20. However, the task states Julian is 20 years younger than Frederick, so Julian's age is 40 - 20 = 20. This calculation is correct, but the reasoning is flawed because the output is presented as Julian's age, not the difference. The candidate result is numerically correct, but the interpretation of the task is incorrect. Therefore, the answer fails to satisfy the task as posed.\"\n  ]\n}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 4.015976882074028,
+      "prompt_tokens": 821,
+      "completion_tokens": 300,
+      "total_tokens": 1121,
+      "model_load_s": 0.109026915,
+      "server_total_s": 4.0147978,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "Julian is 20 years younger than Frederick, so if Frederick is 40 years old, Julian should be 40 - 20 = 20 years old. The candidate result of 20 is correct, but the task states that Julian is 20 years younger than Frederick, not that Julian is 20 years old. The candidate output is numerically correct but misinterprets the question. The task asks for Julian's age given Frederick's age, and the candidate incorrectly returns 20 as the answer, which is the age difference, not Julian's actual age. Thus, the answer is factually incorrect in context.",
+        "issues": [
+          "The candidate output of 20 is the age difference, not Julian's actual age. Given Frederick is 40, Julian should be 20 years old, which is correct only if the age difference is 20. However, the task states Julian is 20 years younger than Frederick, so Julian's age is 40 - 20 = 20. This calculation is correct, but the reasoning is flawed because the output is presented as Julian's age, not the difference. The candidate result is numerically correct, but the interpretation of the task is incorrect. Therefore, the answer fails to satisfy the task as posed."
+        ]
+      }
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s3-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "25",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 3.9138271110132337,
+      "prompt_tokens": 322,
+      "completion_tokens": 14,
+      "total_tokens": 336,
+      "model_load_s": 1.809206421,
+      "server_total_s": 3.912418487,
+      "error": null,
+      "result_value": 25
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s3-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"The input specifies that Julian is 20 years old, and Kyle is 5 years older than Julian. Therefore, Kyle is 20 + 5 = 25 years old, which matches the candidate result.\",\n  \"issues\": []\n}",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 13.416284745093435,
+      "prompt_tokens": 817,
+      "completion_tokens": 75,
+      "total_tokens": 892,
+      "model_load_s": 12.623121034,
+      "server_total_s": 13.414726629,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "reason": "The input specifies that Julian is 20 years old, and Kyle is 5 years older than Julian. Therefore, Kyle is 20 + 5 = 25 years old, which matches the candidate result.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s4-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "25",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 3.5507825780659914,
+      "prompt_tokens": 309,
+      "completion_tokens": 14,
+      "total_tokens": 323,
+      "model_load_s": 1.83382122,
+      "server_total_s": 3.549371745,
+      "error": null,
+      "result_value": 25
+    },
+    {
+      "request_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873-s4-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"pass\", \"confidence\": 1.0, \"reason\": \"The candidate output matches the provided input value for kyle_age, and the task requires only the final answer, which is correctly returned as 25.\", \"issues\": []}",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 10.946925245923921,
+      "prompt_tokens": 806,
+      "completion_tokens": 56,
+      "total_tokens": 862,
+      "model_load_s": 2.019742957,
+      "server_total_s": 10.945465487,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "reason": "The candidate output matches the provided input value for kyle_age, and the task requires only the final answer, which is correctly returned as 25.",
+        "issues": []
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 15,
+    "prompt_tokens": {
+      "total": 8869,
+      "known_sum": 8869,
+      "calls_with_data": 15,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 1442,
+      "known_sum": 1442,
+      "calls_with_data": 15,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 10311,
+      "known_sum": 10311,
+      "calls_with_data": 15,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 164.72504179226235,
+      "known_sum": 164.72504179226235,
+      "calls_with_data": 15,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 164.551155833,
+      "known_sum": 164.551155833,
+      "calls_with_data": 15,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "known_model_call_count": 15,
+    "complete": true,
+    "incomplete_node_ids": [],
+    "workflow_wall_clock_s": 164.8415642788168
+  },
+  "execution_summary": {
+    "completed_subtask_count": 4,
+    "total_subtask_count": 4,
+    "model_call_count": 15,
+    "reviewer_model_call_count": 8,
+    "escalation_count": 3,
+    "same_tier_retry_count": 0,
+    "cross_check_count": 1,
+    "cross_check_follow_up_count": 0,
+    "known_model_call_count": 15,
+    "accounting_complete": true,
+    "combiner_node_count": 0,
+    "combiner_model_call_count": 0,
+    "workflow_wall_clock_s": 164.8415642788168
+  },
+  "final_answer_file": "executor/execution_outputs/workflows/kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873/final_answer.json",
+  "final_answer_save_error": null,
+  "log_id": "00527fe481754603a1cd0d05d3cab803",
+  "saved_to": "executor/execution_outputs/workflows/kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873/workflow_summary.json"
+}

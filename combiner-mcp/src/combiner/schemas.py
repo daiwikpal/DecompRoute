@@ -32,9 +32,17 @@ class CombinedOutput(BaseModel):
     """Synthesized answer and traceability/completeness metadata."""
 
     answer: str
+    
+    # Typed child-node output for Executor integration.
+    # Legacy answer-only synthesis leaves these fields unset.
+    result_value: Any = None
+    result_type: Literal[
+        "number", "text", "list", "boolean", "code", "label"
+    ] | None = None
     source_task_ids: list[str]
     combination_confidence: float = Field(ge=0.0, le=1.0)
     confidence_reason: str
+    executions: list[dict[str, Any]] = Field(default_factory=list)
     workflow_metadata: dict[str, Any] = Field(default_factory=dict)
     unexecuted_task_ids: list[str] = Field(default_factory=list)
     failed_task_ids: list[str] = Field(default_factory=list)

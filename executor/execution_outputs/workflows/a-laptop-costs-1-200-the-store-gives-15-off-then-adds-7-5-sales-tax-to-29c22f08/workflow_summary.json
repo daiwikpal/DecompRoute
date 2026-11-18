@@ -1,0 +1,1647 @@
+{
+  "run_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08",
+  "query": "A laptop costs $1,200. The store gives 15% off, then adds 7.5% sales tax to the discounted price. What are the discount amount, the tax amount, and the final price?",
+  "status": "succeeded",
+  "terminal_id": "s3",
+  "final_answer": 1110,
+  "needs_review": false,
+  "stopped_at": null,
+  "error": null,
+  "execution_order": [
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "initial_tiers": {
+    "s1": "small",
+    "s2": "small",
+    "s3": "small"
+  },
+  "combiner_enabled": true,
+  "outputs": {
+    "s1": 180,
+    "s2": 90,
+    "s3": 1110
+  },
+  "node_results": {
+    "s1": {
+      "node_id": "s1",
+      "subtask": {
+        "id": "s1",
+        "description": "Calculate the discount amount on a laptop priced at $1200 with a 15% off.",
+        "task_type": "arithmetic",
+        "output_name": "discount_amount",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [],
+        "complexity": 2,
+        "inputs": [],
+        "is_terminal": false,
+        "reach": 1.0,
+        "is_bottleneck": true,
+        "dependency_impact": 1.0,
+        "impact_level": "very_high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 180,
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "180",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 4.94582132389769,
+          "prompt_tokens": 526,
+          "completion_tokens": 18,
+          "total_tokens": 544,
+          "model_load_s": 2.213847233,
+          "server_total_s": 4.944320377,
+          "error": null,
+          "result_value": 180
+        },
+        {
+          "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.\",\n  \"issues\": []\n}",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 10.29172710585408,
+          "prompt_tokens": 782,
+          "completion_tokens": 69,
+          "total_tokens": 851,
+          "model_load_s": 2.035790766,
+          "server_total_s": 10.290212091,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.99,
+            "reason": "A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.",
+            "issues": []
+          }
+        },
+        {
+          "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-cross_check-2",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "180",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 19.802591047016904,
+          "prompt_tokens": 509,
+          "completion_tokens": 18,
+          "total_tokens": 527,
+          "model_load_s": 14.444012822,
+          "server_total_s": 19.792682678,
+          "error": null,
+          "result_value": 180
+        },
+        {
+          "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-cross_check-2-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.\",\n  \"issues\": []\n}",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 20.101127713220194,
+          "prompt_tokens": 784,
+          "completion_tokens": 69,
+          "total_tokens": 853,
+          "model_load_s": 19.434648837,
+          "server_total_s": 20.099681255,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.99,
+            "reason": "A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 4,
+        "prompt_tokens": {
+          "total": 2601,
+          "known_sum": 2601,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 174,
+          "known_sum": 174,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 2775,
+          "known_sum": 2775,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 55.14126718998887,
+          "known_sum": 55.14126718998887,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 55.126896401,
+          "known_sum": 55.126896401,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 55.14793782890774
+      },
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "supervisor_pass",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 0.99,
+        "reason": "A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 10.29172710585408,
+        "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-1-supervision",
+        "executions": [
+          {
+            "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-1-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.\",\n  \"issues\": []\n}",
+            "confidence": 0.99,
+            "status": "succeeded",
+            "latency_s": 10.29172710585408,
+            "prompt_tokens": 782,
+            "completion_tokens": 69,
+            "total_tokens": 851,
+            "model_load_s": 2.035790766,
+            "server_total_s": 10.290212091,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 0.99,
+              "reason": "A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 0.95,
+      "supervisor_confidence": 0.99,
+      "supervisor_verdict": "pass",
+      "effective_confidence": 0.95,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": true,
+        "trigger_confidence_source": "supervisor",
+        "agreement": true,
+        "resolution": "consistent_across_tiers",
+        "follow_up_performed": false,
+        "original_tier": "small",
+        "check_tier": "medium",
+        "trigger_confidence": 0.99,
+        "trigger_candidate_confidence": 0.95,
+        "trigger_supervisor_confidence": 0.99,
+        "comparison_method": "deterministic",
+        "comparison_error": null
+      },
+      "escalation": {
+        "attempt_count": 2,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the discount amount on a laptop priced at $1200 with a 15% off.",
+                "task_type": "arithmetic",
+                "output_name": "discount_amount",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [],
+                "complexity": 2,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 180,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "180",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 4.94582132389769,
+                  "prompt_tokens": 526,
+                  "completion_tokens": 18,
+                  "total_tokens": 544,
+                  "model_load_s": 2.213847233,
+                  "server_total_s": 4.944320377,
+                  "error": null,
+                  "result_value": 180
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 526,
+                  "known_sum": 526,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 18,
+                  "known_sum": 18,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 544,
+                  "known_sum": 544,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 4.94582132389769,
+                  "known_sum": 4.94582132389769,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 4.944320377,
+                  "known_sum": 4.944320377,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.99,
+              "reason": "A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 10.29172710585408,
+              "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-1-supervision",
+              "executions": [
+                {
+                  "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.\",\n  \"issues\": []\n}",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 10.29172710585408,
+                  "prompt_tokens": 782,
+                  "completion_tokens": 69,
+                  "total_tokens": 851,
+                  "model_load_s": 2.035790766,
+                  "server_total_s": 10.290212091,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.99,
+                    "reason": "A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass"
+          },
+          {
+            "purpose": "cross_check",
+            "tier": "medium",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the discount amount on a laptop priced at $1200 with a 15% off.",
+                "task_type": "arithmetic",
+                "output_name": "discount_amount",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [],
+                "complexity": 2,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 180,
+              "confidence": 0.99,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-cross_check-2",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "180",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 19.802591047016904,
+                  "prompt_tokens": 509,
+                  "completion_tokens": 18,
+                  "total_tokens": 527,
+                  "model_load_s": 14.444012822,
+                  "server_total_s": 19.792682678,
+                  "error": null,
+                  "result_value": 180
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 509,
+                  "known_sum": 509,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 18,
+                  "known_sum": 18,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 527,
+                  "known_sum": 527,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 19.802591047016904,
+                  "known_sum": 19.802591047016904,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 19.792682678,
+                  "known_sum": 19.792682678,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.99,
+              "reason": "A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 20.101127713220194,
+              "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-cross_check-2-supervision",
+              "executions": [
+                {
+                  "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-cross_check-2-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.\",\n  \"issues\": []\n}",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 20.101127713220194,
+                  "prompt_tokens": 784,
+                  "completion_tokens": 69,
+                  "total_tokens": 853,
+                  "model_load_s": 19.434648837,
+                  "server_total_s": 20.099681255,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.99,
+                    "reason": "A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": null
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "very_high",
+          "max_escalations": 3,
+          "max_tier": "ensemble",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": true,
+          "structural_priority": true,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "12d140a528b245e484d9debb2fbe4a92",
+      "saved_to": "executor/execution_outputs/workflows/a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08/subtasks/s1.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s2": {
+      "node_id": "s2",
+      "subtask": {
+        "id": "s2",
+        "description": "Calculate the tax amount on the discounted price of $1200 with a 7.5% sales tax.",
+        "task_type": "arithmetic",
+        "output_name": "tax_amount",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [
+          "s1"
+        ],
+        "complexity": 2,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "discount_amount",
+            "type": "number",
+            "result": 180
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.6667,
+        "is_bottleneck": false,
+        "dependency_impact": 0.4667,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 90,
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s2-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "90",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 5.266554621979594,
+          "prompt_tokens": 625,
+          "completion_tokens": 17,
+          "total_tokens": 642,
+          "model_load_s": 1.908965011,
+          "server_total_s": 5.265033315,
+          "error": null,
+          "result_value": 90
+        },
+        {
+          "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s2-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.98,\n  \"reason\": \"The discounted price is $1200 (original $1200 minus $180 discount), and 7.5% sales tax on $1200 is calculated as 0.075 × 1200 = 90. The candidate result of 90 is correct and supported by the inputs and task description.\",\n  \"issues\": []\n}",
+          "confidence": 0.98,
+          "status": "succeeded",
+          "latency_s": 2.8967951210215688,
+          "prompt_tokens": 824,
+          "completion_tokens": 106,
+          "total_tokens": 930,
+          "model_load_s": 2.009106492,
+          "server_total_s": 2.895208125,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.98,
+            "reason": "The discounted price is $1200 (original $1200 minus $180 discount), and 7.5% sales tax on $1200 is calculated as 0.075 × 1200 = 90. The candidate result of 90 is correct and supported by the inputs and task description.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 1449,
+          "known_sum": 1449,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 123,
+          "known_sum": 123,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 1572,
+          "known_sum": 1572,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 8.163349743001163,
+          "known_sum": 8.163349743001163,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 8.16024144,
+          "known_sum": 8.16024144,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 8.193727429024875
+      },
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s2",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "supervisor_pass",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 0.98,
+        "reason": "The discounted price is $1200 (original $1200 minus $180 discount), and 7.5% sales tax on $1200 is calculated as 0.075 × 1200 = 90. The candidate result of 90 is correct and supported by the inputs and task description.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 2.8967951210215688,
+        "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s2-1-supervision",
+        "executions": [
+          {
+            "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s2-1-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.98,\n  \"reason\": \"The discounted price is $1200 (original $1200 minus $180 discount), and 7.5% sales tax on $1200 is calculated as 0.075 × 1200 = 90. The candidate result of 90 is correct and supported by the inputs and task description.\",\n  \"issues\": []\n}",
+            "confidence": 0.98,
+            "status": "succeeded",
+            "latency_s": 2.8967951210215688,
+            "prompt_tokens": 824,
+            "completion_tokens": 106,
+            "total_tokens": 930,
+            "model_load_s": 2.009106492,
+            "server_total_s": 2.895208125,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 0.98,
+              "reason": "The discounted price is $1200 (original $1200 minus $180 discount), and 7.5% sales tax on $1200 is calculated as 0.075 × 1200 = 90. The candidate result of 90 is correct and supported by the inputs and task description.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 0.95,
+      "supervisor_confidence": 0.98,
+      "supervisor_verdict": "pass",
+      "effective_confidence": 0.95,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Calculate the tax amount on the discounted price of $1200 with a 7.5% sales tax.",
+                "task_type": "arithmetic",
+                "output_name": "tax_amount",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 2,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "discount_amount",
+                    "type": "number",
+                    "result": 180
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.6667,
+                "is_bottleneck": false,
+                "dependency_impact": 0.4667,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 90,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s2-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "90",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 5.266554621979594,
+                  "prompt_tokens": 625,
+                  "completion_tokens": 17,
+                  "total_tokens": 642,
+                  "model_load_s": 1.908965011,
+                  "server_total_s": 5.265033315,
+                  "error": null,
+                  "result_value": 90
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 625,
+                  "known_sum": 625,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 17,
+                  "known_sum": 17,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 642,
+                  "known_sum": 642,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 5.266554621979594,
+                  "known_sum": 5.266554621979594,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 5.265033315,
+                  "known_sum": 5.265033315,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.98,
+              "reason": "The discounted price is $1200 (original $1200 minus $180 discount), and 7.5% sales tax on $1200 is calculated as 0.075 × 1200 = 90. The candidate result of 90 is correct and supported by the inputs and task description.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 2.8967951210215688,
+              "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s2-1-supervision",
+              "executions": [
+                {
+                  "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s2-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.98,\n  \"reason\": \"The discounted price is $1200 (original $1200 minus $180 discount), and 7.5% sales tax on $1200 is calculated as 0.075 × 1200 = 90. The candidate result of 90 is correct and supported by the inputs and task description.\",\n  \"issues\": []\n}",
+                  "confidence": 0.98,
+                  "status": "succeeded",
+                  "latency_s": 2.8967951210215688,
+                  "prompt_tokens": 824,
+                  "completion_tokens": 106,
+                  "total_tokens": 930,
+                  "model_load_s": 2.009106492,
+                  "server_total_s": 2.895208125,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.98,
+                    "reason": "The discounted price is $1200 (original $1200 minus $180 discount), and 7.5% sales tax on $1200 is calculated as 0.075 × 1200 = 90. The candidate result of 90 is correct and supported by the inputs and task description.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "high",
+          "max_escalations": 2,
+          "max_tier": "large",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "bffd93c8892d42c984be7c2ebda95cc7",
+      "saved_to": "executor/execution_outputs/workflows/a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08/subtasks/s2.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s3": {
+      "node_id": "s3",
+      "subtask": {
+        "id": "s3",
+        "description": "Calculate the final price after applying the discount and adding the tax to $1200.",
+        "task_type": "arithmetic",
+        "output_name": "final_price",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [
+          "s1",
+          "s2"
+        ],
+        "complexity": 2,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "discount_amount",
+            "type": "number",
+            "result": 180
+          },
+          {
+            "from_id": "s2",
+            "name": "tax_amount",
+            "type": "number",
+            "result": 90
+          }
+        ],
+        "is_terminal": true,
+        "reach": 0.3333,
+        "is_bottleneck": true,
+        "dependency_impact": 0.5333,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 1110,
+      "confidence": 0.95,
+      "selected_model_tier": "medium",
+      "executions": [
+        {
+          "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "1110",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 20.892148178070784,
+          "prompt_tokens": 447,
+          "completion_tokens": 19,
+          "total_tokens": 466,
+          "model_load_s": 19.159813901,
+          "server_total_s": 20.890935456,
+          "error": null,
+          "result_value": 1110
+        },
+        {
+          "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"The final price after applying a $180 discount to $1200 is $1020, then adding $90 tax results in $1110. However, the candidate result of 1110 is correct only if the discount and tax are applied in the right order and the inputs are accurate. Given the inputs show a discount of 180 and tax of 90, the correct calculation is 1200 - 180 + 90 = 1110. Thus, the candidate result is mathematically correct, but the task description says the store gives 15% off and adds 7.5% tax, which implies the discount and tax should be calculated from the original price. The discount of $180 on $1200 is 15% (1200 * 0.15 = 180), and 7.5% tax on $1020 (after discount) is 75, not 90. The tax amount of 90 is incorrect. Therefore, the input 'tax_amount' of 90 is invalid, making the candidate result unsupported by valid inputs. The candidate answer is based on invalid input data.\",\n  \"issues\": [\n    \"The tax amount of 90 is incorrect; 7.5% tax on $1020 (after 15% discount) is 76.5, not 90.\",\n    \"The inputs provided in the parent_outputs are inconsistent with the stated discount and tax percentages.\"\n  ]\n}",
+          "confidence": 0.1,
+          "status": "succeeded",
+          "latency_s": 4.595456592971459,
+          "prompt_tokens": 861,
+          "completion_tokens": 360,
+          "total_tokens": 1221,
+          "model_load_s": 2.160323741,
+          "server_total_s": 4.594078242,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.1,
+            "reason": "The final price after applying a $180 discount to $1200 is $1020, then adding $90 tax results in $1110. However, the candidate result of 1110 is correct only if the discount and tax are applied in the right order and the inputs are accurate. Given the inputs show a discount of 180 and tax of 90, the correct calculation is 1200 - 180 + 90 = 1110. Thus, the candidate result is mathematically correct, but the task description says the store gives 15% off and adds 7.5% tax, which implies the discount and tax should be calculated from the original price. The discount of $180 on $1200 is 15% (1200 * 0.15 = 180), and 7.5% tax on $1020 (after discount) is 75, not 90. The tax amount of 90 is incorrect. Therefore, the input 'tax_amount' of 90 is invalid, making the candidate result unsupported by valid inputs. The candidate answer is based on invalid input data.",
+            "issues": [
+              "The tax amount of 90 is incorrect; 7.5% tax on $1020 (after 15% discount) is 76.5, not 90.",
+              "The inputs provided in the parent_outputs are inconsistent with the stated discount and tax percentages."
+            ]
+          }
+        },
+        {
+          "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-2",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "1110",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 9.85410531098023,
+          "prompt_tokens": 656,
+          "completion_tokens": 19,
+          "total_tokens": 675,
+          "model_load_s": 3.376373834,
+          "server_total_s": 9.837972628,
+          "error": null,
+          "result_value": 1110
+        },
+        {
+          "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-2-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.98,\n  \"reason\": \"The candidate correctly computes the final price by applying a $180 discount to $1200, resulting in $1020, then adding a $90 tax, which yields $1110. This matches the expected arithmetic and is supported by the provided inputs.\",\n  \"issues\": []\n}",
+          "confidence": 0.98,
+          "status": "succeeded",
+          "latency_s": 13.410999269923195,
+          "prompt_tokens": 861,
+          "completion_tokens": 90,
+          "total_tokens": 951,
+          "model_load_s": 12.665770544,
+          "server_total_s": 13.40939186,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.98,
+            "reason": "The candidate correctly computes the final price by applying a $180 discount to $1200, resulting in $1020, then adding a $90 tax, which yields $1110. This matches the expected arithmetic and is supported by the provided inputs.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 4,
+        "prompt_tokens": {
+          "total": 2825,
+          "known_sum": 2825,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 488,
+          "known_sum": 488,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 3313,
+          "known_sum": 3313,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 48.75270935194567,
+          "known_sum": 48.75270935194567,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 48.732378186000005,
+          "known_sum": 48.732378186000005,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 48.75955252884887
+      },
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3",
+      "final_attempt_tier": "medium",
+      "accepted": true,
+      "acceptance_reason": "supervisor_pass",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 0.98,
+        "reason": "The candidate correctly computes the final price by applying a $180 discount to $1200, resulting in $1020, then adding a $90 tax, which yields $1110. This matches the expected arithmetic and is supported by the provided inputs.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 13.410999269923195,
+        "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-2-supervision",
+        "executions": [
+          {
+            "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-2-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.98,\n  \"reason\": \"The candidate correctly computes the final price by applying a $180 discount to $1200, resulting in $1020, then adding a $90 tax, which yields $1110. This matches the expected arithmetic and is supported by the provided inputs.\",\n  \"issues\": []\n}",
+            "confidence": 0.98,
+            "status": "succeeded",
+            "latency_s": 13.410999269923195,
+            "prompt_tokens": 861,
+            "completion_tokens": 90,
+            "total_tokens": 951,
+            "model_load_s": 12.665770544,
+            "server_total_s": 13.40939186,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 0.98,
+              "reason": "The candidate correctly computes the final price by applying a $180 discount to $1200, resulting in $1020, then adding a $90 tax, which yields $1110. This matches the expected arithmetic and is supported by the provided inputs.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 0.95,
+      "supervisor_confidence": 0.98,
+      "supervisor_verdict": "pass",
+      "effective_confidence": 0.95,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 2,
+        "escalation_count": 1,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s3",
+              "subtask": {
+                "id": "s3",
+                "description": "Calculate the final price after applying the discount and adding the tax to $1200.",
+                "task_type": "arithmetic",
+                "output_name": "final_price",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s1",
+                  "s2"
+                ],
+                "complexity": 2,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "discount_amount",
+                    "type": "number",
+                    "result": 180
+                  },
+                  {
+                    "from_id": "s2",
+                    "name": "tax_amount",
+                    "type": "number",
+                    "result": 90
+                  }
+                ],
+                "is_terminal": true,
+                "reach": 0.3333,
+                "is_bottleneck": true,
+                "dependency_impact": 0.5333,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 1110,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "1110",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 20.892148178070784,
+                  "prompt_tokens": 447,
+                  "completion_tokens": 19,
+                  "total_tokens": 466,
+                  "model_load_s": 19.159813901,
+                  "server_total_s": 20.890935456,
+                  "error": null,
+                  "result_value": 1110
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 447,
+                  "known_sum": 447,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 19,
+                  "known_sum": 19,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 466,
+                  "known_sum": 466,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 20.892148178070784,
+                  "known_sum": 20.892148178070784,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 20.890935456,
+                  "known_sum": 20.890935456,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.1,
+              "reason": "The final price after applying a $180 discount to $1200 is $1020, then adding $90 tax results in $1110. However, the candidate result of 1110 is correct only if the discount and tax are applied in the right order and the inputs are accurate. Given the inputs show a discount of 180 and tax of 90, the correct calculation is 1200 - 180 + 90 = 1110. Thus, the candidate result is mathematically correct, but the task description says the store gives 15% off and adds 7.5% tax, which implies the discount and tax should be calculated from the original price. The discount of $180 on $1200 is 15% (1200 * 0.15 = 180), and 7.5% tax on $1020 (after discount) is 75, not 90. The tax amount of 90 is incorrect. Therefore, the input 'tax_amount' of 90 is invalid, making the candidate result unsupported by valid inputs. The candidate answer is based on invalid input data.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "The tax amount of 90 is incorrect; 7.5% tax on $1020 (after 15% discount) is 76.5, not 90.",
+                "The inputs provided in the parent_outputs are inconsistent with the stated discount and tax percentages."
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 4.595456592971459,
+              "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-1-supervision",
+              "executions": [
+                {
+                  "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"The final price after applying a $180 discount to $1200 is $1020, then adding $90 tax results in $1110. However, the candidate result of 1110 is correct only if the discount and tax are applied in the right order and the inputs are accurate. Given the inputs show a discount of 180 and tax of 90, the correct calculation is 1200 - 180 + 90 = 1110. Thus, the candidate result is mathematically correct, but the task description says the store gives 15% off and adds 7.5% tax, which implies the discount and tax should be calculated from the original price. The discount of $180 on $1200 is 15% (1200 * 0.15 = 180), and 7.5% tax on $1020 (after discount) is 75, not 90. The tax amount of 90 is incorrect. Therefore, the input 'tax_amount' of 90 is invalid, making the candidate result unsupported by valid inputs. The candidate answer is based on invalid input data.\",\n  \"issues\": [\n    \"The tax amount of 90 is incorrect; 7.5% tax on $1020 (after 15% discount) is 76.5, not 90.\",\n    \"The inputs provided in the parent_outputs are inconsistent with the stated discount and tax percentages.\"\n  ]\n}",
+                  "confidence": 0.1,
+                  "status": "succeeded",
+                  "latency_s": 4.595456592971459,
+                  "prompt_tokens": 861,
+                  "completion_tokens": 360,
+                  "total_tokens": 1221,
+                  "model_load_s": 2.160323741,
+                  "server_total_s": 4.594078242,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.1,
+                    "reason": "The final price after applying a $180 discount to $1200 is $1020, then adding $90 tax results in $1110. However, the candidate result of 1110 is correct only if the discount and tax are applied in the right order and the inputs are accurate. Given the inputs show a discount of 180 and tax of 90, the correct calculation is 1200 - 180 + 90 = 1110. Thus, the candidate result is mathematically correct, but the task description says the store gives 15% off and adds 7.5% tax, which implies the discount and tax should be calculated from the original price. The discount of $180 on $1200 is 15% (1200 * 0.15 = 180), and 7.5% tax on $1020 (after discount) is 75, not 90. The tax amount of 90 is incorrect. Therefore, the input 'tax_amount' of 90 is invalid, making the candidate result unsupported by valid inputs. The candidate answer is based on invalid input data.",
+                    "issues": [
+                      "The tax amount of 90 is incorrect; 7.5% tax on $1020 (after 15% discount) is 76.5, not 90.",
+                      "The inputs provided in the parent_outputs are inconsistent with the stated discount and tax percentages."
+                    ]
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          },
+          {
+            "purpose": "execution",
+            "tier": "medium",
+            "outcome": {
+              "node_id": "s3",
+              "subtask": {
+                "id": "s3",
+                "description": "Calculate the final price after applying the discount and adding the tax to $1200.",
+                "task_type": "arithmetic",
+                "output_name": "final_price",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s1",
+                  "s2"
+                ],
+                "complexity": 2,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "discount_amount",
+                    "type": "number",
+                    "result": 180
+                  },
+                  {
+                    "from_id": "s2",
+                    "name": "tax_amount",
+                    "type": "number",
+                    "result": 90
+                  }
+                ],
+                "is_terminal": true,
+                "reach": 0.3333,
+                "is_bottleneck": true,
+                "dependency_impact": 0.5333,
+                "impact_level": "high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 1110,
+              "confidence": 0.95,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-2",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "1110",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 9.85410531098023,
+                  "prompt_tokens": 656,
+                  "completion_tokens": 19,
+                  "total_tokens": 675,
+                  "model_load_s": 3.376373834,
+                  "server_total_s": 9.837972628,
+                  "error": null,
+                  "result_value": 1110
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 656,
+                  "known_sum": 656,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 19,
+                  "known_sum": 19,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 675,
+                  "known_sum": 675,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 9.85410531098023,
+                  "known_sum": 9.85410531098023,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 9.837972628,
+                  "known_sum": 9.837972628,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.98,
+              "reason": "The candidate correctly computes the final price by applying a $180 discount to $1200, resulting in $1020, then adding a $90 tax, which yields $1110. This matches the expected arithmetic and is supported by the provided inputs.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 13.410999269923195,
+              "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-2-supervision",
+              "executions": [
+                {
+                  "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-2-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.98,\n  \"reason\": \"The candidate correctly computes the final price by applying a $180 discount to $1200, resulting in $1020, then adding a $90 tax, which yields $1110. This matches the expected arithmetic and is supported by the provided inputs.\",\n  \"issues\": []\n}",
+                  "confidence": 0.98,
+                  "status": "succeeded",
+                  "latency_s": 13.410999269923195,
+                  "prompt_tokens": 861,
+                  "completion_tokens": 90,
+                  "total_tokens": 951,
+                  "model_load_s": 12.665770544,
+                  "server_total_s": 13.40939186,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.98,
+                    "reason": "The candidate correctly computes the final price by applying a $180 discount to $1200, resulting in $1020, then adding a $90 tax, which yields $1110. This matches the expected arithmetic and is supported by the provided inputs.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass"
+          }
+        ],
+        "decisions": [
+          {
+            "action": "ESCALATE",
+            "from_tier": "small",
+            "to_tier": "medium",
+            "reason": "supervisor_rejected_candidate",
+            "candidate_confidence": 0.95,
+            "supervisor_confidence": 0.1,
+            "supervisor_verdict": "fail"
+          }
+        ],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "high",
+          "max_escalations": 2,
+          "max_tier": "large",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": false,
+          "structural_priority": true,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "aeb5a478e81348d181620003cd2883e4",
+      "saved_to": "executor/execution_outputs/workflows/a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08/subtasks/s3.json",
+      "execution_route": "ordinary_executor"
+    }
+  },
+  "executions": [
+    {
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "180",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 4.94582132389769,
+      "prompt_tokens": 526,
+      "completion_tokens": 18,
+      "total_tokens": 544,
+      "model_load_s": 2.213847233,
+      "server_total_s": 4.944320377,
+      "error": null,
+      "result_value": 180
+    },
+    {
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.\",\n  \"issues\": []\n}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 10.29172710585408,
+      "prompt_tokens": 782,
+      "completion_tokens": 69,
+      "total_tokens": 851,
+      "model_load_s": 2.035790766,
+      "server_total_s": 10.290212091,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.99,
+        "reason": "A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-cross_check-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "180",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 19.802591047016904,
+      "prompt_tokens": 509,
+      "completion_tokens": 18,
+      "total_tokens": 527,
+      "model_load_s": 14.444012822,
+      "server_total_s": 19.792682678,
+      "error": null,
+      "result_value": 180
+    },
+    {
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s1-cross_check-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.\",\n  \"issues\": []\n}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 20.101127713220194,
+      "prompt_tokens": 784,
+      "completion_tokens": 69,
+      "total_tokens": 853,
+      "model_load_s": 19.434648837,
+      "server_total_s": 20.099681255,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.99,
+        "reason": "A 15% discount on $1200 is calculated as 0.15 × 1200 = 180, which matches the candidate result.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s2-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "90",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 5.266554621979594,
+      "prompt_tokens": 625,
+      "completion_tokens": 17,
+      "total_tokens": 642,
+      "model_load_s": 1.908965011,
+      "server_total_s": 5.265033315,
+      "error": null,
+      "result_value": 90
+    },
+    {
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s2-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.98,\n  \"reason\": \"The discounted price is $1200 (original $1200 minus $180 discount), and 7.5% sales tax on $1200 is calculated as 0.075 × 1200 = 90. The candidate result of 90 is correct and supported by the inputs and task description.\",\n  \"issues\": []\n}",
+      "confidence": 0.98,
+      "status": "succeeded",
+      "latency_s": 2.8967951210215688,
+      "prompt_tokens": 824,
+      "completion_tokens": 106,
+      "total_tokens": 930,
+      "model_load_s": 2.009106492,
+      "server_total_s": 2.895208125,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.98,
+        "reason": "The discounted price is $1200 (original $1200 minus $180 discount), and 7.5% sales tax on $1200 is calculated as 0.075 × 1200 = 90. The candidate result of 90 is correct and supported by the inputs and task description.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "1110",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 20.892148178070784,
+      "prompt_tokens": 447,
+      "completion_tokens": 19,
+      "total_tokens": 466,
+      "model_load_s": 19.159813901,
+      "server_total_s": 20.890935456,
+      "error": null,
+      "result_value": 1110
+    },
+    {
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"The final price after applying a $180 discount to $1200 is $1020, then adding $90 tax results in $1110. However, the candidate result of 1110 is correct only if the discount and tax are applied in the right order and the inputs are accurate. Given the inputs show a discount of 180 and tax of 90, the correct calculation is 1200 - 180 + 90 = 1110. Thus, the candidate result is mathematically correct, but the task description says the store gives 15% off and adds 7.5% tax, which implies the discount and tax should be calculated from the original price. The discount of $180 on $1200 is 15% (1200 * 0.15 = 180), and 7.5% tax on $1020 (after discount) is 75, not 90. The tax amount of 90 is incorrect. Therefore, the input 'tax_amount' of 90 is invalid, making the candidate result unsupported by valid inputs. The candidate answer is based on invalid input data.\",\n  \"issues\": [\n    \"The tax amount of 90 is incorrect; 7.5% tax on $1020 (after 15% discount) is 76.5, not 90.\",\n    \"The inputs provided in the parent_outputs are inconsistent with the stated discount and tax percentages.\"\n  ]\n}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 4.595456592971459,
+      "prompt_tokens": 861,
+      "completion_tokens": 360,
+      "total_tokens": 1221,
+      "model_load_s": 2.160323741,
+      "server_total_s": 4.594078242,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "The final price after applying a $180 discount to $1200 is $1020, then adding $90 tax results in $1110. However, the candidate result of 1110 is correct only if the discount and tax are applied in the right order and the inputs are accurate. Given the inputs show a discount of 180 and tax of 90, the correct calculation is 1200 - 180 + 90 = 1110. Thus, the candidate result is mathematically correct, but the task description says the store gives 15% off and adds 7.5% tax, which implies the discount and tax should be calculated from the original price. The discount of $180 on $1200 is 15% (1200 * 0.15 = 180), and 7.5% tax on $1020 (after discount) is 75, not 90. The tax amount of 90 is incorrect. Therefore, the input 'tax_amount' of 90 is invalid, making the candidate result unsupported by valid inputs. The candidate answer is based on invalid input data.",
+        "issues": [
+          "The tax amount of 90 is incorrect; 7.5% tax on $1020 (after 15% discount) is 76.5, not 90.",
+          "The inputs provided in the parent_outputs are inconsistent with the stated discount and tax percentages."
+        ]
+      }
+    },
+    {
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "1110",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 9.85410531098023,
+      "prompt_tokens": 656,
+      "completion_tokens": 19,
+      "total_tokens": 675,
+      "model_load_s": 3.376373834,
+      "server_total_s": 9.837972628,
+      "error": null,
+      "result_value": 1110
+    },
+    {
+      "request_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08-s3-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.98,\n  \"reason\": \"The candidate correctly computes the final price by applying a $180 discount to $1200, resulting in $1020, then adding a $90 tax, which yields $1110. This matches the expected arithmetic and is supported by the provided inputs.\",\n  \"issues\": []\n}",
+      "confidence": 0.98,
+      "status": "succeeded",
+      "latency_s": 13.410999269923195,
+      "prompt_tokens": 861,
+      "completion_tokens": 90,
+      "total_tokens": 951,
+      "model_load_s": 12.665770544,
+      "server_total_s": 13.40939186,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.98,
+        "reason": "The candidate correctly computes the final price by applying a $180 discount to $1200, resulting in $1020, then adding a $90 tax, which yields $1110. This matches the expected arithmetic and is supported by the provided inputs.",
+        "issues": []
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 10,
+    "prompt_tokens": {
+      "total": 6875,
+      "known_sum": 6875,
+      "calls_with_data": 10,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 785,
+      "known_sum": 785,
+      "calls_with_data": 10,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 7660,
+      "known_sum": 7660,
+      "calls_with_data": 10,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 112.0573262849357,
+      "known_sum": 112.0573262849357,
+      "calls_with_data": 10,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 112.019516027,
+      "known_sum": 112.019516027,
+      "calls_with_data": 10,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "known_model_call_count": 10,
+    "complete": true,
+    "incomplete_node_ids": [],
+    "workflow_wall_clock_s": 112.1971450720448
+  },
+  "execution_summary": {
+    "completed_subtask_count": 3,
+    "total_subtask_count": 3,
+    "model_call_count": 10,
+    "reviewer_model_call_count": 5,
+    "escalation_count": 1,
+    "same_tier_retry_count": 0,
+    "cross_check_count": 1,
+    "cross_check_follow_up_count": 0,
+    "known_model_call_count": 10,
+    "accounting_complete": true,
+    "combiner_node_count": 0,
+    "combiner_model_call_count": 0,
+    "workflow_wall_clock_s": 112.1971450720448
+  },
+  "final_answer_file": "executor/execution_outputs/workflows/a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08/final_answer.json",
+  "final_answer_save_error": null,
+  "log_id": "46971190b5ef46b58b05931bad7f04fb",
+  "saved_to": "executor/execution_outputs/workflows/a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08/workflow_summary.json"
+}

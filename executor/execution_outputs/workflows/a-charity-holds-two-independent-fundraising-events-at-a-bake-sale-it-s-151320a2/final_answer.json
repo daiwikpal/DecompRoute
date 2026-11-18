@@ -1,0 +1,17 @@
+{
+  "run_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2",
+  "query": "A charity holds two independent fundraising events. At a bake sale, it sells 45 cakes for $6 each and spends $70 on supplies. At a car wash, it washes 32 cars for $10 each and spends $80 on supplies. Calculate the net profit from each event separately, then report both event profits and the combined net profit.",
+  "status": "succeeded",
+  "terminal_id": "s3",
+  "final_answer": 440,
+  "needs_review": true,
+  "stopped_at": null,
+  "error": null,
+  "subtask_outputs": {
+    "s1": 200,
+    "s2": 240,
+    "s3": 440
+  },
+  "log_id": "6988f36eb8ff437ba5931d0e56fa9f50",
+  "saved_to": "executor/execution_outputs/workflows/a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2/final_answer.json"
+}

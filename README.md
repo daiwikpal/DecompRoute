@@ -1,21 +1,85 @@
 # DecompRoute
 DecompRoute: Evaluating Decomposition-Aware LLM Routing Under Cost and Latency Constraints
 
+DecompRoute decomposes a query into a subtask DAG, routes each subtask to a
+model tier, and executes the plan with dependency-aware scheduling. It
+records routing decisions, execution results, review outcomes, and usage
+accounting for inspection and comparison.
+
 ## Components
 
-- `decomposer/`: query -> subtask DAG
-- `router/`: per-subtask model-tier routing
-- `executor/`: subtask execution with escalation, fallback, and cross-checking
-- `shared_context/`: per-query JSON file that carries the plan, routing decisions and execution summary between components
+- `decomposer/`: converts a query into a subtask DAG.
+- `router/`: assigns a starting model tier to each subtask.
+- `executor/`: executes the DAG with bounded concurrency, supervision,
+  retries, escalation, and policy-enabled cross-checking.
+- `combiner-mcp/`: provides MCP tools for synthesizing subtask outputs.
+  Supports post-execution workflow synthesis and an optional Executor
+  integration for eligible multi-parent synthesis nodes.
+- `shared_context/`: stores the plan, routing decisions, and execution
+  summary in a per-query JSON record.
+- `Orchestration.ipynb`: demonstrates the integrated workflow from query
+  decomposition through execution and SharedContext persistence.
 
 ## Setup
 
-One shared venv at the repo root covers every component:
+Create a shared virtual environment at the repository root and install
+the requirements for the integrated workflow:
 
-```
+```bash
 uv venv --python 3.12 .venv      # or: python3.12 -m venv .venv
 uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
-Each component also keeps its own `requirements.txt`, so it can be installed
-on its own (e.g. on PACE).
+The root requirements include the Decomposer, Router, and Executor
+requirements and install the Decomposer, Router, and Combiner packages
+in editable mode.
+
+Use this environment as the notebook's Python kernel. See each
+component's README for standalone installation and configuration.
+
+### Ollama and models
+
+The Executor and Combiner use local models through Ollama. Start a
+reachable Ollama service and pull the models configured for the
+components you intend to run.
+
+See `executor/README.md` for model-tier defaults, environment variables,
+and PACE setup. See `combiner-mcp/README.md` for Combiner installation and
+model configuration.
+
+## Run the integrated example
+
+Open `Orchestration.ipynb` with the repository root as its working
+directory and run its cells in order.
+
+The notebook:
+
+1. Decomposes a query and saves the plan in SharedContext.
+2. Routes the saved subtasks and records their starting tiers.
+3. Executes the saved plan with the selected concurrency and Combiner
+   settings.
+4. Records the execution summary in the same SharedContext record.
+
+### Execution options
+
+- `max_concurrent_nodes=1`: sequential execution; this is the default.
+- `max_concurrent_nodes=2` or higher: bounded concurrent execution of
+  nodes whose dependencies have succeeded.
+- `enable_combiner=True`: routes eligible multi-parent synthesis nodes
+  through the Executor's Combiner integration. This option defaults to
+  `False`, and a plan without eligible nodes will not exercise the route.
+
+See the component READMEs for input contracts, review and escalation
+behavior, concurrency restrictions, and result validation.
+
+## Outputs and comparisons
+
+The orchestration example saves SharedContext records under
+`shared_context/runs/` and configures detailed Executor records under
+`executor/execution_outputs/workflows/`.
+
+For sequential-versus-concurrent comparisons, reuse the same saved plan
+and routing decisions. Keep other execution settings fixed and compare
+workflow status, outputs, review state, model-call counts, and recorded
+workflow wall-clock time.
+

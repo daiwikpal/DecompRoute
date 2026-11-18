@@ -1,6 +1,6 @@
 # DecompRoute - Executor
 
-DecompRoute executes a query after it has been decomposed into a directed acyclic graph (DAG) of subtasks. Each subtask is routed to a model tier, receives the outputs of its direct dependencies, and returns a typed result. The executor can escalate uncertain or failed work, compare critical results, and save detailed JSON records for inspection.
+DecompRoute executes a query after it has been decomposed into a directed acyclic graph (DAG) of subtasks. Each subtask is routed to a model tier, receives the outputs of its direct dependencies, and returns a typed result. The executor supports bounded, dependency-aware threaded execution, with sequential execution as the default. It can escalate uncertain or failed work, compare critical results, and save detailed JSON records for inspection.
 
 ## Folder layout
 
@@ -10,12 +10,13 @@ DecompRoute/
     ├── README.md
     ├── requirements.txt
     ├── executor.py
-    ├── Orchestration.ipynb
     ├── 00_PACE_environment_and_model_serving.ipynb
+    ├── tests/
     ├── execution/
     │   ├── __init__.py
     │   ├── accounting.py
     │   ├── agreement.py
+    │   ├── combiner_adapter.py
     │   ├── config.py
     │   ├── ensemble.py
     │   ├── escalation.py
@@ -37,17 +38,18 @@ DecompRoute/
                     └── <subtask-records>.json
 ```
 
-`execution_outputs/workflows/` contains sample runs; each new run gets its own `<run-id>` directory. Model weights are stored outside the project in the directory configured by `OLLAMA_MODELS`. The orchestration notebook reads its decomposition from `decomposer/outputs/decompositions.jsonl` relative to the notebook working directory.
+`execution_outputs/workflows/` contains sample runs; each new saved run gets its own `<run-id>` directory. Model weights are stored outside the project in the directory configured by `OLLAMA_MODELS`. The repository-level `Orchestration.ipynb` demonstrates plan generation, routing, and execution using SharedContext.
+
 ## Project contents
 
 | Path | Purpose |
 | --- | --- |
 | `executor.py` | Public entry point. Exports `execute_workflow`, `execute_node`, `execute_with_escalation`, and `call_model`. |
-| `execution/` | Executor package: workflow scheduling, prompt and input validation, Ollama calls, response parsing, supervisor review, dynamic escalation policy, ensemble voting, result comparison, usage accounting, and JSON persistence. |
-| `Orchestration.ipynb` | End-to-end example. Loads a decomposition JSONL file, assigns starting tiers to subtasks, executes the workflow, and displays its status and final answer. Includes a commented branching arithmetic example. |
+| `execution/` | Executor package: dependency-aware threaded workflow scheduling, prompt and input validation, Ollama calls, response parsing, supervisor review, dynamic escalation policy, ensemble voting, result comparison, combiner request/response adaptation, result-schema validation, usage accounting, and JSON persistence. |
 | `00_PACE_environment_and_model_serving.ipynb` | PACE setup notebook. Checks the compute environment, configures a persistent Ollama model store, starts a local Ollama service, and pulls the configured models. |
-| `requirements.txt` | Python dependencies: the Ollama client, plus pandas and Hugging Face datasets for analysis workflows. |
+| `requirements.txt` | Runtime and analysis dependencies: the Ollama client, jsonschema for result-schema validation, and pandas and Hugging Face datasets for optional analysis workflows. |
 | `execution_outputs/` | Example workflow output records already produced by the executor. New workflow results are saved here by the orchestration example. |
+| `tests/` | Executor regression tests covering escalation, policy, review, supervision, workflow integration, and optional combiner integration. Run with pytest. |
 
 ## Models and routing
 
@@ -67,11 +69,11 @@ Model tags can be changed with `OLLAMA_SMALL_MODEL`, `OLLAMA_MEDIUM_MODEL`, and 
 
 1. A decomposition provides the original query, subtask list, dependency edges, terminal subtask, typed inputs, and impact levels.
 2. `execute_workflow` validates subtask IDs, dependencies, impact values, and starting routes, and checks the graph for cycles before making model calls.
-3. Subtasks run in topological order. Each subtask receives its description and only its declared direct-parent outputs. Input types are checked before the model is called.
+3. Subtasks are scheduled when all their declared dependencies have succeeded. By default, one node executes at a time. Setting `max_concurrent_nodes` above 1 allows independent nodes to execute concurrently, up to the configured limit. Each subtask receives only its declared direct-parent outputs, and input types are checked before the model is called. Submission and result-collection order can differ from the order of nodes in the decomposition.
 4. The assigned tier generates a structured JSON response with `result` and self-reported `confidence`. Supported result types are `number`, `text`, `label`, `code`, `list`, and `boolean`.
 5. The supervisor applies deterministic output-contract checks and then calls an Ollama-backed semantic reviewer. By default, the reviewer reuses the Combiner model from `COMBINER_MODEL` (default `qwen3:4b-instruct`). Set `SUPERVISOR_MODEL` to override it. The reviewer returns `pass`, `fail`, or `uncertain`; reviewer calls are included in execution logs and model-call accounting. A reviewer outage or malformed response becomes an uncertain review, never an automatic pass.
 6. The escalation policy is resolved from `impact_level` and optional per-node overrides. The starting tier assigned by the Router is never reduced. Default caps are `low: small → medium`, `high: up to large`, and `very_high: up to ensemble`. Low-confidence candidates can escalate; explicit supervisor rejection or uncertainty can also escalate. Transient connection/time-out failures get one same-tier retry rather than immediately consuming a larger model tier.
-7. Very-high-impact candidates at or above `0.90` candidate confidence can receive a higher-tier cross-check. Agreement is recorded as consistency evidence, not proof of correctness. Disagreement is not automatically resolved in favor of the larger model; the controller can request one follow-up tier, subject to budgets, and otherwise marks the candidate for review.
+7. Policy-enabled cross-checks can execute a higher-tier candidate when the trigger confidence meets `HIGH_CONFIDENCE_THRESHOLD` and policy and budgets permit. After a completed supervisor `pass`, the trigger uses supervisor confidence. Candidate confidence is used only when review is not required and supervision is skipped or not configured. Agreement is consistency evidence, not proof of correctness. A higher-tier answer is not selected merely because its model is larger; an explicit supervisor pass can approve it. Otherwise, eligible disagreements can receive one follow-up tier, subject to policy and budgets, with unresolved concerns marked for review.
 8. Every node is subject to attempt, model-call, same-tier-retry, and wall-clock budgets. The run summary records the resolved policy, reviewer status/verdict, separate candidate and reviewer confidence values, escalation decisions, cross-checks, usage, and timings.
 
 Model confidence is a self-reported estimate. Reviewer confidence is the review model's own assessment of its verdict, not a calibrated probability. It is recorded separately and is never substituted for or averaged with candidate confidence.
@@ -86,7 +88,7 @@ Use Python 3.10 or newer, then install the requirements in the same environment 
 python -m pip install -r requirements.txt
 ```
 
-The runtime requires the `ollama` Python client. `pandas` and `datasets` support optional data analysis and are not needed for a basic model call. The semantic Reviewer uses the Combiner's configured model by default. Make sure that model is available to the same Ollama service; with the default setting, run `ollama pull qwen3:4b-instruct` if it is not already installed.
+The runtime requires the `ollama` Python client and `jsonschema` for result-schema validation. `pandas` and `datasets` support optional data analysis and are not needed for a basic model call. The semantic Reviewer uses the Combiner's configured model by default. Make sure that model is available to the same Ollama service; with the default setting, run `ollama pull qwen3:4b-instruct` if it is not already installed.
 
 ### 2. Prepare Ollama and model storage
 
@@ -102,50 +104,121 @@ Useful connection settings:
 | `OLLAMA_TIMEOUT_S` | `300` | Per-request timeout. |
 | `OLLAMA_MODELS` | Ollama's own default | Directory for model weights; the PACE notebook asks you to choose this explicitly. |
 
-### 3. Provide a decomposition
 
-`Orchestration.ipynb` expects a JSON Lines file at `decomposer/outputs/decompositions.jsonl`, relative to the notebook's working directory. Each non-empty line should be a decomposition object; the example loads the first one. The decomposer directory and file are an input to this executor workflow.
+## Usage
 
-The decomposition object needs:
+### End-to-end orchestration
 
-- `query`: original user query.
-- `subtasks`: list of nodes, each with a unique `id`, `description`, `output_type`, `depends_on`, `inputs`, and `impact_level` (`low`, `high`, or `very_high`). Planner metadata such as `task_type`, `complexity`, and `output_name` may also be included.
-- Each `inputs` entry maps a direct dependency using `from_id`, `name`, and `type`. The input type must match the output type of that parent.
-- `terminal_id`: ID of the subtask whose output is the final answer.
+The repository-level `Orchestration.ipynb`, located outside `executor/`, demonstrates the integrated Decomposer → Router → Executor workflow. It generates a plan, records routing decisions in SharedContext, executes the workflow, and saves the execution summary.
 
-Set `INITIAL_TIERS` in the notebook to provide one starting route for every node. Valid routes are `small`, `medium`, `large`, and `ensemble`.
+Run that notebook from the repository root. See its cells for the complete orchestration example.
 
-## Run the example
+### Executor inputs
 
-1. Open `Orchestration.ipynb` with its working directory set to the project folder.
-2. Run the setup cells in order. The first cell loads the decomposition; the next defines `INITIAL_TIERS`.
-3. Run the execution cell. It calls `execute_workflow` and prints the workflow status, final answer, review state, and any error.
+`execute_workflow()` accepts a decomposition and a mapping of subtask IDs to starting model tiers.
 
-You can also call the workflow from Python:
+The decomposition contains:
+
+- `query`: the original query.
+- `subtasks`: nodes with unique `id` values, a `description`, an `output_type`, `depends_on`, `inputs`, and an `impact_level` of `low`, `high`, or `very_high`.
+- `terminal_id`: the ID of the node whose output supplies the final answer.
+
+Each `depends_on` list identifies direct dependencies. Each `inputs` entry references a direct dependency through `from_id` and supplies its input `name` and `type`. The input type must match the referenced parent’s output type.
+
+Optional node metadata includes `task_type`, `complexity`, `output_name`, and `result_schema`.
+
+The starting-tier mapping must provide a route for every node. Supported routes are `small`, `medium` and `large`.
+
+### Direct executor usage
+
+From the repository root, pass an existing decomposition and a mapping of subtask IDs to starting tiers:
 
 ```python
-from executor import EscalationPolicy, Supervisor, execute_workflow
+from executor.executor import execute_workflow
 
 workflow_result = execute_workflow(
     decomposition,
     initial_tiers,
-    output_dir="execution_outputs/workflows",
+    output_dir="executor/execution_outputs/workflows",
     stop_on_review=False,
-    supervisor=Supervisor(),  # defaults to the Combiner's Qwen model
-    escalation_policy=EscalationPolicy(),
+    max_concurrent_nodes=2,
+    enable_combiner=False,
 )
-print(workflow_result["final_answer"])
+
+print("Status:", workflow_result["status"])
+print("Needs review:", workflow_result["needs_review"])
+print("Error:", workflow_result["error"])
+print("Final answer:", workflow_result["final_answer"])
 ```
+
+`decomposition` must follow the input format described above. `initial_tiers` must provide one starting route for every subtask.
+
+Omit `max_concurrent_nodes`, or set it to `1`, for sequential execution. Leave `supervisor` and `escalation_policy` unset in concurrent mode; each ordinary node execution constructs its own default instances.
+
+See “Optional combiner route” for its behavior and current limitations.
+
+
+## Concurrent execution
+
+`max_concurrent_nodes` sets the maximum number of submitted, unfinished workflow-node executions. It must be a positive integer; booleans are not accepted. The default is `1`.
+
+Only nodes whose dependencies have succeeded become eligible for submission. Increasing the limit does not allow dependent nodes to run early, and a workflow with no independent branches may receive no benefit from a higher limit.
+
+For example:
+
+```text
+a → b ─┐
+        ├→ e
+c → d ─┘
+```
+
+With `max_concurrent_nodes=2`, the two branches can make progress concurrently. Node `e` waits until both `b` and `d` succeed.
+
+### Restrictions and stopping behavior
+
+- Concurrent execution supports supervision and escalation through per-node default instances. Leave `supervisor` and `escalation_policy` unset, or pass `None`, when `max_concurrent_nodes > 1`. Explicitly supplied instances are rejected because sharing them across workers has not been verified as thread-safe.
+- The concurrency limit applies to workflow-node executions, not to the total number of underlying model calls. A node can perform candidate calls, review, retries, escalation, or cross-checking.
+- A node failure stops further submissions across the workflow, including independent branches that have not yet been submitted.
+- With `stop_on_review=True`, a successful node requiring review also stops further submissions.
+- Already-submitted work is allowed to finish, and its results are collected. Stopping does not cancel in-flight model requests.
+- With `stop_on_review=False`, a successful node requiring review can still supply its output to downstream nodes. The workflow retains `needs_review=True`.
+
+### Ordering fields
+
+- `execution_order`: a valid topological ordering of the plan, not an execution-time trace.
+- `submitted_order`: the order in which nodes were submitted.
+- `completion_order`: the order in which completed futures were collected. When several are available together, they are processed in stable topological order; this is not necessarily their exact finish order.
+- `unexecuted_node_ids`: nodes that were never submitted.
+- `exception_node_ids`: nodes whose worker raised an exception.
+
+Use the same saved decomposition and routes when comparing sequential and concurrent runs. Compare statuses, outputs, and recorded model calls as well as elapsed time. A configured limit above 1 does not by itself prove that a particular run contained overlapping execution.
+
+## Optional combiner route
+
+`enable_combiner` defaults to `False`. When enabled, nodes with `task_type="synthesis"` and more than one dependency are routed through `execute_combiner_node()`. Other nodes continue through the ordinary executor.
+
+The combiner receives resolved node inputs, direct-parent outputs, parent execution results, and the original query.
+
+Keep this route disabled in normal orchestration until live-model result-contract behavior has been validated. Passing integration and schema tests does not by itself establish answer correctness.
+
+Disabling this route does not disable the semantic Reviewer. The Reviewer can still use the model configured by `COMBINER_MODEL`, unless overridden by `SUPERVISOR_MODEL`.
+
 
 ## Where to find results
 
-The orchestration notebook writes each run to a uniquely named directory under `execution_outputs/workflows/`. The name begins with a shortened, normalized query and ends with a unique run identifier. Each completed run contains:
+The executor writes each run to a uniquely named directory under `execution_outputs/workflows/`. The name begins with a shortened, normalized query and ends with a unique run identifier. Each completed run contains:
 
 - `final_answer.json`: final answer, workflow status, terminal node, review state, and subtask outputs.
 - `workflow_summary.json`: full run summary, including node-level attempts, model executions, usage accounting, and output references.
 - `subtasks/`: per-subtask and escalation records saved as JSON files.
 
-The notebook also retains the returned result in `workflow_result`. Its `final_answer`, `status`, `needs_review`, `error`, and `final_answer_file` fields are useful for quick inspection. A single-node execution writes JSON logs directly beneath its `output_dir` (default `execution_outputs/`).
+The example stores the returned result dictionary in `workflow_result`. Its `final_answer`, `status`, `needs_review`, `error`, and `final_answer_file` fields are useful for quick inspection. A single-node execution writes JSON logs directly beneath its `output_dir` (default `execution_outputs/`).
+
+The returned workflow summary also records `max_concurrent_nodes`, `combiner_enabled`, submission and collection orders, unexecuted nodes, and nodes that raised exceptions.
+
+`accounting.workflow_wall_clock_s` measures elapsed time from the start of workflow execution through node collection and aggregate accounting. It excludes initial plan validation and the final workflow-level JSON saves, but includes per-node persistence performed during execution. It is distinct from aggregate model-call latency.
+
+When a worker raises an exception, the workflow marks accounting as incomplete. `known_model_call_count` retains the number of collected execution records, while `model_call_count` and aggregate usage totals are set to `null` where the workflow cannot report a complete total. Inspect `accounting.complete` and `accounting.incomplete_node_ids` before treating totals as complete.
 
 ## Runtime configuration and notes
 
@@ -154,13 +227,13 @@ Additional settings are defined in `execution/config.py`:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `LOW_CONFIDENCE_THRESHOLD` | `0.55` | Confidence below this value can trigger escalation. |
-| `HIGH_CONFIDENCE_THRESHOLD` | `0.90` | Very-high-impact candidates at or above this value can receive a cross-check. |
+| `HIGH_CONFIDENCE_THRESHOLD` | `0.90` | Minimum trigger confidence for policy-enabled cross-checks; uses supervisor confidence after a completed pass, or candidate confidence when review is not required and supervision is skipped or not configured. |
 | `SUPERVISOR_ENABLED` | `true` | Enables deterministic supervisor checks and the reviewer interface. |
 | `COMBINER_MODEL` | `qwen3:4b-instruct` | Model used by the Combiner and, by default, the Executor Reviewer. |
 | `SUPERVISOR_MODEL` | value of `COMBINER_MODEL` | Optional override for the semantic Reviewer model. |
 | `SUPERVISOR_MAX_TOKENS` | `512` | Maximum generated tokens for a Reviewer response. |
 | `MAX_EXECUTION_ATTEMPTS` | `6` | Maximum candidate executions, including retries and cross-checks. |
-| `MAX_MODEL_CALLS` | `12` | Maximum recorded model calls; preflight reserves the candidate call and Reviewer call (or up to five for ensemble). |
+| `MAX_MODEL_CALLS` | `12` | Default per-node model-call budget, subject to resolved policy overrides; not a workflow-wide limit. Reviewer calls count toward the node’s budget. |
 | `MAX_EXECUTOR_WALL_CLOCK_S` | `900` | Maximum wall-clock budget for one node execution. |
 | `MAX_SAME_TIER_RETRIES` | `1` | Same-tier retries for transient or malformed-output failures. |
 

@@ -97,6 +97,7 @@ class ResolvedEscalationPolicy:
         # Candidate execution reserves one call, or up to four for ensemble
         # (three candidates plus possible semantic grouping). Reserve one more
         # when the Supervisor's semantic reviewer is enabled.
+        # An optional reviewer retry is budget-checked separately before it runs.
         reserve = (4 if tier == "ensemble" else 1) + int(review_call_required)
         if model_call_count + reserve > self.max_model_calls:
             return False, "model_call_budget_exhausted"

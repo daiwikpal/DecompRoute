@@ -1,0 +1,1625 @@
+{
+  "run_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3",
+  "query": "A school buys supplies from two separate stores. At Store A, it buys 12 notebooks costing $5 each and receives a 10% discount on the notebook subtotal. At Store B, it buys 8 packs of pens costing $4 each and pays a flat $6 delivery fee. There are no taxes or other charges. Calculate the final cost at each store separately, then report both store costs and the combined amount spent.",
+  "status": "succeeded",
+  "terminal_id": "s5",
+  "final_answer": [
+    {
+      "store": "Store A",
+      "final_cost": 54
+    },
+    {
+      "store": "Store B",
+      "final_cost": 38
+    },
+    {
+      "combined_total": 92
+    }
+  ],
+  "needs_review": false,
+  "stopped_at": null,
+  "error": null,
+  "execution_order": [
+    "s1",
+    "s3",
+    "s2",
+    "s4",
+    "s5"
+  ],
+  "max_concurrent_nodes": 2,
+  "submitted_order": [
+    "s1",
+    "s3",
+    "s2",
+    "s4",
+    "s5"
+  ],
+  "completion_order": [
+    "s1",
+    "s3",
+    "s2",
+    "s4",
+    "s5"
+  ],
+  "unexecuted_node_ids": [],
+  "exception_node_ids": [],
+  "initial_tiers": {
+    "s1": "small",
+    "s2": "small",
+    "s3": "small",
+    "s4": "small",
+    "s5": "small"
+  },
+  "combiner_enabled": true,
+  "outputs": {
+    "s1": 54,
+    "s3": 38,
+    "s2": 54,
+    "s4": 38,
+    "s5": [
+      {
+        "store": "Store A",
+        "final_cost": 54
+      },
+      {
+        "store": "Store B",
+        "final_cost": 38
+      },
+      {
+        "combined_total": 92
+      }
+    ]
+  },
+  "node_results": {
+    "s1": {
+      "node_id": "s1",
+      "subtask": {
+        "id": "s1",
+        "description": "Calculate the subtotal for notebooks bought from Store A (12 notebooks at $5 each). Apply a 10% discount to the subtotal.",
+        "task_type": "arithmetic",
+        "output_name": "store_a_notebook_subtotal",
+        "output_type": "number",
+        "depends_on": [],
+        "complexity": 2,
+        "inputs": [],
+        "is_terminal": false,
+        "reach": 0.6,
+        "is_bottleneck": false,
+        "dependency_impact": 0.42,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 54,
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s1-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "54",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 8.042929343879223,
+          "prompt_tokens": 443,
+          "completion_tokens": 17,
+          "total_tokens": 460,
+          "model_load_s": 4.300196671,
+          "server_total_s": 8.040171321,
+          "error": null,
+          "result_value": 54
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 443,
+          "known_sum": 443,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 17,
+          "known_sum": 17,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 460,
+          "known_sum": 460,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 8.042929343879223,
+          "known_sum": 8.042929343879223,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 8.040171321,
+          "known_sum": 8.040171321,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 8.049892775947228
+      },
+      "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s1",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "candidate_confidence_sufficient",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "skipped",
+        "verdict": null,
+        "passed": null,
+        "confidence": null,
+        "reason": "Dynamic policy did not require semantic review for this candidate.",
+        "checks": {},
+        "issues": [],
+        "reviewer_model": null,
+        "review_latency_s": 0.0,
+        "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s1-1-supervision",
+        "executions": []
+      },
+      "candidate_confidence": 0.95,
+      "supervisor_confidence": null,
+      "supervisor_verdict": null,
+      "effective_confidence": 0.95,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the subtotal for notebooks bought from Store A (12 notebooks at $5 each). Apply a 10% discount to the subtotal.",
+                "task_type": "arithmetic",
+                "output_name": "store_a_notebook_subtotal",
+                "output_type": "number",
+                "depends_on": [],
+                "complexity": 2,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 0.6,
+                "is_bottleneck": false,
+                "dependency_impact": 0.42,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 54,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s1-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "54",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 8.042929343879223,
+                  "prompt_tokens": 443,
+                  "completion_tokens": 17,
+                  "total_tokens": 460,
+                  "model_load_s": 4.300196671,
+                  "server_total_s": 8.040171321,
+                  "error": null,
+                  "result_value": 54
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 443,
+                  "known_sum": 443,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 17,
+                  "known_sum": 17,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 460,
+                  "known_sum": 460,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 8.042929343879223,
+                  "known_sum": 8.042929343879223,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 8.040171321,
+                  "known_sum": 8.040171321,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "skipped",
+              "verdict": null,
+              "passed": null,
+              "confidence": null,
+              "reason": "Dynamic policy did not require semantic review for this candidate.",
+              "checks": {},
+              "issues": [],
+              "reviewer_model": null,
+              "review_latency_s": 0.0,
+              "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s1-1-supervision",
+              "executions": []
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "candidate_confidence_sufficient"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "low",
+          "max_escalations": 1,
+          "max_tier": "medium",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": false,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "701ad1df736e4b1a976c19ed0f0f9639",
+      "saved_to": "executor/execution_outputs/workflows/a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3/subtasks/s1.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s3": {
+      "node_id": "s3",
+      "subtask": {
+        "id": "s3",
+        "description": "Calculate the subtotal for pens bought from Store B (8 packs at $4 each). Add a flat delivery fee of $6.",
+        "task_type": "arithmetic",
+        "output_name": "store_b_total_cost",
+        "output_type": "number",
+        "depends_on": [],
+        "complexity": 1,
+        "inputs": [],
+        "is_terminal": false,
+        "reach": 0.6,
+        "is_bottleneck": false,
+        "dependency_impact": 0.42,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 38,
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s3-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "38",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 22.953341145068407,
+          "prompt_tokens": 723,
+          "completion_tokens": 17,
+          "total_tokens": 740,
+          "model_load_s": 4.299537501,
+          "server_total_s": 22.95148001,
+          "error": null,
+          "result_value": 38
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 723,
+          "known_sum": 723,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 17,
+          "known_sum": 17,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 740,
+          "known_sum": 740,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 22.953341145068407,
+          "known_sum": 22.953341145068407,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 22.95148001,
+          "known_sum": 22.95148001,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 22.960450315847993
+      },
+      "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s3",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "candidate_confidence_sufficient",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "skipped",
+        "verdict": null,
+        "passed": null,
+        "confidence": null,
+        "reason": "Dynamic policy did not require semantic review for this candidate.",
+        "checks": {},
+        "issues": [],
+        "reviewer_model": null,
+        "review_latency_s": 0.0,
+        "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s3-1-supervision",
+        "executions": []
+      },
+      "candidate_confidence": 0.95,
+      "supervisor_confidence": null,
+      "supervisor_verdict": null,
+      "effective_confidence": 0.95,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s3",
+              "subtask": {
+                "id": "s3",
+                "description": "Calculate the subtotal for pens bought from Store B (8 packs at $4 each). Add a flat delivery fee of $6.",
+                "task_type": "arithmetic",
+                "output_name": "store_b_total_cost",
+                "output_type": "number",
+                "depends_on": [],
+                "complexity": 1,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 0.6,
+                "is_bottleneck": false,
+                "dependency_impact": 0.42,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 38,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s3-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "38",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 22.953341145068407,
+                  "prompt_tokens": 723,
+                  "completion_tokens": 17,
+                  "total_tokens": 740,
+                  "model_load_s": 4.299537501,
+                  "server_total_s": 22.95148001,
+                  "error": null,
+                  "result_value": 38
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 723,
+                  "known_sum": 723,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 17,
+                  "known_sum": 17,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 740,
+                  "known_sum": 740,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 22.953341145068407,
+                  "known_sum": 22.953341145068407,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 22.95148001,
+                  "known_sum": 22.95148001,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "skipped",
+              "verdict": null,
+              "passed": null,
+              "confidence": null,
+              "reason": "Dynamic policy did not require semantic review for this candidate.",
+              "checks": {},
+              "issues": [],
+              "reviewer_model": null,
+              "review_latency_s": 0.0,
+              "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s3-1-supervision",
+              "executions": []
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "candidate_confidence_sufficient"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "low",
+          "max_escalations": 1,
+          "max_tier": "medium",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": false,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "ed21b0b4b2d94cbcb2df6ef9224263cf",
+      "saved_to": "executor/execution_outputs/workflows/a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3/subtasks/s3.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s2": {
+      "node_id": "s2",
+      "subtask": {
+        "id": "s2",
+        "description": "Calculate the final cost at Store A by adding the store_a_notebook_subtotal to any applicable delivery fees (if any).",
+        "task_type": "arithmetic",
+        "output_name": "store_a_final_cost",
+        "output_type": "number",
+        "depends_on": [
+          "s1"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "store_a_notebook_subtotal",
+            "type": "number",
+            "result": 54
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.4,
+        "is_bottleneck": false,
+        "dependency_impact": 0.28,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 54,
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s2-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "54",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 16.71274646790698,
+          "prompt_tokens": 574,
+          "completion_tokens": 14,
+          "total_tokens": 588,
+          "model_load_s": 0.105788669,
+          "server_total_s": 16.711373627,
+          "error": null,
+          "result_value": 54
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 574,
+          "known_sum": 574,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 14,
+          "known_sum": 14,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 588,
+          "known_sum": 588,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 16.71274646790698,
+          "known_sum": 16.71274646790698,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 16.711373627,
+          "known_sum": 16.711373627,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 16.727815458085388
+      },
+      "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s2",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "candidate_confidence_sufficient",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "skipped",
+        "verdict": null,
+        "passed": null,
+        "confidence": null,
+        "reason": "Dynamic policy did not require semantic review for this candidate.",
+        "checks": {},
+        "issues": [],
+        "reviewer_model": null,
+        "review_latency_s": 0.0,
+        "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s2-1-supervision",
+        "executions": []
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": null,
+      "supervisor_verdict": null,
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Calculate the final cost at Store A by adding the store_a_notebook_subtotal to any applicable delivery fees (if any).",
+                "task_type": "arithmetic",
+                "output_name": "store_a_final_cost",
+                "output_type": "number",
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "store_a_notebook_subtotal",
+                    "type": "number",
+                    "result": 54
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.4,
+                "is_bottleneck": false,
+                "dependency_impact": 0.28,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 54,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s2-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "54",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 16.71274646790698,
+                  "prompt_tokens": 574,
+                  "completion_tokens": 14,
+                  "total_tokens": 588,
+                  "model_load_s": 0.105788669,
+                  "server_total_s": 16.711373627,
+                  "error": null,
+                  "result_value": 54
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 574,
+                  "known_sum": 574,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 588,
+                  "known_sum": 588,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 16.71274646790698,
+                  "known_sum": 16.71274646790698,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 16.711373627,
+                  "known_sum": 16.711373627,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "skipped",
+              "verdict": null,
+              "passed": null,
+              "confidence": null,
+              "reason": "Dynamic policy did not require semantic review for this candidate.",
+              "checks": {},
+              "issues": [],
+              "reviewer_model": null,
+              "review_latency_s": 0.0,
+              "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s2-1-supervision",
+              "executions": []
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "candidate_confidence_sufficient"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "low",
+          "max_escalations": 1,
+          "max_tier": "medium",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": false,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "c78c1bb3b12a4b68a3720dccd508d644",
+      "saved_to": "executor/execution_outputs/workflows/a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3/subtasks/s2.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s4": {
+      "node_id": "s4",
+      "subtask": {
+        "id": "s4",
+        "description": "Calculate the final cost at Store B by adding store_b_total_cost to any applicable delivery fees (if any).",
+        "task_type": "arithmetic",
+        "output_name": "store_b_final_cost",
+        "output_type": "number",
+        "depends_on": [
+          "s3"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s3",
+            "name": "store_b_total_cost",
+            "type": "number",
+            "result": 38
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.4,
+        "is_bottleneck": false,
+        "dependency_impact": 0.28,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 38,
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s4-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "38",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 4.777854653075337,
+          "prompt_tokens": 583,
+          "completion_tokens": 14,
+          "total_tokens": 597,
+          "model_load_s": 0.103706394,
+          "server_total_s": 4.776500865,
+          "error": null,
+          "result_value": 38
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 583,
+          "known_sum": 583,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 14,
+          "known_sum": 14,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 597,
+          "known_sum": 597,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 4.777854653075337,
+          "known_sum": 4.777854653075337,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 4.776500865,
+          "known_sum": 4.776500865,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 4.784260116983205
+      },
+      "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s4",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "candidate_confidence_sufficient",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "skipped",
+        "verdict": null,
+        "passed": null,
+        "confidence": null,
+        "reason": "Dynamic policy did not require semantic review for this candidate.",
+        "checks": {},
+        "issues": [],
+        "reviewer_model": null,
+        "review_latency_s": 0.0,
+        "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s4-1-supervision",
+        "executions": []
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": null,
+      "supervisor_verdict": null,
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s4",
+              "subtask": {
+                "id": "s4",
+                "description": "Calculate the final cost at Store B by adding store_b_total_cost to any applicable delivery fees (if any).",
+                "task_type": "arithmetic",
+                "output_name": "store_b_final_cost",
+                "output_type": "number",
+                "depends_on": [
+                  "s3"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s3",
+                    "name": "store_b_total_cost",
+                    "type": "number",
+                    "result": 38
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.4,
+                "is_bottleneck": false,
+                "dependency_impact": 0.28,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 38,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s4-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "38",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 4.777854653075337,
+                  "prompt_tokens": 583,
+                  "completion_tokens": 14,
+                  "total_tokens": 597,
+                  "model_load_s": 0.103706394,
+                  "server_total_s": 4.776500865,
+                  "error": null,
+                  "result_value": 38
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 583,
+                  "known_sum": 583,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 597,
+                  "known_sum": 597,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 4.777854653075337,
+                  "known_sum": 4.777854653075337,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 4.776500865,
+                  "known_sum": 4.776500865,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "skipped",
+              "verdict": null,
+              "passed": null,
+              "confidence": null,
+              "reason": "Dynamic policy did not require semantic review for this candidate.",
+              "checks": {},
+              "issues": [],
+              "reviewer_model": null,
+              "review_latency_s": 0.0,
+              "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s4-1-supervision",
+              "executions": []
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "candidate_confidence_sufficient"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "low",
+          "max_escalations": 1,
+          "max_tier": "medium",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": false,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "81c5d75c12b449039bbe97b41f0dd9e6",
+      "saved_to": "executor/execution_outputs/workflows/a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3/subtasks/s4.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s5": {
+      "node_id": "s5",
+      "subtask": {
+        "id": "s5",
+        "description": "Report the final cost at Store A and Store B separately. Also report the combined amount spent (Store A + Store B).",
+        "task_type": "synthesis",
+        "output_name": "final_costs_report",
+        "output_type": "list",
+        "depends_on": [
+          "s2",
+          "s4"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s2",
+            "name": "store_a_final_cost",
+            "type": "number",
+            "result": 54
+          },
+          {
+            "from_id": "s4",
+            "name": "store_b_final_cost",
+            "type": "number",
+            "result": 38
+          }
+        ],
+        "is_terminal": true,
+        "reach": 0.2,
+        "is_bottleneck": true,
+        "dependency_impact": 0.44,
+        "impact_level": "low"
+      },
+      "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s5",
+      "execution_route": "combiner",
+      "status": "succeeded",
+      "result": [
+        {
+          "store": "Store A",
+          "final_cost": 54
+        },
+        {
+          "store": "Store B",
+          "final_cost": 38
+        },
+        {
+          "combined_total": 92
+        }
+      ],
+      "confidence": null,
+      "candidate_confidence": null,
+      "effective_confidence": null,
+      "effective_confidence_source": "unknown",
+      "parent_confidences": [
+        {
+          "task_id": "s2",
+          "candidate_confidence": 1.0,
+          "confidence_source": "candidate_self_reported",
+          "supervisor_confidence": null,
+          "supervisor_verdict": null,
+          "accepted": true,
+          "needs_review": false
+        },
+        {
+          "task_id": "s4",
+          "candidate_confidence": 1.0,
+          "confidence_source": "candidate_self_reported",
+          "supervisor_confidence": null,
+          "supervisor_verdict": null,
+          "accepted": true,
+          "needs_review": false
+        }
+      ],
+      "combination_confidence": 1.0,
+      "combination_confidence_reason": "Both store final costs are directly computed from successful arithmetic tasks (s2 and s4) with full candidate confidence (1.0) and no unresolved issues or failures. The combined total is derived by simple addition (54 + 38), which is logically consistent and unambiguous.",
+      "executions": [
+        {
+          "request_id": "combiner-80cca6e1d65649b5b89a1d7cac9f2327",
+          "tier": "combiner",
+          "purpose": "synthesis",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"answer\": \"The final cost at Store A is $54, and at Store B is $38. The combined amount spent at both stores is $92.\",\n  \"result_value\": [\n    {\n      \"store\": \"Store A\",\n      \"final_cost\": 54\n    },\n    {\n      \"store\": \"Store B\",\n      \"final_cost\": 38\n    },\n    {\n      \"combined_total\": 92\n    }\n  ],\n  \"combination_confidence\": 1.0,\n  \"confidence_reason\": \"Both store final costs are directly computed from successful arithmetic tasks (s2 and s4) with full candidate confidence (1.0) and no unresolved issues or failures. The combined total is derived by simple addition (54 + 38), which is logically consistent and unambiguous.\"\n}",
+          "confidence": null,
+          "status": "succeeded",
+          "latency_s": 19.646862698951736,
+          "prompt_tokens": 1080,
+          "completion_tokens": 179,
+          "total_tokens": 1259,
+          "model_load_s": 17.685814016,
+          "server_total_s": 19.640253739,
+          "error": null,
+          "result_value": [
+            {
+              "store": "Store A",
+              "final_cost": 54
+            },
+            {
+              "store": "Store B",
+              "final_cost": 38
+            },
+            {
+              "combined_total": 92
+            }
+          ],
+          "combination_confidence": 1.0,
+          "node_id": "s5",
+          "candidate_request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s5"
+        },
+        {
+          "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s5-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The candidate correctly reports the final cost for Store A and Store B as 54 and 38 respectively, and their combined total as 92, which matches the provided inputs and parent outputs.\",\n  \"issues\": []\n}",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 1.0470912598539144,
+          "prompt_tokens": 885,
+          "completion_tokens": 72,
+          "total_tokens": 957,
+          "model_load_s": 0.096520816,
+          "server_total_s": 1.045046793,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.99,
+            "reason": "The candidate correctly reports the final cost for Store A and Store B as 54 and 38 respectively, and their combined total as 92, which matches the provided inputs and parent outputs.",
+            "issues": []
+          }
+        }
+      ],
+      "parent_review_task_ids": [],
+      "combiner": {
+        "answer": "The final cost at Store A is $54, and at Store B is $38. The combined amount spent at both stores is $92.",
+        "result_value": [
+          {
+            "store": "Store A",
+            "final_cost": 54
+          },
+          {
+            "store": "Store B",
+            "final_cost": 38
+          },
+          {
+            "combined_total": 92
+          }
+        ],
+        "result_type": "list",
+        "source_task_ids": [
+          "s2",
+          "s4"
+        ],
+        "combination_confidence": 1.0,
+        "confidence_reason": "Both store final costs are directly computed from successful arithmetic tasks (s2 and s4) with full candidate confidence (1.0) and no unresolved issues or failures. The combined total is derived by simple addition (54 + 38), which is logically consistent and unambiguous.",
+        "executions": [
+          {
+            "request_id": "combiner-80cca6e1d65649b5b89a1d7cac9f2327",
+            "tier": "combiner",
+            "purpose": "synthesis",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"answer\": \"The final cost at Store A is $54, and at Store B is $38. The combined amount spent at both stores is $92.\",\n  \"result_value\": [\n    {\n      \"store\": \"Store A\",\n      \"final_cost\": 54\n    },\n    {\n      \"store\": \"Store B\",\n      \"final_cost\": 38\n    },\n    {\n      \"combined_total\": 92\n    }\n  ],\n  \"combination_confidence\": 1.0,\n  \"confidence_reason\": \"Both store final costs are directly computed from successful arithmetic tasks (s2 and s4) with full candidate confidence (1.0) and no unresolved issues or failures. The combined total is derived by simple addition (54 + 38), which is logically consistent and unambiguous.\"\n}",
+            "confidence": null,
+            "status": "succeeded",
+            "latency_s": 19.646862698951736,
+            "prompt_tokens": 1080,
+            "completion_tokens": 179,
+            "total_tokens": 1259,
+            "model_load_s": 17.685814016,
+            "server_total_s": 19.640253739,
+            "error": null,
+            "result_value": [
+              {
+                "store": "Store A",
+                "final_cost": 54
+              },
+              {
+                "store": "Store B",
+                "final_cost": 38
+              },
+              {
+                "combined_total": 92
+              }
+            ],
+            "combination_confidence": 1.0
+          }
+        ],
+        "workflow_metadata": {
+          "scope": "direct_parent_synthesis",
+          "original_query": "A school buys supplies from two separate stores. At Store A, it buys 12 notebooks costing $5 each and receives a 10% discount on the notebook subtotal. At Store B, it buys 8 packs of pens costing $4 each and pays a flat $6 delivery fee. There are no taxes or other charges. Calculate the final cost at each store separately, then report both store costs and the combined amount spent.",
+          "target_node_id": "s5",
+          "target_request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s5",
+          "expected_task_ids": [
+            "s2",
+            "s4"
+          ],
+          "expected_node_count": 2,
+          "parent_review_task_ids": []
+        },
+        "unexecuted_task_ids": [],
+        "failed_task_ids": [],
+        "partial_task_ids": [],
+        "unidentified_unexecuted_count": 0,
+        "verification_results": [],
+        "unresolved_issues": [],
+        "validation_errors": [],
+        "status": "succeeded"
+      },
+      "error": null,
+      "assigned_tier": "small",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "supervisor_pass",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 0.99,
+        "reason": "The candidate correctly reports the final cost for Store A and Store B as 54 and 38 respectively, and their combined total as 92, which matches the provided inputs and parent outputs.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 1.0470912598539144,
+        "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s5-supervision",
+        "executions": [
+          {
+            "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s5-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The candidate correctly reports the final cost for Store A and Store B as 54 and 38 respectively, and their combined total as 92, which matches the provided inputs and parent outputs.\",\n  \"issues\": []\n}",
+            "confidence": 0.99,
+            "status": "succeeded",
+            "latency_s": 1.0470912598539144,
+            "prompt_tokens": 885,
+            "completion_tokens": 72,
+            "total_tokens": 957,
+            "model_load_s": 0.096520816,
+            "server_total_s": 1.045046793,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 0.99,
+              "reason": "The candidate correctly reports the final cost for Store A and Store B as 54 and 38 respectively, and their combined total as 92, which matches the provided inputs and parent outputs.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "supervisor_confidence": 0.99,
+      "supervisor_verdict": "pass",
+      "accounting_incomplete": false,
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 1965,
+          "known_sum": 1965,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 251,
+          "known_sum": 251,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 2216,
+          "known_sum": 2216,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 20.69395395880565,
+          "known_sum": 20.69395395880565,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 20.685300532,
+          "known_sum": 20.685300532,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 29.380614429013804,
+        "complete": true,
+        "known_model_call_count": 2
+      },
+      "incomplete_parent_task_ids": [],
+      "cross_check": {
+        "performed": false,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "combiner_synthesis",
+            "tier": "small",
+            "execution_route": "combiner",
+            "status": "succeeded",
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass",
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.99,
+              "reason": "The candidate correctly reports the final cost for Store A and Store B as 54 and 38 respectively, and their combined total as 92, which matches the provided inputs and parent outputs.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 1.0470912598539144,
+              "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s5-supervision",
+              "executions": [
+                {
+                  "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s5-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The candidate correctly reports the final cost for Store A and Store B as 54 and 38 respectively, and their combined total as 92, which matches the provided inputs and parent outputs.\",\n  \"issues\": []\n}",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 1.0470912598539144,
+                  "prompt_tokens": 885,
+                  "completion_tokens": 72,
+                  "total_tokens": 957,
+                  "model_load_s": 0.096520816,
+                  "server_total_s": 1.045046793,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.99,
+                    "reason": "The candidate correctly reports the final cost for Store A and Store B as 54 and 38 respectively, and their combined total as 92, which matches the provided inputs and parent outputs.",
+                    "issues": []
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "action": "RUN_COMBINER",
+            "tier": "small",
+            "reason": "multi_parent_synthesis"
+          }
+        ],
+        "termination_reason": "combiner_candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "50dc213bbee242e3855d1832800c4be4",
+      "saved_to": "executor/execution_outputs/workflows/a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3/subtasks/s5.json"
+    }
+  },
+  "executions": [
+    {
+      "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "54",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 8.042929343879223,
+      "prompt_tokens": 443,
+      "completion_tokens": 17,
+      "total_tokens": 460,
+      "model_load_s": 4.300196671,
+      "server_total_s": 8.040171321,
+      "error": null,
+      "result_value": 54
+    },
+    {
+      "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s3-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "38",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 22.953341145068407,
+      "prompt_tokens": 723,
+      "completion_tokens": 17,
+      "total_tokens": 740,
+      "model_load_s": 4.299537501,
+      "server_total_s": 22.95148001,
+      "error": null,
+      "result_value": 38
+    },
+    {
+      "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s2-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "54",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 16.71274646790698,
+      "prompt_tokens": 574,
+      "completion_tokens": 14,
+      "total_tokens": 588,
+      "model_load_s": 0.105788669,
+      "server_total_s": 16.711373627,
+      "error": null,
+      "result_value": 54
+    },
+    {
+      "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s4-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "38",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 4.777854653075337,
+      "prompt_tokens": 583,
+      "completion_tokens": 14,
+      "total_tokens": 597,
+      "model_load_s": 0.103706394,
+      "server_total_s": 4.776500865,
+      "error": null,
+      "result_value": 38
+    },
+    {
+      "request_id": "combiner-80cca6e1d65649b5b89a1d7cac9f2327",
+      "tier": "combiner",
+      "purpose": "synthesis",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"answer\": \"The final cost at Store A is $54, and at Store B is $38. The combined amount spent at both stores is $92.\",\n  \"result_value\": [\n    {\n      \"store\": \"Store A\",\n      \"final_cost\": 54\n    },\n    {\n      \"store\": \"Store B\",\n      \"final_cost\": 38\n    },\n    {\n      \"combined_total\": 92\n    }\n  ],\n  \"combination_confidence\": 1.0,\n  \"confidence_reason\": \"Both store final costs are directly computed from successful arithmetic tasks (s2 and s4) with full candidate confidence (1.0) and no unresolved issues or failures. The combined total is derived by simple addition (54 + 38), which is logically consistent and unambiguous.\"\n}",
+      "confidence": null,
+      "status": "succeeded",
+      "latency_s": 19.646862698951736,
+      "prompt_tokens": 1080,
+      "completion_tokens": 179,
+      "total_tokens": 1259,
+      "model_load_s": 17.685814016,
+      "server_total_s": 19.640253739,
+      "error": null,
+      "result_value": [
+        {
+          "store": "Store A",
+          "final_cost": 54
+        },
+        {
+          "store": "Store B",
+          "final_cost": 38
+        },
+        {
+          "combined_total": 92
+        }
+      ],
+      "combination_confidence": 1.0,
+      "node_id": "s5",
+      "candidate_request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s5"
+    },
+    {
+      "request_id": "a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3-s5-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The candidate correctly reports the final cost for Store A and Store B as 54 and 38 respectively, and their combined total as 92, which matches the provided inputs and parent outputs.\",\n  \"issues\": []\n}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 1.0470912598539144,
+      "prompt_tokens": 885,
+      "completion_tokens": 72,
+      "total_tokens": 957,
+      "model_load_s": 0.096520816,
+      "server_total_s": 1.045046793,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.99,
+        "reason": "The candidate correctly reports the final cost for Store A and Store B as 54 and 38 respectively, and their combined total as 92, which matches the provided inputs and parent outputs.",
+        "issues": []
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 6,
+    "prompt_tokens": {
+      "total": 4288,
+      "known_sum": 4288,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 313,
+      "known_sum": 313,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 4601,
+      "known_sum": 4601,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 73.1808255687356,
+      "known_sum": 73.1808255687356,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 73.164826355,
+      "known_sum": 73.164826355,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "known_model_call_count": 6,
+    "complete": true,
+    "incomplete_node_ids": [],
+    "workflow_wall_clock_s": 57.13782187900506
+  },
+  "execution_summary": {
+    "completed_subtask_count": 5,
+    "total_subtask_count": 5,
+    "model_call_count": 6,
+    "reviewer_model_call_count": 1,
+    "escalation_count": 0,
+    "same_tier_retry_count": 0,
+    "cross_check_count": 0,
+    "cross_check_follow_up_count": 0,
+    "known_model_call_count": 6,
+    "accounting_complete": true,
+    "combiner_node_count": 1,
+    "combiner_model_call_count": 1,
+    "workflow_wall_clock_s": 57.13782187900506
+  },
+  "final_answer_file": "executor/execution_outputs/workflows/a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3/final_answer.json",
+  "final_answer_save_error": null,
+  "log_id": "f026b2a72d1348a5b74b6b81e85f7bb4",
+  "saved_to": "executor/execution_outputs/workflows/a-school-buys-supplies-from-two-separate-stores-at-store-a-it-buys-12-0bea17b3/workflow_summary.json"
+}

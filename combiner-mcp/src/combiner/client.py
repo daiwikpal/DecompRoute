@@ -117,16 +117,31 @@ async def call_combiner_subtask_outputs(
     subtask_outputs: list[dict[str, Any]],
     *,
     workflow_metadata: dict[str, Any] | None = None,
+    output_type: str | None = None,
+    result_schema: dict[str, Any] | None = None,
     env: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
-    """Call the generic Combiner MCP tool with already-normalized outputs."""
+    """Call the Combiner with normalized outputs and an optional result type."""
+
     arguments: dict[str, Any] = {
         "user_question": user_question,
         "subtask_outputs": subtask_outputs,
     }
+
     if workflow_metadata is not None:
         arguments["workflow_metadata"] = workflow_metadata
-    return await _call_tool("combine_subtask_outputs", arguments, env=env)
+
+    if output_type is not None:
+        arguments["output_type"] = output_type
+
+    if result_schema is not None:
+        arguments["result_schema"] = result_schema
+
+    return await _call_tool(
+        "combine_subtask_outputs",
+        arguments,
+        env=env,
+    )
 
 
 async def call_combiner_executor_workflow(

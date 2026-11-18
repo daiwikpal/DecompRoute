@@ -1,0 +1,2466 @@
+{
+  "run_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c",
+  "query": "A store sells a jacket for $80 after a 20% discount. It then applies 8% sales tax to the discounted price. What is the final price, and how much did the customer save compared with the original price before tax?",
+  "status": "succeeded",
+  "terminal_id": "s5",
+  "final_answer": "10.88",
+  "needs_review": true,
+  "stopped_at": null,
+  "error": null,
+  "execution_order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+  ],
+  "initial_tiers": {
+    "s1": "small",
+    "s2": "small",
+    "s3": "small",
+    "s4": "small",
+    "s5": "small"
+  },
+  "outputs": {
+    "s1": 64.0,
+    "s2": 5.12,
+    "s3": 69.12,
+    "s4": 10.88,
+    "s5": "10.88"
+  },
+  "node_results": {
+    "s1": {
+      "node_id": "s1",
+      "subtask": {
+        "id": "s1",
+        "description": "Calculate the discounted price of the jacket after a 20% discount on the original price of $80.",
+        "task_type": "arithmetic",
+        "output_name": "discounted_price",
+        "output_type": "number",
+        "depends_on": [],
+        "complexity": 2,
+        "inputs": [],
+        "is_terminal": false,
+        "reach": 1.0,
+        "is_bottleneck": true,
+        "dependency_impact": 1.0,
+        "impact_level": "very_high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 64.0,
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "64.0",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 6.255765208043158,
+          "prompt_tokens": 386,
+          "completion_tokens": 18,
+          "total_tokens": 404,
+          "model_load_s": 4.460426731,
+          "server_total_s": 6.253887654,
+          "error": null,
+          "result_value": 64.0
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price gives 80 - 16 = $64. The candidate result of 64.0 is correct and directly supported by the task description.\"\n  ,\n  \"issues\": []\n}",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 5.151350412052125,
+          "prompt_tokens": 441,
+          "completion_tokens": 108,
+          "total_tokens": 549,
+          "model_load_s": 4.132204262,
+          "server_total_s": 5.149704874,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 1.0,
+            "reason": "The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price gives 80 - 16 = $64. The candidate result of 64.0 is correct and directly supported by the task description.",
+            "issues": []
+          }
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-cross_check-2",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "64",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 13.322869575815275,
+          "prompt_tokens": 421,
+          "completion_tokens": 14,
+          "total_tokens": 435,
+          "model_load_s": 10.327377186,
+          "server_total_s": 13.321372722,
+          "error": null,
+          "result_value": 64
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-cross_check-2-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price: 80 - 16 = $64. The candidate result of 64 is correct and is supported by the input and task description.\"\n  ,\n  \"issues\": []\n}",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 3.100330872926861,
+          "prompt_tokens": 442,
+          "completion_tokens": 109,
+          "total_tokens": 551,
+          "model_load_s": 1.983601887,
+          "server_total_s": 3.098643287,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.99,
+            "reason": "The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price: 80 - 16 = $64. The candidate result of 64 is correct and is supported by the input and task description.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 4,
+        "prompt_tokens": {
+          "total": 1690,
+          "known_sum": 1690,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 249,
+          "known_sum": 249,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 1939,
+          "known_sum": 1939,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 27.83031606883742,
+          "known_sum": 27.83031606883742,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 27.823608537,
+          "known_sum": 27.823608537,
+          "calls_with_data": 4,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 27.853145899018273
+      },
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "needs_review": false,
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 1.0,
+        "reason": "The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price gives 80 - 16 = $64. The candidate result of 64.0 is correct and directly supported by the task description.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 5.151350412052125,
+        "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-1-supervision",
+        "executions": [
+          {
+            "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-1-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price gives 80 - 16 = $64. The candidate result of 64.0 is correct and directly supported by the task description.\"\n  ,\n  \"issues\": []\n}",
+            "confidence": 1.0,
+            "status": "succeeded",
+            "latency_s": 5.151350412052125,
+            "prompt_tokens": 441,
+            "completion_tokens": 108,
+            "total_tokens": 549,
+            "model_load_s": 4.132204262,
+            "server_total_s": 5.149704874,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 1.0,
+              "reason": "The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price gives 80 - 16 = $64. The candidate result of 64.0 is correct and directly supported by the task description.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": 1.0,
+      "supervisor_verdict": "pass",
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": true,
+        "trigger_confidence_source": "candidate_self_reported",
+        "agreement": true,
+        "resolution": "consistent_across_tiers",
+        "follow_up_performed": false,
+        "original_tier": "small",
+        "check_tier": "medium",
+        "trigger_candidate_confidence": 1.0,
+        "comparison_method": "deterministic",
+        "comparison_error": null
+      },
+      "escalation": {
+        "attempt_count": 2,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the discounted price of the jacket after a 20% discount on the original price of $80.",
+                "task_type": "arithmetic",
+                "output_name": "discounted_price",
+                "output_type": "number",
+                "depends_on": [],
+                "complexity": 2,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 64.0,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "64.0",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 6.255765208043158,
+                  "prompt_tokens": 386,
+                  "completion_tokens": 18,
+                  "total_tokens": 404,
+                  "model_load_s": 4.460426731,
+                  "server_total_s": 6.253887654,
+                  "error": null,
+                  "result_value": 64.0
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 386,
+                  "known_sum": 386,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 18,
+                  "known_sum": 18,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 404,
+                  "known_sum": 404,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 6.255765208043158,
+                  "known_sum": 6.255765208043158,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 6.253887654,
+                  "known_sum": 6.253887654,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 1.0,
+              "reason": "The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price gives 80 - 16 = $64. The candidate result of 64.0 is correct and directly supported by the task description.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 5.151350412052125,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-1-supervision",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price gives 80 - 16 = $64. The candidate result of 64.0 is correct and directly supported by the task description.\"\n  ,\n  \"issues\": []\n}",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 5.151350412052125,
+                  "prompt_tokens": 441,
+                  "completion_tokens": 108,
+                  "total_tokens": 549,
+                  "model_load_s": 4.132204262,
+                  "server_total_s": 5.149704874,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 1.0,
+                    "reason": "The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price gives 80 - 16 = $64. The candidate result of 64.0 is correct and directly supported by the task description.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass"
+          },
+          {
+            "purpose": "cross_check",
+            "tier": "medium",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the discounted price of the jacket after a 20% discount on the original price of $80.",
+                "task_type": "arithmetic",
+                "output_name": "discounted_price",
+                "output_type": "number",
+                "depends_on": [],
+                "complexity": 2,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 64,
+              "confidence": 0.99,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-cross_check-2",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "64",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 13.322869575815275,
+                  "prompt_tokens": 421,
+                  "completion_tokens": 14,
+                  "total_tokens": 435,
+                  "model_load_s": 10.327377186,
+                  "server_total_s": 13.321372722,
+                  "error": null,
+                  "result_value": 64
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 421,
+                  "known_sum": 421,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 14,
+                  "known_sum": 14,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 435,
+                  "known_sum": 435,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 13.322869575815275,
+                  "known_sum": 13.322869575815275,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 13.321372722,
+                  "known_sum": 13.321372722,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.99,
+              "reason": "The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price: 80 - 16 = $64. The candidate result of 64 is correct and is supported by the input and task description.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 3.100330872926861,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-cross_check-2-supervision",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-cross_check-2-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price: 80 - 16 = $64. The candidate result of 64 is correct and is supported by the input and task description.\"\n  ,\n  \"issues\": []\n}",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 3.100330872926861,
+                  "prompt_tokens": 442,
+                  "completion_tokens": 109,
+                  "total_tokens": 551,
+                  "model_load_s": 1.983601887,
+                  "server_total_s": 3.098643287,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.99,
+                    "reason": "The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price: 80 - 16 = $64. The candidate result of 64 is correct and is supported by the input and task description.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": null
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "very_high",
+          "max_escalations": 3,
+          "max_tier": "ensemble",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": true,
+          "structural_priority": true,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "8dd930ba46a847b6a815395cba109efc",
+      "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c/subtasks/s1.json"
+    },
+    "s2": {
+      "node_id": "s2",
+      "subtask": {
+        "id": "s2",
+        "description": "Calculate the sales tax amount by applying an 8% rate to the discounted price.",
+        "task_type": "arithmetic",
+        "output_name": "sales_tax_amount",
+        "output_type": "number",
+        "depends_on": [
+          "s1"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "discounted_price",
+            "type": "number",
+            "result": 64.0
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.8,
+        "is_bottleneck": false,
+        "dependency_impact": 0.56,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 5.12,
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s2-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "5.12",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 3.560833929106593,
+          "prompt_tokens": 414,
+          "completion_tokens": 19,
+          "total_tokens": 433,
+          "model_load_s": 1.833661905,
+          "server_total_s": 3.559387198,
+          "error": null,
+          "result_value": 5.12
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s2-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.95,\n  \"reason\": \"The discounted price is 64.0 (from s1). Applying an 8% sales tax: 64.0 * 0.08 = 5.12. The candidate result matches the correct calculation.\"\n  ,\n  \"issues\": []\n}",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 2.87092028115876,
+          "prompt_tokens": 478,
+          "completion_tokens": 83,
+          "total_tokens": 561,
+          "model_load_s": 1.971596298,
+          "server_total_s": 2.869414053,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 0.95,
+            "reason": "The discounted price is 64.0 (from s1). Applying an 8% sales tax: 64.0 * 0.08 = 5.12. The candidate result matches the correct calculation.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 892,
+          "known_sum": 892,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 102,
+          "known_sum": 102,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 994,
+          "known_sum": 994,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 6.431754210265353,
+          "known_sum": 6.431754210265353,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 6.428801250999999,
+          "known_sum": 6.428801250999999,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 6.454585962928832
+      },
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s2",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "needs_review": false,
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 0.95,
+        "reason": "The discounted price is 64.0 (from s1). Applying an 8% sales tax: 64.0 * 0.08 = 5.12. The candidate result matches the correct calculation.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 2.87092028115876,
+        "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s2-1-supervision",
+        "executions": [
+          {
+            "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s2-1-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.95,\n  \"reason\": \"The discounted price is 64.0 (from s1). Applying an 8% sales tax: 64.0 * 0.08 = 5.12. The candidate result matches the correct calculation.\"\n  ,\n  \"issues\": []\n}",
+            "confidence": 0.95,
+            "status": "succeeded",
+            "latency_s": 2.87092028115876,
+            "prompt_tokens": 478,
+            "completion_tokens": 83,
+            "total_tokens": 561,
+            "model_load_s": 1.971596298,
+            "server_total_s": 2.869414053,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 0.95,
+              "reason": "The discounted price is 64.0 (from s1). Applying an 8% sales tax: 64.0 * 0.08 = 5.12. The candidate result matches the correct calculation.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 0.95,
+      "supervisor_confidence": 0.95,
+      "supervisor_verdict": "pass",
+      "effective_confidence": 0.95,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Calculate the sales tax amount by applying an 8% rate to the discounted price.",
+                "task_type": "arithmetic",
+                "output_name": "sales_tax_amount",
+                "output_type": "number",
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "discounted_price",
+                    "type": "number",
+                    "result": 64.0
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.8,
+                "is_bottleneck": false,
+                "dependency_impact": 0.56,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 5.12,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s2-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "5.12",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 3.560833929106593,
+                  "prompt_tokens": 414,
+                  "completion_tokens": 19,
+                  "total_tokens": 433,
+                  "model_load_s": 1.833661905,
+                  "server_total_s": 3.559387198,
+                  "error": null,
+                  "result_value": 5.12
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 414,
+                  "known_sum": 414,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 19,
+                  "known_sum": 19,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 433,
+                  "known_sum": 433,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 3.560833929106593,
+                  "known_sum": 3.560833929106593,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 3.559387198,
+                  "known_sum": 3.559387198,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 0.95,
+              "reason": "The discounted price is 64.0 (from s1). Applying an 8% sales tax: 64.0 * 0.08 = 5.12. The candidate result matches the correct calculation.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 2.87092028115876,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s2-1-supervision",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s2-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.95,\n  \"reason\": \"The discounted price is 64.0 (from s1). Applying an 8% sales tax: 64.0 * 0.08 = 5.12. The candidate result matches the correct calculation.\"\n  ,\n  \"issues\": []\n}",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 2.87092028115876,
+                  "prompt_tokens": 478,
+                  "completion_tokens": 83,
+                  "total_tokens": 561,
+                  "model_load_s": 1.971596298,
+                  "server_total_s": 2.869414053,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 0.95,
+                    "reason": "The discounted price is 64.0 (from s1). Applying an 8% sales tax: 64.0 * 0.08 = 5.12. The candidate result matches the correct calculation.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "high",
+          "max_escalations": 2,
+          "max_tier": "large",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "efee29a0323c42789458cdbe7427c46b",
+      "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c/subtasks/s2.json"
+    },
+    "s3": {
+      "node_id": "s3",
+      "subtask": {
+        "id": "s3",
+        "description": "Calculate the final price by adding the sales tax to the discounted price.",
+        "task_type": "arithmetic",
+        "output_name": "final_price",
+        "output_type": "number",
+        "depends_on": [
+          "s1",
+          "s2"
+        ],
+        "complexity": 2,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "discounted_price",
+            "type": "number",
+            "result": 64.0
+          },
+          {
+            "from_id": "s2",
+            "name": "sales_tax_amount",
+            "type": "number",
+            "result": 5.12
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.6,
+        "is_bottleneck": false,
+        "dependency_impact": 0.42,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 69.12,
+      "confidence": 0.95,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s3-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "69.12",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 3.3408851670101285,
+          "prompt_tokens": 424,
+          "completion_tokens": 20,
+          "total_tokens": 444,
+          "model_load_s": 1.800657339,
+          "server_total_s": 3.339439785,
+          "error": null,
+          "result_value": 69.12
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 424,
+          "known_sum": 424,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 20,
+          "known_sum": 20,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 444,
+          "known_sum": 444,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 3.3408851670101285,
+          "known_sum": 3.3408851670101285,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 3.339439785,
+          "known_sum": 3.339439785,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 3.3633035419043154
+      },
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s3",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "needs_review": false,
+      "supervision": {
+        "review_status": "skipped",
+        "verdict": null,
+        "passed": null,
+        "confidence": null,
+        "reason": "Dynamic policy did not require semantic review for this candidate.",
+        "checks": {},
+        "issues": [],
+        "reviewer_model": null,
+        "review_latency_s": 0.0,
+        "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s3-1-supervision",
+        "executions": []
+      },
+      "candidate_confidence": 0.95,
+      "supervisor_confidence": null,
+      "supervisor_verdict": null,
+      "effective_confidence": 0.95,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s3",
+              "subtask": {
+                "id": "s3",
+                "description": "Calculate the final price by adding the sales tax to the discounted price.",
+                "task_type": "arithmetic",
+                "output_name": "final_price",
+                "output_type": "number",
+                "depends_on": [
+                  "s1",
+                  "s2"
+                ],
+                "complexity": 2,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "discounted_price",
+                    "type": "number",
+                    "result": 64.0
+                  },
+                  {
+                    "from_id": "s2",
+                    "name": "sales_tax_amount",
+                    "type": "number",
+                    "result": 5.12
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.6,
+                "is_bottleneck": false,
+                "dependency_impact": 0.42,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 69.12,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s3-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "69.12",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 3.3408851670101285,
+                  "prompt_tokens": 424,
+                  "completion_tokens": 20,
+                  "total_tokens": 444,
+                  "model_load_s": 1.800657339,
+                  "server_total_s": 3.339439785,
+                  "error": null,
+                  "result_value": 69.12
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 424,
+                  "known_sum": 424,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 20,
+                  "known_sum": 20,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 444,
+                  "known_sum": 444,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 3.3408851670101285,
+                  "known_sum": 3.3408851670101285,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 3.339439785,
+                  "known_sum": 3.339439785,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "skipped",
+              "verdict": null,
+              "passed": null,
+              "confidence": null,
+              "reason": "Dynamic policy did not require semantic review for this candidate.",
+              "checks": {},
+              "issues": [],
+              "reviewer_model": null,
+              "review_latency_s": 0.0,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s3-1-supervision",
+              "executions": []
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "confidence_sufficient_no_review_required"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "low",
+          "max_escalations": 1,
+          "max_tier": "medium",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": false,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "a57afb8743b94bcf90bea046fe64caa0",
+      "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c/subtasks/s3.json"
+    },
+    "s4": {
+      "node_id": "s4",
+      "subtask": {
+        "id": "s4",
+        "description": "Calculate how much the customer saved by subtracting the final price from the original price ($80).",
+        "task_type": "arithmetic",
+        "output_name": "amount_saved",
+        "output_type": "number",
+        "depends_on": [
+          "s1",
+          "s3"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "discounted_price",
+            "type": "number",
+            "result": 64.0
+          },
+          {
+            "from_id": "s3",
+            "name": "final_price",
+            "type": "number",
+            "result": 69.12
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.4,
+        "is_bottleneck": true,
+        "dependency_impact": 0.58,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 10.88,
+      "confidence": 1.0,
+      "selected_model_tier": "large",
+      "executions": [
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "10.88",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 4.963556386064738,
+          "prompt_tokens": 1004,
+          "completion_tokens": 20,
+          "total_tokens": 1024,
+          "model_load_s": 0.096914554,
+          "server_total_s": 4.962023514,
+          "error": null,
+          "result_value": 10.88
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": null,
+          "confidence": null,
+          "status": "failed",
+          "latency_s": 5.442919237073511,
+          "prompt_tokens": 529,
+          "completion_tokens": 512,
+          "total_tokens": 1041,
+          "model_load_s": 1.979443822,
+          "server_total_s": 5.439542682,
+          "error": "ValueError: Reviewer response was cut off at the generation length limit.",
+          "result_value": null
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-2",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "10.88",
+          "confidence": 0.95,
+          "status": "succeeded",
+          "latency_s": 5.316354124108329,
+          "prompt_tokens": 444,
+          "completion_tokens": 20,
+          "total_tokens": 464,
+          "model_load_s": 2.82302177,
+          "server_total_s": 5.314802952,
+          "error": null,
+          "result_value": 10.88
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-2-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.99,\n  \"reason\": \"The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected value. However, the task description specifies to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result is correct, but the reasoning path is inconsistent with the inputs provided. The 'discounted_price' ($64.00) is not the final price, and the task does not involve a second discount. The candidate correctly computes 80 - 69.12 = 10.88, so the arithmetic is correct. However, the task description says to subtract the final price from the original price, and the final price is $69.12, not $64.00. The candidate result is correct, but the input 'final_price' is $69.12, so the calculation is valid. Therefore, the result is correct and supported by inputs. The verdict should be 'pass'. This is a contradiction in reasoning. The correct verdict is 'pass'.\"\n  ,\n  \"issues\": []\n}\n",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 4.4295884389430285,
+          "prompt_tokens": 529,
+          "completion_tokens": 333,
+          "total_tokens": 862,
+          "model_load_s": 2.024188825,
+          "server_total_s": 4.4278132,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.99,
+            "reason": "The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected value. However, the task description specifies to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result is correct, but the reasoning path is inconsistent with the inputs provided. The 'discounted_price' ($64.00) is not the final price, and the task does not involve a second discount. The candidate correctly computes 80 - 69.12 = 10.88, so the arithmetic is correct. However, the task description says to subtract the final price from the original price, and the final price is $69.12, not $64.00. The candidate result is correct, but the input 'final_price' is $69.12, so the calculation is valid. Therefore, the result is correct and supported by inputs. The verdict should be 'pass'. This is a contradiction in reasoning. The correct verdict is 'pass'.",
+            "issues": []
+          }
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-3",
+          "tier": "large",
+          "model": "qwen3:32b-q4_K_M",
+          "output_text": "10.88",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 27.866623661015183,
+          "prompt_tokens": 642,
+          "completion_tokens": 19,
+          "total_tokens": 661,
+          "model_load_s": 20.052259667,
+          "server_total_s": 27.865139727,
+          "error": null,
+          "result_value": 10.88
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-3-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.99,\n  \"reason\": \"The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected calculation. However, the task description says to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result of 10.88 is correct based on the final price, but the input 'discounted_price' ($64.00) is not used in the calculation. Since the task specifies to use the original price and final price, and the final price is correctly provided, the result is valid. However, the candidate answer is derived from the final price, not from the original price minus the discounted price. The task does not specify which price to use, but the description says to subtract the final price from the original price. Therefore, the calculation is correct, and the result is valid. Thus, the verdict should be 'pass'. The initial assessment was incorrect. Final verdict: pass.\"\n  ,\n  \"issues\": []\n}",
+          "confidence": 0.99,
+          "status": "succeeded",
+          "latency_s": 4.221286637010053,
+          "prompt_tokens": 528,
+          "completion_tokens": 308,
+          "total_tokens": 836,
+          "model_load_s": 1.99226309,
+          "server_total_s": 4.21950508,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.99,
+            "reason": "The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected calculation. However, the task description says to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result of 10.88 is correct based on the final price, but the input 'discounted_price' ($64.00) is not used in the calculation. Since the task specifies to use the original price and final price, and the final price is correctly provided, the result is valid. However, the candidate answer is derived from the final price, not from the original price minus the discounted price. The task does not specify which price to use, but the description says to subtract the final price from the original price. Therefore, the calculation is correct, and the result is valid. Thus, the verdict should be 'pass'. The initial assessment was incorrect. Final verdict: pass.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 6,
+        "prompt_tokens": {
+          "total": 3676,
+          "known_sum": 3676,
+          "calls_with_data": 6,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 1212,
+          "known_sum": 1212,
+          "calls_with_data": 6,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 4888,
+          "known_sum": 4888,
+          "calls_with_data": 6,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 52.24032848421484,
+          "known_sum": 52.24032848421484,
+          "calls_with_data": 6,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 52.228827155,
+          "known_sum": 52.228827155,
+          "calls_with_data": 6,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 52.26397588197142
+      },
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4",
+      "final_attempt_tier": "large",
+      "accepted": false,
+      "needs_review": true,
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "fail",
+        "passed": false,
+        "confidence": 0.99,
+        "reason": "The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected calculation. However, the task description says to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result of 10.88 is correct based on the final price, but the input 'discounted_price' ($64.00) is not used in the calculation. Since the task specifies to use the original price and final price, and the final price is correctly provided, the result is valid. However, the candidate answer is derived from the final price, not from the original price minus the discounted price. The task does not specify which price to use, but the description says to subtract the final price from the original price. Therefore, the calculation is correct, and the result is valid. Thus, the verdict should be 'pass'. The initial assessment was incorrect. Final verdict: pass.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 4.221286637010053,
+        "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-3-supervision",
+        "executions": [
+          {
+            "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-3-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.99,\n  \"reason\": \"The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected calculation. However, the task description says to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result of 10.88 is correct based on the final price, but the input 'discounted_price' ($64.00) is not used in the calculation. Since the task specifies to use the original price and final price, and the final price is correctly provided, the result is valid. However, the candidate answer is derived from the final price, not from the original price minus the discounted price. The task does not specify which price to use, but the description says to subtract the final price from the original price. Therefore, the calculation is correct, and the result is valid. Thus, the verdict should be 'pass'. The initial assessment was incorrect. Final verdict: pass.\"\n  ,\n  \"issues\": []\n}",
+            "confidence": 0.99,
+            "status": "succeeded",
+            "latency_s": 4.221286637010053,
+            "prompt_tokens": 528,
+            "completion_tokens": 308,
+            "total_tokens": 836,
+            "model_load_s": 1.99226309,
+            "server_total_s": 4.21950508,
+            "error": null,
+            "result_value": {
+              "verdict": "fail",
+              "confidence": 0.99,
+              "reason": "The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected calculation. However, the task description says to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result of 10.88 is correct based on the final price, but the input 'discounted_price' ($64.00) is not used in the calculation. Since the task specifies to use the original price and final price, and the final price is correctly provided, the result is valid. However, the candidate answer is derived from the final price, not from the original price minus the discounted price. The task does not specify which price to use, but the description says to subtract the final price from the original price. Therefore, the calculation is correct, and the result is valid. Thus, the verdict should be 'pass'. The initial assessment was incorrect. Final verdict: pass.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": 0.99,
+      "supervisor_verdict": "fail",
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 3,
+        "escalation_count": 2,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s4",
+              "subtask": {
+                "id": "s4",
+                "description": "Calculate how much the customer saved by subtracting the final price from the original price ($80).",
+                "task_type": "arithmetic",
+                "output_name": "amount_saved",
+                "output_type": "number",
+                "depends_on": [
+                  "s1",
+                  "s3"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "discounted_price",
+                    "type": "number",
+                    "result": 64.0
+                  },
+                  {
+                    "from_id": "s3",
+                    "name": "final_price",
+                    "type": "number",
+                    "result": 69.12
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.4,
+                "is_bottleneck": true,
+                "dependency_impact": 0.58,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 10.88,
+              "confidence": 0.95,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "10.88",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 4.963556386064738,
+                  "prompt_tokens": 1004,
+                  "completion_tokens": 20,
+                  "total_tokens": 1024,
+                  "model_load_s": 0.096914554,
+                  "server_total_s": 4.962023514,
+                  "error": null,
+                  "result_value": 10.88
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 1004,
+                  "known_sum": 1004,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 20,
+                  "known_sum": 20,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 1024,
+                  "known_sum": 1024,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 4.963556386064738,
+                  "known_sum": 4.963556386064738,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 4.962023514,
+                  "known_sum": 4.962023514,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "error",
+              "verdict": "uncertain",
+              "passed": null,
+              "confidence": null,
+              "reason": "Semantic reviewer call failed: ValueError: Reviewer response was cut off at the generation length limit.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "semantic_reviewer_error"
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 5.442919237073511,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-1-supervision",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": null,
+                  "confidence": null,
+                  "status": "failed",
+                  "latency_s": 5.442919237073511,
+                  "prompt_tokens": 529,
+                  "completion_tokens": 512,
+                  "total_tokens": 1041,
+                  "model_load_s": 1.979443822,
+                  "server_total_s": 5.439542682,
+                  "error": "ValueError: Reviewer response was cut off at the generation length limit.",
+                  "result_value": null
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_uncertain"
+          },
+          {
+            "purpose": "execution",
+            "tier": "medium",
+            "outcome": {
+              "node_id": "s4",
+              "subtask": {
+                "id": "s4",
+                "description": "Calculate how much the customer saved by subtracting the final price from the original price ($80).",
+                "task_type": "arithmetic",
+                "output_name": "amount_saved",
+                "output_type": "number",
+                "depends_on": [
+                  "s1",
+                  "s3"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "discounted_price",
+                    "type": "number",
+                    "result": 64.0
+                  },
+                  {
+                    "from_id": "s3",
+                    "name": "final_price",
+                    "type": "number",
+                    "result": 69.12
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.4,
+                "is_bottleneck": true,
+                "dependency_impact": 0.58,
+                "impact_level": "high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 10.88,
+              "confidence": 0.95,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-2",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "10.88",
+                  "confidence": 0.95,
+                  "status": "succeeded",
+                  "latency_s": 5.316354124108329,
+                  "prompt_tokens": 444,
+                  "completion_tokens": 20,
+                  "total_tokens": 464,
+                  "model_load_s": 2.82302177,
+                  "server_total_s": 5.314802952,
+                  "error": null,
+                  "result_value": 10.88
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 444,
+                  "known_sum": 444,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 20,
+                  "known_sum": 20,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 464,
+                  "known_sum": 464,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 5.316354124108329,
+                  "known_sum": 5.316354124108329,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 5.314802952,
+                  "known_sum": 5.314802952,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.99,
+              "reason": "The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected value. However, the task description specifies to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result is correct, but the reasoning path is inconsistent with the inputs provided. The 'discounted_price' ($64.00) is not the final price, and the task does not involve a second discount. The candidate correctly computes 80 - 69.12 = 10.88, so the arithmetic is correct. However, the task description says to subtract the final price from the original price, and the final price is $69.12, not $64.00. The candidate result is correct, but the input 'final_price' is $69.12, so the calculation is valid. Therefore, the result is correct and supported by inputs. The verdict should be 'pass'. This is a contradiction in reasoning. The correct verdict is 'pass'.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 4.4295884389430285,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-2-supervision",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-2-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.99,\n  \"reason\": \"The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected value. However, the task description specifies to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result is correct, but the reasoning path is inconsistent with the inputs provided. The 'discounted_price' ($64.00) is not the final price, and the task does not involve a second discount. The candidate correctly computes 80 - 69.12 = 10.88, so the arithmetic is correct. However, the task description says to subtract the final price from the original price, and the final price is $69.12, not $64.00. The candidate result is correct, but the input 'final_price' is $69.12, so the calculation is valid. Therefore, the result is correct and supported by inputs. The verdict should be 'pass'. This is a contradiction in reasoning. The correct verdict is 'pass'.\"\n  ,\n  \"issues\": []\n}\n",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 4.4295884389430285,
+                  "prompt_tokens": 529,
+                  "completion_tokens": 333,
+                  "total_tokens": 862,
+                  "model_load_s": 2.024188825,
+                  "server_total_s": 4.4278132,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.99,
+                    "reason": "The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected value. However, the task description specifies to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result is correct, but the reasoning path is inconsistent with the inputs provided. The 'discounted_price' ($64.00) is not the final price, and the task does not involve a second discount. The candidate correctly computes 80 - 69.12 = 10.88, so the arithmetic is correct. However, the task description says to subtract the final price from the original price, and the final price is $69.12, not $64.00. The candidate result is correct, but the input 'final_price' is $69.12, so the calculation is valid. Therefore, the result is correct and supported by inputs. The verdict should be 'pass'. This is a contradiction in reasoning. The correct verdict is 'pass'.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          },
+          {
+            "purpose": "execution",
+            "tier": "large",
+            "outcome": {
+              "node_id": "s4",
+              "subtask": {
+                "id": "s4",
+                "description": "Calculate how much the customer saved by subtracting the final price from the original price ($80).",
+                "task_type": "arithmetic",
+                "output_name": "amount_saved",
+                "output_type": "number",
+                "depends_on": [
+                  "s1",
+                  "s3"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "discounted_price",
+                    "type": "number",
+                    "result": 64.0
+                  },
+                  {
+                    "from_id": "s3",
+                    "name": "final_price",
+                    "type": "number",
+                    "result": 69.12
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.4,
+                "is_bottleneck": true,
+                "dependency_impact": 0.58,
+                "impact_level": "high"
+              },
+              "assigned_tier": "large",
+              "status": "succeeded",
+              "result": 10.88,
+              "confidence": 1.0,
+              "selected_model_tier": "large",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-3",
+                  "tier": "large",
+                  "model": "qwen3:32b-q4_K_M",
+                  "output_text": "10.88",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 27.866623661015183,
+                  "prompt_tokens": 642,
+                  "completion_tokens": 19,
+                  "total_tokens": 661,
+                  "model_load_s": 20.052259667,
+                  "server_total_s": 27.865139727,
+                  "error": null,
+                  "result_value": 10.88
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 642,
+                  "known_sum": 642,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 19,
+                  "known_sum": 19,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 661,
+                  "known_sum": 661,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 27.866623661015183,
+                  "known_sum": 27.866623661015183,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 27.865139727,
+                  "known_sum": 27.865139727,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.99,
+              "reason": "The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected calculation. However, the task description says to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result of 10.88 is correct based on the final price, but the input 'discounted_price' ($64.00) is not used in the calculation. Since the task specifies to use the original price and final price, and the final price is correctly provided, the result is valid. However, the candidate answer is derived from the final price, not from the original price minus the discounted price. The task does not specify which price to use, but the description says to subtract the final price from the original price. Therefore, the calculation is correct, and the result is valid. Thus, the verdict should be 'pass'. The initial assessment was incorrect. Final verdict: pass.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 4.221286637010053,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-3-supervision",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-3-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.99,\n  \"reason\": \"The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected calculation. However, the task description says to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result of 10.88 is correct based on the final price, but the input 'discounted_price' ($64.00) is not used in the calculation. Since the task specifies to use the original price and final price, and the final price is correctly provided, the result is valid. However, the candidate answer is derived from the final price, not from the original price minus the discounted price. The task does not specify which price to use, but the description says to subtract the final price from the original price. Therefore, the calculation is correct, and the result is valid. Thus, the verdict should be 'pass'. The initial assessment was incorrect. Final verdict: pass.\"\n  ,\n  \"issues\": []\n}",
+                  "confidence": 0.99,
+                  "status": "succeeded",
+                  "latency_s": 4.221286637010053,
+                  "prompt_tokens": 528,
+                  "completion_tokens": 308,
+                  "total_tokens": 836,
+                  "model_load_s": 1.99226309,
+                  "server_total_s": 4.21950508,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.99,
+                    "reason": "The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected calculation. However, the task description says to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result of 10.88 is correct based on the final price, but the input 'discounted_price' ($64.00) is not used in the calculation. Since the task specifies to use the original price and final price, and the final price is correctly provided, the result is valid. However, the candidate answer is derived from the final price, not from the original price minus the discounted price. The task does not specify which price to use, but the description says to subtract the final price from the original price. Therefore, the calculation is correct, and the result is valid. Thus, the verdict should be 'pass'. The initial assessment was incorrect. Final verdict: pass.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          }
+        ],
+        "decisions": [
+          {
+            "action": "ESCALATE",
+            "from_tier": "small",
+            "to_tier": "medium",
+            "reason": "supervisor_uncertain",
+            "candidate_confidence": 0.95,
+            "supervisor_confidence": null,
+            "supervisor_verdict": "uncertain"
+          },
+          {
+            "action": "ESCALATE",
+            "from_tier": "medium",
+            "to_tier": "large",
+            "reason": "supervisor_rejected_candidate",
+            "candidate_confidence": 0.95,
+            "supervisor_confidence": 0.99,
+            "supervisor_verdict": "fail"
+          }
+        ],
+        "termination_reason": "supervisor_rejected_candidate_no_escalation_remaining",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "high",
+          "max_escalations": 2,
+          "max_tier": "large",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": false,
+          "structural_priority": true,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": true
+      },
+      "log_id": "046bd9bd07124090ad470c7f7ddda933",
+      "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c/subtasks/s4.json"
+    },
+    "s5": {
+      "node_id": "s5",
+      "subtask": {
+        "id": "s5",
+        "description": "The final answer is the amount saved by the customer.",
+        "task_type": "extraction",
+        "output_name": "final_answer",
+        "output_type": "text",
+        "depends_on": [
+          "s4"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s4",
+            "name": "amount_saved",
+            "type": "number",
+            "result": 10.88
+          }
+        ],
+        "is_terminal": true,
+        "reach": 0.2,
+        "is_bottleneck": true,
+        "dependency_impact": 0.44,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": "10.88",
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s5-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "10.88",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 4.089596345089376,
+          "prompt_tokens": 425,
+          "completion_tokens": 19,
+          "total_tokens": 444,
+          "model_load_s": 2.128483339,
+          "server_total_s": 4.088127707,
+          "error": null,
+          "result_value": "10.88"
+        },
+        {
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s5-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"pass\", \"confidence\": 1.0, \"reason\": \"The candidate output '10.88' matches the provided parent output 's4' value, and the task requires extracting the amount saved, which is directly supported by the input data.\" , \"issues\": []}",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 2.7689105349127203,
+          "prompt_tokens": 473,
+          "completion_tokens": 67,
+          "total_tokens": 540,
+          "model_load_s": 1.996875379,
+          "server_total_s": 2.767377346,
+          "error": null,
+          "result_value": {
+            "verdict": "pass",
+            "confidence": 1.0,
+            "reason": "The candidate output '10.88' matches the provided parent output 's4' value, and the task requires extracting the amount saved, which is directly supported by the input data.",
+            "issues": []
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 898,
+          "known_sum": 898,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 86,
+          "known_sum": 86,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 984,
+          "known_sum": 984,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 6.858506880002096,
+          "known_sum": 6.858506880002096,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 6.855505053,
+          "known_sum": 6.855505053,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 6.882276674034074
+      },
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s5",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "needs_review": false,
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "pass",
+        "passed": true,
+        "confidence": 1.0,
+        "reason": "The candidate output '10.88' matches the provided parent output 's4' value, and the task requires extracting the amount saved, which is directly supported by the input data.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 2.7689105349127203,
+        "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s5-1-supervision",
+        "executions": [
+          {
+            "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s5-1-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\"verdict\": \"pass\", \"confidence\": 1.0, \"reason\": \"The candidate output '10.88' matches the provided parent output 's4' value, and the task requires extracting the amount saved, which is directly supported by the input data.\" , \"issues\": []}",
+            "confidence": 1.0,
+            "status": "succeeded",
+            "latency_s": 2.7689105349127203,
+            "prompt_tokens": 473,
+            "completion_tokens": 67,
+            "total_tokens": 540,
+            "model_load_s": 1.996875379,
+            "server_total_s": 2.767377346,
+            "error": null,
+            "result_value": {
+              "verdict": "pass",
+              "confidence": 1.0,
+              "reason": "The candidate output '10.88' matches the provided parent output 's4' value, and the task requires extracting the amount saved, which is directly supported by the input data.",
+              "issues": []
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": 1.0,
+      "supervisor_verdict": "pass",
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s5",
+              "subtask": {
+                "id": "s5",
+                "description": "The final answer is the amount saved by the customer.",
+                "task_type": "extraction",
+                "output_name": "final_answer",
+                "output_type": "text",
+                "depends_on": [
+                  "s4"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s4",
+                    "name": "amount_saved",
+                    "type": "number",
+                    "result": 10.88
+                  }
+                ],
+                "is_terminal": true,
+                "reach": 0.2,
+                "is_bottleneck": true,
+                "dependency_impact": 0.44,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": "10.88",
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s5-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "10.88",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 4.089596345089376,
+                  "prompt_tokens": 425,
+                  "completion_tokens": 19,
+                  "total_tokens": 444,
+                  "model_load_s": 2.128483339,
+                  "server_total_s": 4.088127707,
+                  "error": null,
+                  "result_value": "10.88"
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 425,
+                  "known_sum": 425,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 19,
+                  "known_sum": 19,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 444,
+                  "known_sum": 444,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 4.089596345089376,
+                  "known_sum": 4.089596345089376,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 4.088127707,
+                  "known_sum": 4.088127707,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "pass",
+              "passed": true,
+              "confidence": 1.0,
+              "reason": "The candidate output '10.88' matches the provided parent output 's4' value, and the task requires extracting the amount saved, which is directly supported by the input data.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 2.7689105349127203,
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s5-1-supervision",
+              "executions": [
+                {
+                  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s5-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"pass\", \"confidence\": 1.0, \"reason\": \"The candidate output '10.88' matches the provided parent output 's4' value, and the task requires extracting the amount saved, which is directly supported by the input data.\" , \"issues\": []}",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 2.7689105349127203,
+                  "prompt_tokens": 473,
+                  "completion_tokens": 67,
+                  "total_tokens": 540,
+                  "model_load_s": 1.996875379,
+                  "server_total_s": 2.767377346,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "pass",
+                    "confidence": 1.0,
+                    "reason": "The candidate output '10.88' matches the provided parent output 's4' value, and the task requires extracting the amount saved, which is directly supported by the input data.",
+                    "issues": []
+                  }
+                }
+              ]
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "supervisor_pass"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "low",
+          "max_escalations": 1,
+          "max_tier": "medium",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": false,
+          "cross_check": false,
+          "structural_priority": true,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "d0c3c25d6bcc4320b00c701386c08e03",
+      "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c/subtasks/s5.json"
+    }
+  },
+  "executions": [
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "64.0",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 6.255765208043158,
+      "prompt_tokens": 386,
+      "completion_tokens": 18,
+      "total_tokens": 404,
+      "model_load_s": 4.460426731,
+      "server_total_s": 6.253887654,
+      "error": null,
+      "result_value": 64.0
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price gives 80 - 16 = $64. The candidate result of 64.0 is correct and directly supported by the task description.\"\n  ,\n  \"issues\": []\n}",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 5.151350412052125,
+      "prompt_tokens": 441,
+      "completion_tokens": 108,
+      "total_tokens": 549,
+      "model_load_s": 4.132204262,
+      "server_total_s": 5.149704874,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "reason": "The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price gives 80 - 16 = $64. The candidate result of 64.0 is correct and directly supported by the task description.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-cross_check-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "64",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 13.322869575815275,
+      "prompt_tokens": 421,
+      "completion_tokens": 14,
+      "total_tokens": 435,
+      "model_load_s": 10.327377186,
+      "server_total_s": 13.321372722,
+      "error": null,
+      "result_value": 64
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s1-cross_check-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price: 80 - 16 = $64. The candidate result of 64 is correct and is supported by the input and task description.\"\n  ,\n  \"issues\": []\n}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 3.100330872926861,
+      "prompt_tokens": 442,
+      "completion_tokens": 109,
+      "total_tokens": 551,
+      "model_load_s": 1.983601887,
+      "server_total_s": 3.098643287,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.99,
+        "reason": "The original price is $80. A 20% discount on $80 is calculated as 0.20 × 80 = $16. Subtracting this from the original price: 80 - 16 = $64. The candidate result of 64 is correct and is supported by the input and task description.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s2-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "5.12",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 3.560833929106593,
+      "prompt_tokens": 414,
+      "completion_tokens": 19,
+      "total_tokens": 433,
+      "model_load_s": 1.833661905,
+      "server_total_s": 3.559387198,
+      "error": null,
+      "result_value": 5.12
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s2-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.95,\n  \"reason\": \"The discounted price is 64.0 (from s1). Applying an 8% sales tax: 64.0 * 0.08 = 5.12. The candidate result matches the correct calculation.\"\n  ,\n  \"issues\": []\n}",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 2.87092028115876,
+      "prompt_tokens": 478,
+      "completion_tokens": 83,
+      "total_tokens": 561,
+      "model_load_s": 1.971596298,
+      "server_total_s": 2.869414053,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.95,
+        "reason": "The discounted price is 64.0 (from s1). Applying an 8% sales tax: 64.0 * 0.08 = 5.12. The candidate result matches the correct calculation.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s3-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "69.12",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 3.3408851670101285,
+      "prompt_tokens": 424,
+      "completion_tokens": 20,
+      "total_tokens": 444,
+      "model_load_s": 1.800657339,
+      "server_total_s": 3.339439785,
+      "error": null,
+      "result_value": 69.12
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "10.88",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 4.963556386064738,
+      "prompt_tokens": 1004,
+      "completion_tokens": 20,
+      "total_tokens": 1024,
+      "model_load_s": 0.096914554,
+      "server_total_s": 4.962023514,
+      "error": null,
+      "result_value": 10.88
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": null,
+      "confidence": null,
+      "status": "failed",
+      "latency_s": 5.442919237073511,
+      "prompt_tokens": 529,
+      "completion_tokens": 512,
+      "total_tokens": 1041,
+      "model_load_s": 1.979443822,
+      "server_total_s": 5.439542682,
+      "error": "ValueError: Reviewer response was cut off at the generation length limit.",
+      "result_value": null
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "10.88",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 5.316354124108329,
+      "prompt_tokens": 444,
+      "completion_tokens": 20,
+      "total_tokens": 464,
+      "model_load_s": 2.82302177,
+      "server_total_s": 5.314802952,
+      "error": null,
+      "result_value": 10.88
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.99,\n  \"reason\": \"The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected value. However, the task description specifies to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result is correct, but the reasoning path is inconsistent with the inputs provided. The 'discounted_price' ($64.00) is not the final price, and the task does not involve a second discount. The candidate correctly computes 80 - 69.12 = 10.88, so the arithmetic is correct. However, the task description says to subtract the final price from the original price, and the final price is $69.12, not $64.00. The candidate result is correct, but the input 'final_price' is $69.12, so the calculation is valid. Therefore, the result is correct and supported by inputs. The verdict should be 'pass'. This is a contradiction in reasoning. The correct verdict is 'pass'.\"\n  ,\n  \"issues\": []\n}\n",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 4.4295884389430285,
+      "prompt_tokens": 529,
+      "completion_tokens": 333,
+      "total_tokens": 862,
+      "model_load_s": 2.024188825,
+      "server_total_s": 4.4278132,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.99,
+        "reason": "The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected value. However, the task description specifies to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result is correct, but the reasoning path is inconsistent with the inputs provided. The 'discounted_price' ($64.00) is not the final price, and the task does not involve a second discount. The candidate correctly computes 80 - 69.12 = 10.88, so the arithmetic is correct. However, the task description says to subtract the final price from the original price, and the final price is $69.12, not $64.00. The candidate result is correct, but the input 'final_price' is $69.12, so the calculation is valid. Therefore, the result is correct and supported by inputs. The verdict should be 'pass'. This is a contradiction in reasoning. The correct verdict is 'pass'.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-3",
+      "tier": "large",
+      "model": "qwen3:32b-q4_K_M",
+      "output_text": "10.88",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 27.866623661015183,
+      "prompt_tokens": 642,
+      "completion_tokens": 19,
+      "total_tokens": 661,
+      "model_load_s": 20.052259667,
+      "server_total_s": 27.865139727,
+      "error": null,
+      "result_value": 10.88
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s4-3-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.99,\n  \"reason\": \"The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected calculation. However, the task description says to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result of 10.88 is correct based on the final price, but the input 'discounted_price' ($64.00) is not used in the calculation. Since the task specifies to use the original price and final price, and the final price is correctly provided, the result is valid. However, the candidate answer is derived from the final price, not from the original price minus the discounted price. The task does not specify which price to use, but the description says to subtract the final price from the original price. Therefore, the calculation is correct, and the result is valid. Thus, the verdict should be 'pass'. The initial assessment was incorrect. Final verdict: pass.\"\n  ,\n  \"issues\": []\n}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 4.221286637010053,
+      "prompt_tokens": 528,
+      "completion_tokens": 308,
+      "total_tokens": 836,
+      "model_load_s": 1.99226309,
+      "server_total_s": 4.21950508,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.99,
+        "reason": "The task requires calculating the customer's savings by subtracting the final price from the original price ($80). The original price is $80, and the final price is $69.12 (from input 'final_price'). The correct savings should be 80 - 69.12 = 10.88. The candidate result is 10.88, which matches the expected calculation. However, the task description says to subtract the final price from the original price, and the inputs show that the final price is $69.12, not $64.00. The candidate result of 10.88 is correct based on the final price, but the input 'discounted_price' ($64.00) is not used in the calculation. Since the task specifies to use the original price and final price, and the final price is correctly provided, the result is valid. However, the candidate answer is derived from the final price, not from the original price minus the discounted price. The task does not specify which price to use, but the description says to subtract the final price from the original price. Therefore, the calculation is correct, and the result is valid. Thus, the verdict should be 'pass'. The initial assessment was incorrect. Final verdict: pass.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s5-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "10.88",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 4.089596345089376,
+      "prompt_tokens": 425,
+      "completion_tokens": 19,
+      "total_tokens": 444,
+      "model_load_s": 2.128483339,
+      "server_total_s": 4.088127707,
+      "error": null,
+      "result_value": "10.88"
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c-s5-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"pass\", \"confidence\": 1.0, \"reason\": \"The candidate output '10.88' matches the provided parent output 's4' value, and the task requires extracting the amount saved, which is directly supported by the input data.\" , \"issues\": []}",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 2.7689105349127203,
+      "prompt_tokens": 473,
+      "completion_tokens": 67,
+      "total_tokens": 540,
+      "model_load_s": 1.996875379,
+      "server_total_s": 2.767377346,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "reason": "The candidate output '10.88' matches the provided parent output 's4' value, and the task requires extracting the amount saved, which is directly supported by the input data.",
+        "issues": []
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 15,
+    "prompt_tokens": {
+      "total": 7580,
+      "known_sum": 7580,
+      "calls_with_data": 15,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 1669,
+      "known_sum": 1669,
+      "calls_with_data": 15,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 9249,
+      "known_sum": 9249,
+      "calls_with_data": 15,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 96.70179081032984,
+      "known_sum": 96.70179081032984,
+      "calls_with_data": 15,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 96.67618178100001,
+      "known_sum": 96.67618178100001,
+      "calls_with_data": 15,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "workflow_wall_clock_s": 96.84444270306267
+  },
+  "final_answer_file": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c/final_answer.json",
+  "final_answer_save_error": null,
+  "log_id": "2c0969b277b4459b92990cc81e1c260b",
+  "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-c084335c/workflow_summary.json"
+}

@@ -1,0 +1,332 @@
+{
+  "node_id": "s2",
+  "subtask": {
+    "id": "s2",
+    "description": "Calculate the sales tax amount by applying an 8% rate to the discounted price.",
+    "task_type": "arithmetic",
+    "output_name": "sales_tax_amount",
+    "output_type": "number",
+    "depends_on": [
+      "s1"
+    ],
+    "complexity": 1,
+    "inputs": [
+      {
+        "from_id": "s1",
+        "name": "discounted_price",
+        "type": "number",
+        "result": 64.0
+      }
+    ],
+    "is_terminal": false,
+    "reach": 0.8,
+    "is_bottleneck": false,
+    "dependency_impact": 0.56,
+    "impact_level": "high"
+  },
+  "assigned_tier": "small",
+  "status": "succeeded",
+  "result": 5.12,
+  "confidence": 0.95,
+  "selected_model_tier": "small",
+  "executions": [
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-960143e0-s2-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "5.12",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 3.5526771580334753,
+      "prompt_tokens": 414,
+      "completion_tokens": 19,
+      "total_tokens": 433,
+      "model_load_s": 1.805445537,
+      "server_total_s": 3.55131619,
+      "error": null,
+      "result_value": 5.12
+    },
+    {
+      "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-960143e0-s2-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The candidate correctly applies an 8% sales tax to the discounted price of 64.0, resulting in 5.12, which matches the expected arithmetic calculation.\",\n  \"issues\": []\n}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 2.7395083389710635,
+      "prompt_tokens": 817,
+      "completion_tokens": 67,
+      "total_tokens": 884,
+      "model_load_s": 2.074093037,
+      "server_total_s": 2.737688467,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.99,
+        "reason": "The candidate correctly applies an 8% sales tax to the discounted price of 64.0, resulting in 5.12, which matches the expected arithmetic calculation.",
+        "issues": []
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 2,
+    "prompt_tokens": {
+      "total": 1231,
+      "known_sum": 1231,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 86,
+      "known_sum": 86,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 1317,
+      "known_sum": 1317,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 6.292185497004539,
+      "known_sum": 6.292185497004539,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 6.2890046569999996,
+      "known_sum": 6.2890046569999996,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "executor_wall_clock_s": 6.31542776315473
+  },
+  "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-960143e0-s2",
+  "final_attempt_tier": "small",
+  "accepted": true,
+  "acceptance_reason": "supervisor_pass",
+  "needs_review": false,
+  "review_reasons": [],
+  "supervision": {
+    "review_status": "completed",
+    "verdict": "pass",
+    "passed": true,
+    "confidence": 0.99,
+    "reason": "The candidate correctly applies an 8% sales tax to the discounted price of 64.0, resulting in 5.12, which matches the expected arithmetic calculation.",
+    "checks": {
+      "execution_succeeded": true,
+      "output_type_matches": true,
+      "confidence_valid": true,
+      "declared_dependencies_available": true
+    },
+    "issues": [],
+    "reviewer_model": "qwen3:4b-instruct",
+    "review_latency_s": 2.7395083389710635,
+    "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-960143e0-s2-1-supervision",
+    "executions": [
+      {
+        "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-960143e0-s2-1-supervision-reviewer",
+        "tier": "reviewer",
+        "model": "qwen3:4b-instruct",
+        "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The candidate correctly applies an 8% sales tax to the discounted price of 64.0, resulting in 5.12, which matches the expected arithmetic calculation.\",\n  \"issues\": []\n}",
+        "confidence": 0.99,
+        "status": "succeeded",
+        "latency_s": 2.7395083389710635,
+        "prompt_tokens": 817,
+        "completion_tokens": 67,
+        "total_tokens": 884,
+        "model_load_s": 2.074093037,
+        "server_total_s": 2.737688467,
+        "error": null,
+        "result_value": {
+          "verdict": "pass",
+          "confidence": 0.99,
+          "reason": "The candidate correctly applies an 8% sales tax to the discounted price of 64.0, resulting in 5.12, which matches the expected arithmetic calculation.",
+          "issues": []
+        }
+      }
+    ]
+  },
+  "candidate_confidence": 0.95,
+  "supervisor_confidence": 0.99,
+  "supervisor_verdict": "pass",
+  "effective_confidence": 0.95,
+  "effective_confidence_source": "candidate_self_reported",
+  "cross_check": {
+    "performed": false,
+    "trigger_confidence_source": null,
+    "agreement": null,
+    "resolution": "not_requested",
+    "follow_up_performed": false
+  },
+  "escalation": {
+    "attempt_count": 1,
+    "escalation_count": 0,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "purpose": "execution",
+        "tier": "small",
+        "outcome": {
+          "node_id": "s2",
+          "subtask": {
+            "id": "s2",
+            "description": "Calculate the sales tax amount by applying an 8% rate to the discounted price.",
+            "task_type": "arithmetic",
+            "output_name": "sales_tax_amount",
+            "output_type": "number",
+            "depends_on": [
+              "s1"
+            ],
+            "complexity": 1,
+            "inputs": [
+              {
+                "from_id": "s1",
+                "name": "discounted_price",
+                "type": "number",
+                "result": 64.0
+              }
+            ],
+            "is_terminal": false,
+            "reach": 0.8,
+            "is_bottleneck": false,
+            "dependency_impact": 0.56,
+            "impact_level": "high"
+          },
+          "assigned_tier": "small",
+          "status": "succeeded",
+          "result": 5.12,
+          "confidence": 0.95,
+          "selected_model_tier": "small",
+          "executions": [
+            {
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-960143e0-s2-1",
+              "tier": "small",
+              "model": "qwen3:4b-q4_K_M",
+              "output_text": "5.12",
+              "confidence": 0.95,
+              "status": "succeeded",
+              "latency_s": 3.5526771580334753,
+              "prompt_tokens": 414,
+              "completion_tokens": 19,
+              "total_tokens": 433,
+              "model_load_s": 1.805445537,
+              "server_total_s": 3.55131619,
+              "error": null,
+              "result_value": 5.12
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 414,
+              "known_sum": 414,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 19,
+              "known_sum": 19,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 433,
+              "known_sum": 433,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 3.5526771580334753,
+              "known_sum": 3.5526771580334753,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "server_total_s": {
+              "total": 3.55131619,
+              "known_sum": 3.55131619,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        },
+        "supervision": {
+          "review_status": "completed",
+          "verdict": "pass",
+          "passed": true,
+          "confidence": 0.99,
+          "reason": "The candidate correctly applies an 8% sales tax to the discounted price of 64.0, resulting in 5.12, which matches the expected arithmetic calculation.",
+          "checks": {
+            "execution_succeeded": true,
+            "output_type_matches": true,
+            "confidence_valid": true,
+            "declared_dependencies_available": true
+          },
+          "issues": [],
+          "reviewer_model": "qwen3:4b-instruct",
+          "review_latency_s": 2.7395083389710635,
+          "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-960143e0-s2-1-supervision",
+          "executions": [
+            {
+              "request_id": "a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-960143e0-s2-1-supervision-reviewer",
+              "tier": "reviewer",
+              "model": "qwen3:4b-instruct",
+              "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 0.99,\n  \"reason\": \"The candidate correctly applies an 8% sales tax to the discounted price of 64.0, resulting in 5.12, which matches the expected arithmetic calculation.\",\n  \"issues\": []\n}",
+              "confidence": 0.99,
+              "status": "succeeded",
+              "latency_s": 2.7395083389710635,
+              "prompt_tokens": 817,
+              "completion_tokens": 67,
+              "total_tokens": 884,
+              "model_load_s": 2.074093037,
+              "server_total_s": 2.737688467,
+              "error": null,
+              "result_value": {
+                "verdict": "pass",
+                "confidence": 0.99,
+                "reason": "The candidate correctly applies an 8% sales tax to the discounted price of 64.0, resulting in 5.12, which matches the expected arithmetic calculation.",
+                "issues": []
+              }
+            }
+          ]
+        },
+        "decision": "ACCEPT",
+        "decision_reason": "supervisor_pass"
+      }
+    ],
+    "decisions": [],
+    "termination_reason": "candidate_accepted",
+    "budget_exhaustion_reason": null,
+    "same_tier_retries": [],
+    "policy": {
+      "impact": "high",
+      "max_escalations": 2,
+      "max_tier": "large",
+      "max_attempts": 6,
+      "max_model_calls": 12,
+      "max_wall_clock_s": 900.0,
+      "max_same_tier_retries": 1,
+      "review_every_success": true,
+      "cross_check": false,
+      "structural_priority": false,
+      "tier_ceiling_adjusted": false,
+      "source": "default"
+    },
+    "accepted_with_low_confidence": false,
+    "needs_review": false
+  },
+  "log_id": "97c387b5d97a42d69c8e32aca7c89129",
+  "saved_to": "executor/execution_outputs/workflows/a-store-sells-a-jacket-for-80-after-a-20-discount-it-then-applies-8-sa-960143e0/subtasks/s2.json"
+}

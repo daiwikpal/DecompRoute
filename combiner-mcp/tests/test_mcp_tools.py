@@ -141,12 +141,13 @@ def test_executor_partial_response_includes_missing_task_and_caps_confidence(
     }
     captured = {}
 
-    def fake_synthesize(question, prepared_outputs):
+    def fake_synthesize(question, prepared_outputs, *, output_type=None, result_schema=None,):
         captured.update(prepared_outputs)
         return {
             "answer": "Six items per box were reported. The total task was not executed.",
             "combination_confidence": 0.95,
             "confidence_reason": "The returned result is internally consistent.",
+            "executions": [],
         }
 
     monkeypatch.setattr(processor, "synthesize", fake_synthesize)

@@ -1,0 +1,3435 @@
+{
+  "run_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545",
+  "query": "A school is organizing a museum trip for 48 students and 6 teachers. Each bus holds 20 people and costs $150 to hire. Museum admission costs $8 per student, and teachers enter free. Everyone must travel by bus. Calculate the minimum number of buses needed, the total bus hire cost, the total admission cost, and the combined trip cost. Return the four results with clear labels.",
+  "status": "succeeded",
+  "terminal_id": "s6",
+  "final_answer": [
+    {
+      "buses_needed": 0,
+      "bus_hire_cost": 0,
+      "admission_cost": 0,
+      "combined_trip_cost": 0
+    }
+  ],
+  "needs_review": true,
+  "stopped_at": null,
+  "error": null,
+  "execution_order": [
+    "s1",
+    "s2",
+    "s4",
+    "s3",
+    "s5",
+    "s6"
+  ],
+  "initial_tiers": {
+    "s1": "small",
+    "s2": "small",
+    "s3": "small",
+    "s4": "small",
+    "s5": "small",
+    "s6": "small"
+  },
+  "combiner_enabled": true,
+  "outputs": {
+    "s1": 0,
+    "s2": 0,
+    "s4": 0,
+    "s3": 0,
+    "s5": 0,
+    "s6": [
+      {
+        "buses_needed": 0,
+        "bus_hire_cost": 0,
+        "admission_cost": 0,
+        "combined_trip_cost": 0
+      }
+    ]
+  },
+  "node_results": {
+    "s1": {
+      "node_id": "s1",
+      "subtask": {
+        "id": "s1",
+        "description": "Calculate the total number of people going on the museum trip (students + teachers). What is the total number of people?",
+        "task_type": "arithmetic",
+        "output_name": "total_people",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [],
+        "complexity": 2,
+        "inputs": [],
+        "is_terminal": false,
+        "reach": 1.0,
+        "is_bottleneck": true,
+        "dependency_impact": 1.0,
+        "impact_level": "very_high"
+      },
+      "assigned_tier": "small",
+      "ensemble_candidates": [
+        {
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "status": "succeeded",
+          "reused": true,
+          "source_request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-1"
+        },
+        {
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "status": "succeeded",
+          "reused": true,
+          "source_request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-2"
+        },
+        {
+          "tier": "large",
+          "model": "qwen3:32b-q4_K_M",
+          "status": "succeeded",
+          "reused": true,
+          "source_request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-3"
+        }
+      ],
+      "ensemble_reused_models": 3,
+      "ensemble_fresh_model_calls": 0,
+      "status": "succeeded",
+      "result": 0,
+      "confidence": 0.1,
+      "selected_model_confidence": 0.1,
+      "ensemble_support": {
+        "winning_support": 0.5,
+        "total_support": 0.5,
+        "support_fraction": 1.0,
+        "agreement_count": 3,
+        "successful_model_count": 3
+      },
+      "selected_model_tier": "large",
+      "ensemble_degraded": false,
+      "ensemble_successful_models": 3,
+      "ensemble_expected_models": 3,
+      "ensemble_failed_tiers": [],
+      "ensemble_vote": [
+        {
+          "tier": "small",
+          "status": "succeeded",
+          "confidence": 0.2,
+          "weight": 1.0,
+          "weighted_support": 0.2,
+          "group_id": 0,
+          "group_support": 0.5,
+          "in_winning_group": true,
+          "selected_output": false
+        },
+        {
+          "tier": "medium",
+          "status": "succeeded",
+          "confidence": 0.0,
+          "weight": 2.0,
+          "weighted_support": 0.0,
+          "group_id": 0,
+          "group_support": 0.5,
+          "in_winning_group": true,
+          "selected_output": false
+        },
+        {
+          "tier": "large",
+          "status": "succeeded",
+          "confidence": 0.1,
+          "weight": 3.0,
+          "weighted_support": 0.30000000000000004,
+          "group_id": 0,
+          "group_support": 0.5,
+          "in_winning_group": true,
+          "selected_output": true
+        }
+      ],
+      "semantic_grouping": {
+        "method": "deterministic",
+        "fallback_reason": null
+      },
+      "executions": [
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "0",
+          "confidence": 0.2,
+          "status": "succeeded",
+          "latency_s": 7.692672933219001,
+          "prompt_tokens": 911,
+          "completion_tokens": 15,
+          "total_tokens": 926,
+          "model_load_s": 2.228229875,
+          "server_total_s": 7.69105563,
+          "error": null,
+          "result_value": 0
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.\", \"issues\": [\"result is 0\", \"incorrect arithmetic\"]}",
+          "confidence": 0.1,
+          "status": "succeeded",
+          "latency_s": 17.672685069032013,
+          "prompt_tokens": 775,
+          "completion_tokens": 69,
+          "total_tokens": 844,
+          "model_load_s": 16.981702246,
+          "server_total_s": 17.671321571,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.1,
+            "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.",
+            "issues": [
+              "result is 0",
+              "incorrect arithmetic"
+            ]
+          }
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-2",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "0",
+          "confidence": 0.0,
+          "status": "succeeded",
+          "latency_s": 12.363161217886955,
+          "prompt_tokens": 737,
+          "completion_tokens": 13,
+          "total_tokens": 750,
+          "model_load_s": 2.960620877,
+          "server_total_s": 12.361666953,
+          "error": null,
+          "result_value": 0
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-2-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is invalid and unsupported by the evidence.\", \"issues\": [\"result is 0\", \"incorrect arithmetic\"]}",
+          "confidence": 0.1,
+          "status": "succeeded",
+          "latency_s": 16.613089993130416,
+          "prompt_tokens": 775,
+          "completion_tokens": 73,
+          "total_tokens": 848,
+          "model_load_s": 15.918357542,
+          "server_total_s": 16.611611058,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.1,
+            "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is invalid and unsupported by the evidence.",
+            "issues": [
+              "result is 0",
+              "incorrect arithmetic"
+            ]
+          }
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-3",
+          "tier": "large",
+          "model": "qwen3:32b-q4_K_M",
+          "output_text": "0",
+          "confidence": 0.1,
+          "status": "succeeded",
+          "latency_s": 13.668254516087472,
+          "prompt_tokens": 388,
+          "completion_tokens": 15,
+          "total_tokens": 403,
+          "model_load_s": 4.353556298,
+          "server_total_s": 13.319065734,
+          "error": null,
+          "result_value": 0
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-3-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate returns a result of 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong, and the confidence of 0.1 indicates low trust in the result.\", \"issues\": [\"incorrect arithmetic result\", \"result does not match expected total of 54\"]}",
+          "confidence": 0.1,
+          "status": "succeeded",
+          "latency_s": 15.211115143960342,
+          "prompt_tokens": 775,
+          "completion_tokens": 92,
+          "total_tokens": 867,
+          "model_load_s": 14.387561624,
+          "server_total_s": 15.190581295,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.1,
+            "reason": "The candidate returns a result of 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong, and the confidence of 0.1 indicates low trust in the result.",
+            "issues": [
+              "incorrect arithmetic result",
+              "result does not match expected total of 54"
+            ]
+          }
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-4-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.\", \"issues\": [\"result is 0 instead of 54\", \"confidence is too low for a correct arithmetic task\"]}",
+          "confidence": 0.1,
+          "status": "succeeded",
+          "latency_s": 0.8467300639022142,
+          "prompt_tokens": 775,
+          "completion_tokens": 80,
+          "total_tokens": 855,
+          "model_load_s": 0.099742979,
+          "server_total_s": 0.842472368,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.1,
+            "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.",
+            "issues": [
+              "result is 0 instead of 54",
+              "confidence is too low for a correct arithmetic task"
+            ]
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 7,
+        "prompt_tokens": {
+          "total": 5136,
+          "known_sum": 5136,
+          "calls_with_data": 7,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 357,
+          "known_sum": 357,
+          "calls_with_data": 7,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 5493,
+          "known_sum": 5493,
+          "calls_with_data": 7,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 84.06770893721841,
+          "known_sum": 84.06770893721841,
+          "calls_with_data": 7,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 83.687774609,
+          "known_sum": 83.687774609,
+          "calls_with_data": 7,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 84.07524116104469
+      },
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1",
+      "final_attempt_tier": "ensemble",
+      "accepted": false,
+      "acceptance_reason": "supervisor_rejected_candidate",
+      "needs_review": true,
+      "review_reasons": [
+        "supervisor_rejected_candidate"
+      ],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "fail",
+        "passed": false,
+        "confidence": 0.1,
+        "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [
+          "result is 0 instead of 54",
+          "confidence is too low for a correct arithmetic task"
+        ],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 0.8467300639022142,
+        "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-4-supervision",
+        "executions": [
+          {
+            "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-4-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.\", \"issues\": [\"result is 0 instead of 54\", \"confidence is too low for a correct arithmetic task\"]}",
+            "confidence": 0.1,
+            "status": "succeeded",
+            "latency_s": 0.8467300639022142,
+            "prompt_tokens": 775,
+            "completion_tokens": 80,
+            "total_tokens": 855,
+            "model_load_s": 0.099742979,
+            "server_total_s": 0.842472368,
+            "error": null,
+            "result_value": {
+              "verdict": "fail",
+              "confidence": 0.1,
+              "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.",
+              "issues": [
+                "result is 0 instead of 54",
+                "confidence is too low for a correct arithmetic task"
+              ]
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 0.1,
+      "supervisor_confidence": 0.1,
+      "supervisor_verdict": "fail",
+      "effective_confidence": 0.1,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 4,
+        "escalation_count": 3,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the total number of people going on the museum trip (students + teachers). What is the total number of people?",
+                "task_type": "arithmetic",
+                "output_name": "total_people",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [],
+                "complexity": 2,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 0,
+              "confidence": 0.2,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "0",
+                  "confidence": 0.2,
+                  "status": "succeeded",
+                  "latency_s": 7.692672933219001,
+                  "prompt_tokens": 911,
+                  "completion_tokens": 15,
+                  "total_tokens": 926,
+                  "model_load_s": 2.228229875,
+                  "server_total_s": 7.69105563,
+                  "error": null,
+                  "result_value": 0
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 911,
+                  "known_sum": 911,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 15,
+                  "known_sum": 15,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 926,
+                  "known_sum": 926,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 7.692672933219001,
+                  "known_sum": 7.692672933219001,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 7.69105563,
+                  "known_sum": 7.69105563,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.1,
+              "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "result is 0",
+                "incorrect arithmetic"
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 17.672685069032013,
+              "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-1-supervision",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.\", \"issues\": [\"result is 0\", \"incorrect arithmetic\"]}",
+                  "confidence": 0.1,
+                  "status": "succeeded",
+                  "latency_s": 17.672685069032013,
+                  "prompt_tokens": 775,
+                  "completion_tokens": 69,
+                  "total_tokens": 844,
+                  "model_load_s": 16.981702246,
+                  "server_total_s": 17.671321571,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.1,
+                    "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.",
+                    "issues": [
+                      "result is 0",
+                      "incorrect arithmetic"
+                    ]
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          },
+          {
+            "purpose": "execution",
+            "tier": "medium",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the total number of people going on the museum trip (students + teachers). What is the total number of people?",
+                "task_type": "arithmetic",
+                "output_name": "total_people",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [],
+                "complexity": 2,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 0,
+              "confidence": 0.0,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-2",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "0",
+                  "confidence": 0.0,
+                  "status": "succeeded",
+                  "latency_s": 12.363161217886955,
+                  "prompt_tokens": 737,
+                  "completion_tokens": 13,
+                  "total_tokens": 750,
+                  "model_load_s": 2.960620877,
+                  "server_total_s": 12.361666953,
+                  "error": null,
+                  "result_value": 0
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 737,
+                  "known_sum": 737,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 13,
+                  "known_sum": 13,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 750,
+                  "known_sum": 750,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 12.363161217886955,
+                  "known_sum": 12.363161217886955,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 12.361666953,
+                  "known_sum": 12.361666953,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.1,
+              "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is invalid and unsupported by the evidence.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "result is 0",
+                "incorrect arithmetic"
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 16.613089993130416,
+              "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-2-supervision",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-2-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is invalid and unsupported by the evidence.\", \"issues\": [\"result is 0\", \"incorrect arithmetic\"]}",
+                  "confidence": 0.1,
+                  "status": "succeeded",
+                  "latency_s": 16.613089993130416,
+                  "prompt_tokens": 775,
+                  "completion_tokens": 73,
+                  "total_tokens": 848,
+                  "model_load_s": 15.918357542,
+                  "server_total_s": 16.611611058,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.1,
+                    "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is invalid and unsupported by the evidence.",
+                    "issues": [
+                      "result is 0",
+                      "incorrect arithmetic"
+                    ]
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          },
+          {
+            "purpose": "execution",
+            "tier": "large",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the total number of people going on the museum trip (students + teachers). What is the total number of people?",
+                "task_type": "arithmetic",
+                "output_name": "total_people",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [],
+                "complexity": 2,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "large",
+              "status": "succeeded",
+              "result": 0,
+              "confidence": 0.1,
+              "selected_model_tier": "large",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-3",
+                  "tier": "large",
+                  "model": "qwen3:32b-q4_K_M",
+                  "output_text": "0",
+                  "confidence": 0.1,
+                  "status": "succeeded",
+                  "latency_s": 13.668254516087472,
+                  "prompt_tokens": 388,
+                  "completion_tokens": 15,
+                  "total_tokens": 403,
+                  "model_load_s": 4.353556298,
+                  "server_total_s": 13.319065734,
+                  "error": null,
+                  "result_value": 0
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 388,
+                  "known_sum": 388,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 15,
+                  "known_sum": 15,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 403,
+                  "known_sum": 403,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 13.668254516087472,
+                  "known_sum": 13.668254516087472,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 13.319065734,
+                  "known_sum": 13.319065734,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.1,
+              "reason": "The candidate returns a result of 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong, and the confidence of 0.1 indicates low trust in the result.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "incorrect arithmetic result",
+                "result does not match expected total of 54"
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 15.211115143960342,
+              "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-3-supervision",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-3-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate returns a result of 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong, and the confidence of 0.1 indicates low trust in the result.\", \"issues\": [\"incorrect arithmetic result\", \"result does not match expected total of 54\"]}",
+                  "confidence": 0.1,
+                  "status": "succeeded",
+                  "latency_s": 15.211115143960342,
+                  "prompt_tokens": 775,
+                  "completion_tokens": 92,
+                  "total_tokens": 867,
+                  "model_load_s": 14.387561624,
+                  "server_total_s": 15.190581295,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.1,
+                    "reason": "The candidate returns a result of 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong, and the confidence of 0.1 indicates low trust in the result.",
+                    "issues": [
+                      "incorrect arithmetic result",
+                      "result does not match expected total of 54"
+                    ]
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          },
+          {
+            "purpose": "execution",
+            "tier": "ensemble",
+            "outcome": {
+              "node_id": "s1",
+              "subtask": {
+                "id": "s1",
+                "description": "Calculate the total number of people going on the museum trip (students + teachers). What is the total number of people?",
+                "task_type": "arithmetic",
+                "output_name": "total_people",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [],
+                "complexity": 2,
+                "inputs": [],
+                "is_terminal": false,
+                "reach": 1.0,
+                "is_bottleneck": true,
+                "dependency_impact": 1.0,
+                "impact_level": "very_high"
+              },
+              "assigned_tier": "ensemble",
+              "ensemble_candidates": [
+                {
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "status": "succeeded",
+                  "reused": true,
+                  "source_request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-1"
+                },
+                {
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "status": "succeeded",
+                  "reused": true,
+                  "source_request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-2"
+                },
+                {
+                  "tier": "large",
+                  "model": "qwen3:32b-q4_K_M",
+                  "status": "succeeded",
+                  "reused": true,
+                  "source_request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-3"
+                }
+              ],
+              "ensemble_reused_models": 3,
+              "ensemble_fresh_model_calls": 0,
+              "status": "succeeded",
+              "result": 0,
+              "confidence": 0.1,
+              "selected_model_confidence": 0.1,
+              "ensemble_support": {
+                "winning_support": 0.5,
+                "total_support": 0.5,
+                "support_fraction": 1.0,
+                "agreement_count": 3,
+                "successful_model_count": 3
+              },
+              "selected_model_tier": "large",
+              "ensemble_degraded": false,
+              "ensemble_successful_models": 3,
+              "ensemble_expected_models": 3,
+              "ensemble_failed_tiers": [],
+              "ensemble_vote": [
+                {
+                  "tier": "small",
+                  "status": "succeeded",
+                  "confidence": 0.2,
+                  "weight": 1.0,
+                  "weighted_support": 0.2,
+                  "group_id": 0,
+                  "group_support": 0.5,
+                  "in_winning_group": true,
+                  "selected_output": false
+                },
+                {
+                  "tier": "medium",
+                  "status": "succeeded",
+                  "confidence": 0.0,
+                  "weight": 2.0,
+                  "weighted_support": 0.0,
+                  "group_id": 0,
+                  "group_support": 0.5,
+                  "in_winning_group": true,
+                  "selected_output": false
+                },
+                {
+                  "tier": "large",
+                  "status": "succeeded",
+                  "confidence": 0.1,
+                  "weight": 3.0,
+                  "weighted_support": 0.30000000000000004,
+                  "group_id": 0,
+                  "group_support": 0.5,
+                  "in_winning_group": true,
+                  "selected_output": true
+                }
+              ],
+              "semantic_grouping": {
+                "method": "deterministic",
+                "fallback_reason": null
+              },
+              "executions": [],
+              "accounting": {
+                "model_call_count": 0,
+                "prompt_tokens": {
+                  "total": 0,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 0,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 0,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 0,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 0,
+                  "known_sum": 0,
+                  "calls_with_data": 0,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.1,
+              "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "result is 0 instead of 54",
+                "confidence is too low for a correct arithmetic task"
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 0.8467300639022142,
+              "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-4-supervision",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-4-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.\", \"issues\": [\"result is 0 instead of 54\", \"confidence is too low for a correct arithmetic task\"]}",
+                  "confidence": 0.1,
+                  "status": "succeeded",
+                  "latency_s": 0.8467300639022142,
+                  "prompt_tokens": 775,
+                  "completion_tokens": 80,
+                  "total_tokens": 855,
+                  "model_load_s": 0.099742979,
+                  "server_total_s": 0.842472368,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.1,
+                    "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.",
+                    "issues": [
+                      "result is 0 instead of 54",
+                      "confidence is too low for a correct arithmetic task"
+                    ]
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          }
+        ],
+        "decisions": [
+          {
+            "action": "ESCALATE",
+            "from_tier": "small",
+            "to_tier": "medium",
+            "reason": "supervisor_rejected_candidate",
+            "candidate_confidence": 0.2,
+            "supervisor_confidence": 0.1,
+            "supervisor_verdict": "fail"
+          },
+          {
+            "action": "ESCALATE",
+            "from_tier": "medium",
+            "to_tier": "large",
+            "reason": "supervisor_rejected_candidate",
+            "candidate_confidence": 0.0,
+            "supervisor_confidence": 0.1,
+            "supervisor_verdict": "fail"
+          },
+          {
+            "action": "ESCALATE",
+            "from_tier": "large",
+            "to_tier": "ensemble",
+            "reason": "supervisor_rejected_candidate",
+            "candidate_confidence": 0.1,
+            "supervisor_confidence": 0.1,
+            "supervisor_verdict": "fail"
+          }
+        ],
+        "termination_reason": "supervisor_rejected_candidate_no_escalation_remaining",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "very_high",
+          "max_escalations": 3,
+          "max_tier": "ensemble",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": true,
+          "structural_priority": true,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": true
+      },
+      "log_id": "19c3954204654e1eaa8c1a94fbc023a3",
+      "saved_to": "executor/execution_outputs/workflows/a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545/subtasks/s1.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s2": {
+      "node_id": "s2",
+      "subtask": {
+        "id": "s2",
+        "description": "Calculate the minimum number of buses needed to transport all {total_people} people. How many buses are needed?",
+        "task_type": "arithmetic",
+        "output_name": "buses_needed",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [
+          "s1"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "total_people",
+            "type": "number",
+            "result": 0
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.6667,
+        "is_bottleneck": false,
+        "dependency_impact": 0.4667,
+        "impact_level": "high"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 0,
+      "confidence": 1.0,
+      "selected_model_tier": "large",
+      "executions": [
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "0",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 3.565046241041273,
+          "prompt_tokens": 391,
+          "completion_tokens": 15,
+          "total_tokens": 406,
+          "model_load_s": 1.808442057,
+          "server_total_s": 3.563657062,
+          "error": null,
+          "result_value": 0
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-1-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.0, \"reason\": \"The input 'total_people' is 0 in the parent outputs, which implies no people are being transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.\", \"issues\": [\"total_people is incorrectly set to 0 in the evidence\", \"candidate result does not reflect the actual number of participants\"]}",
+          "confidence": 0.0,
+          "status": "succeeded",
+          "latency_s": 2.9586832798086107,
+          "prompt_tokens": 810,
+          "completion_tokens": 113,
+          "total_tokens": 923,
+          "model_load_s": 2.007373808,
+          "server_total_s": 2.956095869,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.0,
+            "reason": "The input 'total_people' is 0 in the parent outputs, which implies no people are being transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.",
+            "issues": [
+              "total_people is incorrectly set to 0 in the evidence",
+              "candidate result does not reflect the actual number of participants"
+            ]
+          }
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-2",
+          "tier": "medium",
+          "model": "qwen3:14b-q4_K_M",
+          "output_text": "0",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 21.530160445952788,
+          "prompt_tokens": 389,
+          "completion_tokens": 13,
+          "total_tokens": 402,
+          "model_load_s": 2.819308855,
+          "server_total_s": 21.528940298,
+          "error": null,
+          "result_value": 0
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-2-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.0, \"reason\": \"The input 'total_people' is 0 in the parent outputs, which implies no people are to be transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.\", \"issues\": [\"total_people is incorrectly set to 0 in the evidence\", \"candidate result does not reflect the actual number of participants\"]}",
+          "confidence": 0.0,
+          "status": "succeeded",
+          "latency_s": 3.1575725220609456,
+          "prompt_tokens": 810,
+          "completion_tokens": 114,
+          "total_tokens": 924,
+          "model_load_s": 2.031412321,
+          "server_total_s": 3.156201442,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.0,
+            "reason": "The input 'total_people' is 0 in the parent outputs, which implies no people are to be transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.",
+            "issues": [
+              "total_people is incorrectly set to 0 in the evidence",
+              "candidate result does not reflect the actual number of participants"
+            ]
+          }
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-3",
+          "tier": "large",
+          "model": "qwen3:32b-q4_K_M",
+          "output_text": "0",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 11.548444749088958,
+          "prompt_tokens": 356,
+          "completion_tokens": 15,
+          "total_tokens": 371,
+          "model_load_s": 4.35640921,
+          "server_total_s": 11.54729773,
+          "error": null,
+          "result_value": 0
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-3-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.0, \"reason\": \"The input 'total_people' is missing a value in the parent_outputs, making it impossible to calculate the number of buses.\", \"issues\": [\"total_people is not provided in parent_outputs\"]}",
+          "confidence": 0.0,
+          "status": "succeeded",
+          "latency_s": 13.592751421965659,
+          "prompt_tokens": 810,
+          "completion_tokens": 58,
+          "total_tokens": 868,
+          "model_load_s": 12.967560684,
+          "server_total_s": 13.591188874,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.0,
+            "reason": "The input 'total_people' is missing a value in the parent_outputs, making it impossible to calculate the number of buses.",
+            "issues": [
+              "total_people is not provided in parent_outputs"
+            ]
+          }
+        }
+      ],
+      "accounting": {
+        "model_call_count": 6,
+        "prompt_tokens": {
+          "total": 3566,
+          "known_sum": 3566,
+          "calls_with_data": 6,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 328,
+          "known_sum": 328,
+          "calls_with_data": 6,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 3894,
+          "known_sum": 3894,
+          "calls_with_data": 6,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 56.352658659918234,
+          "known_sum": 56.352658659918234,
+          "calls_with_data": 6,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 56.343381275,
+          "known_sum": 56.343381275,
+          "calls_with_data": 6,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 56.39629591279663
+      },
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2",
+      "final_attempt_tier": "large",
+      "accepted": false,
+      "acceptance_reason": "supervisor_rejected_candidate",
+      "needs_review": true,
+      "review_reasons": [
+        "supervisor_rejected_candidate"
+      ],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "fail",
+        "passed": false,
+        "confidence": 0.0,
+        "reason": "The input 'total_people' is missing a value in the parent_outputs, making it impossible to calculate the number of buses.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [
+          "total_people is not provided in parent_outputs"
+        ],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 13.592751421965659,
+        "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-3-supervision",
+        "executions": [
+          {
+            "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-3-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.0, \"reason\": \"The input 'total_people' is missing a value in the parent_outputs, making it impossible to calculate the number of buses.\", \"issues\": [\"total_people is not provided in parent_outputs\"]}",
+            "confidence": 0.0,
+            "status": "succeeded",
+            "latency_s": 13.592751421965659,
+            "prompt_tokens": 810,
+            "completion_tokens": 58,
+            "total_tokens": 868,
+            "model_load_s": 12.967560684,
+            "server_total_s": 13.591188874,
+            "error": null,
+            "result_value": {
+              "verdict": "fail",
+              "confidence": 0.0,
+              "reason": "The input 'total_people' is missing a value in the parent_outputs, making it impossible to calculate the number of buses.",
+              "issues": [
+                "total_people is not provided in parent_outputs"
+              ]
+            }
+          }
+        ]
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": 0.0,
+      "supervisor_verdict": "fail",
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 3,
+        "escalation_count": 2,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Calculate the minimum number of buses needed to transport all {total_people} people. How many buses are needed?",
+                "task_type": "arithmetic",
+                "output_name": "buses_needed",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "total_people",
+                    "type": "number",
+                    "result": 0
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.6667,
+                "is_bottleneck": false,
+                "dependency_impact": 0.4667,
+                "impact_level": "high"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 0,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "0",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 3.565046241041273,
+                  "prompt_tokens": 391,
+                  "completion_tokens": 15,
+                  "total_tokens": 406,
+                  "model_load_s": 1.808442057,
+                  "server_total_s": 3.563657062,
+                  "error": null,
+                  "result_value": 0
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 391,
+                  "known_sum": 391,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 15,
+                  "known_sum": 15,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 406,
+                  "known_sum": 406,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 3.565046241041273,
+                  "known_sum": 3.565046241041273,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 3.563657062,
+                  "known_sum": 3.563657062,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.0,
+              "reason": "The input 'total_people' is 0 in the parent outputs, which implies no people are being transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "total_people is incorrectly set to 0 in the evidence",
+                "candidate result does not reflect the actual number of participants"
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 2.9586832798086107,
+              "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-1-supervision",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-1-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.0, \"reason\": \"The input 'total_people' is 0 in the parent outputs, which implies no people are being transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.\", \"issues\": [\"total_people is incorrectly set to 0 in the evidence\", \"candidate result does not reflect the actual number of participants\"]}",
+                  "confidence": 0.0,
+                  "status": "succeeded",
+                  "latency_s": 2.9586832798086107,
+                  "prompt_tokens": 810,
+                  "completion_tokens": 113,
+                  "total_tokens": 923,
+                  "model_load_s": 2.007373808,
+                  "server_total_s": 2.956095869,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.0,
+                    "reason": "The input 'total_people' is 0 in the parent outputs, which implies no people are being transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.",
+                    "issues": [
+                      "total_people is incorrectly set to 0 in the evidence",
+                      "candidate result does not reflect the actual number of participants"
+                    ]
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          },
+          {
+            "purpose": "execution",
+            "tier": "medium",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Calculate the minimum number of buses needed to transport all {total_people} people. How many buses are needed?",
+                "task_type": "arithmetic",
+                "output_name": "buses_needed",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "total_people",
+                    "type": "number",
+                    "result": 0
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.6667,
+                "is_bottleneck": false,
+                "dependency_impact": 0.4667,
+                "impact_level": "high"
+              },
+              "assigned_tier": "medium",
+              "status": "succeeded",
+              "result": 0,
+              "confidence": 1.0,
+              "selected_model_tier": "medium",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-2",
+                  "tier": "medium",
+                  "model": "qwen3:14b-q4_K_M",
+                  "output_text": "0",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 21.530160445952788,
+                  "prompt_tokens": 389,
+                  "completion_tokens": 13,
+                  "total_tokens": 402,
+                  "model_load_s": 2.819308855,
+                  "server_total_s": 21.528940298,
+                  "error": null,
+                  "result_value": 0
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 389,
+                  "known_sum": 389,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 13,
+                  "known_sum": 13,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 402,
+                  "known_sum": 402,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 21.530160445952788,
+                  "known_sum": 21.530160445952788,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 21.528940298,
+                  "known_sum": 21.528940298,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.0,
+              "reason": "The input 'total_people' is 0 in the parent outputs, which implies no people are to be transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "total_people is incorrectly set to 0 in the evidence",
+                "candidate result does not reflect the actual number of participants"
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 3.1575725220609456,
+              "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-2-supervision",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-2-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.0, \"reason\": \"The input 'total_people' is 0 in the parent outputs, which implies no people are to be transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.\", \"issues\": [\"total_people is incorrectly set to 0 in the evidence\", \"candidate result does not reflect the actual number of participants\"]}",
+                  "confidence": 0.0,
+                  "status": "succeeded",
+                  "latency_s": 3.1575725220609456,
+                  "prompt_tokens": 810,
+                  "completion_tokens": 114,
+                  "total_tokens": 924,
+                  "model_load_s": 2.031412321,
+                  "server_total_s": 3.156201442,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.0,
+                    "reason": "The input 'total_people' is 0 in the parent outputs, which implies no people are to be transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.",
+                    "issues": [
+                      "total_people is incorrectly set to 0 in the evidence",
+                      "candidate result does not reflect the actual number of participants"
+                    ]
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          },
+          {
+            "purpose": "execution",
+            "tier": "large",
+            "outcome": {
+              "node_id": "s2",
+              "subtask": {
+                "id": "s2",
+                "description": "Calculate the minimum number of buses needed to transport all {total_people} people. How many buses are needed?",
+                "task_type": "arithmetic",
+                "output_name": "buses_needed",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "total_people",
+                    "type": "number",
+                    "result": 0
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.6667,
+                "is_bottleneck": false,
+                "dependency_impact": 0.4667,
+                "impact_level": "high"
+              },
+              "assigned_tier": "large",
+              "status": "succeeded",
+              "result": 0,
+              "confidence": 1.0,
+              "selected_model_tier": "large",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-3",
+                  "tier": "large",
+                  "model": "qwen3:32b-q4_K_M",
+                  "output_text": "0",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 11.548444749088958,
+                  "prompt_tokens": 356,
+                  "completion_tokens": 15,
+                  "total_tokens": 371,
+                  "model_load_s": 4.35640921,
+                  "server_total_s": 11.54729773,
+                  "error": null,
+                  "result_value": 0
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 356,
+                  "known_sum": 356,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 15,
+                  "known_sum": 15,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 371,
+                  "known_sum": 371,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 11.548444749088958,
+                  "known_sum": 11.548444749088958,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 11.54729773,
+                  "known_sum": 11.54729773,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.0,
+              "reason": "The input 'total_people' is missing a value in the parent_outputs, making it impossible to calculate the number of buses.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "total_people is not provided in parent_outputs"
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 13.592751421965659,
+              "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-3-supervision",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-3-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.0, \"reason\": \"The input 'total_people' is missing a value in the parent_outputs, making it impossible to calculate the number of buses.\", \"issues\": [\"total_people is not provided in parent_outputs\"]}",
+                  "confidence": 0.0,
+                  "status": "succeeded",
+                  "latency_s": 13.592751421965659,
+                  "prompt_tokens": 810,
+                  "completion_tokens": 58,
+                  "total_tokens": 868,
+                  "model_load_s": 12.967560684,
+                  "server_total_s": 13.591188874,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.0,
+                    "reason": "The input 'total_people' is missing a value in the parent_outputs, making it impossible to calculate the number of buses.",
+                    "issues": [
+                      "total_people is not provided in parent_outputs"
+                    ]
+                  }
+                }
+              ]
+            },
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate"
+          }
+        ],
+        "decisions": [
+          {
+            "action": "ESCALATE",
+            "from_tier": "small",
+            "to_tier": "medium",
+            "reason": "supervisor_rejected_candidate",
+            "candidate_confidence": 1.0,
+            "supervisor_confidence": 0.0,
+            "supervisor_verdict": "fail"
+          },
+          {
+            "action": "ESCALATE",
+            "from_tier": "medium",
+            "to_tier": "large",
+            "reason": "supervisor_rejected_candidate",
+            "candidate_confidence": 1.0,
+            "supervisor_confidence": 0.0,
+            "supervisor_verdict": "fail"
+          }
+        ],
+        "termination_reason": "supervisor_rejected_candidate_no_escalation_remaining",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "high",
+          "max_escalations": 2,
+          "max_tier": "large",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": true,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": true
+      },
+      "log_id": "40b2a60cd6bd41f881cbd6413bd502b6",
+      "saved_to": "executor/execution_outputs/workflows/a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545/subtasks/s2.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s4": {
+      "node_id": "s4",
+      "subtask": {
+        "id": "s4",
+        "description": "Calculate the total admission cost for all students. What is the cost for {total_people} students?",
+        "task_type": "arithmetic",
+        "output_name": "admission_cost",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [
+          "s1"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s1",
+            "name": "total_people",
+            "type": "number",
+            "result": 0
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.5,
+        "is_bottleneck": false,
+        "dependency_impact": 0.35,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 0,
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s4-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "0",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 5.123807908035815,
+          "prompt_tokens": 527,
+          "completion_tokens": 13,
+          "total_tokens": 540,
+          "model_load_s": 2.180934135,
+          "server_total_s": 5.122369237,
+          "error": null,
+          "result_value": 0
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 527,
+          "known_sum": 527,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 13,
+          "known_sum": 13,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 540,
+          "known_sum": 540,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 5.123807908035815,
+          "known_sum": 5.123807908035815,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 5.122369237,
+          "known_sum": 5.122369237,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 5.13013271195814
+      },
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s4",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "candidate_confidence_sufficient",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "skipped",
+        "verdict": null,
+        "passed": null,
+        "confidence": null,
+        "reason": "Dynamic policy did not require semantic review for this candidate.",
+        "checks": {},
+        "issues": [],
+        "reviewer_model": null,
+        "review_latency_s": 0.0,
+        "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s4-1-supervision",
+        "executions": []
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": null,
+      "supervisor_verdict": null,
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s4",
+              "subtask": {
+                "id": "s4",
+                "description": "Calculate the total admission cost for all students. What is the cost for {total_people} students?",
+                "task_type": "arithmetic",
+                "output_name": "admission_cost",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s1"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s1",
+                    "name": "total_people",
+                    "type": "number",
+                    "result": 0
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.5,
+                "is_bottleneck": false,
+                "dependency_impact": 0.35,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 0,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s4-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "0",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 5.123807908035815,
+                  "prompt_tokens": 527,
+                  "completion_tokens": 13,
+                  "total_tokens": 540,
+                  "model_load_s": 2.180934135,
+                  "server_total_s": 5.122369237,
+                  "error": null,
+                  "result_value": 0
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 527,
+                  "known_sum": 527,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 13,
+                  "known_sum": 13,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 540,
+                  "known_sum": 540,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 5.123807908035815,
+                  "known_sum": 5.123807908035815,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 5.122369237,
+                  "known_sum": 5.122369237,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "skipped",
+              "verdict": null,
+              "passed": null,
+              "confidence": null,
+              "reason": "Dynamic policy did not require semantic review for this candidate.",
+              "checks": {},
+              "issues": [],
+              "reviewer_model": null,
+              "review_latency_s": 0.0,
+              "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s4-1-supervision",
+              "executions": []
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "candidate_confidence_sufficient"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "low",
+          "max_escalations": 1,
+          "max_tier": "medium",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": false,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "a606d9b2893c401ab4603a0da59d5bab",
+      "saved_to": "executor/execution_outputs/workflows/a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545/subtasks/s4.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s3": {
+      "node_id": "s3",
+      "subtask": {
+        "id": "s3",
+        "description": "Calculate the total cost of hiring the buses. What is the cost for {buses_needed} buses?",
+        "task_type": "arithmetic",
+        "output_name": "bus_hire_cost",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [
+          "s2"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s2",
+            "name": "buses_needed",
+            "type": "number",
+            "result": 0
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.3333,
+        "is_bottleneck": false,
+        "dependency_impact": 0.2333,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 0,
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s3-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "0",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 3.0189524388406426,
+          "prompt_tokens": 551,
+          "completion_tokens": 13,
+          "total_tokens": 564,
+          "model_load_s": 0.105297585,
+          "server_total_s": 3.017755935,
+          "error": null,
+          "result_value": 0
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 551,
+          "known_sum": 551,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 13,
+          "known_sum": 13,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 564,
+          "known_sum": 564,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 3.0189524388406426,
+          "known_sum": 3.0189524388406426,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 3.017755935,
+          "known_sum": 3.017755935,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 3.0254979480523616
+      },
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s3",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "candidate_confidence_sufficient",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "skipped",
+        "verdict": null,
+        "passed": null,
+        "confidence": null,
+        "reason": "Dynamic policy did not require semantic review for this candidate.",
+        "checks": {},
+        "issues": [],
+        "reviewer_model": null,
+        "review_latency_s": 0.0,
+        "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s3-1-supervision",
+        "executions": []
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": null,
+      "supervisor_verdict": null,
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s3",
+              "subtask": {
+                "id": "s3",
+                "description": "Calculate the total cost of hiring the buses. What is the cost for {buses_needed} buses?",
+                "task_type": "arithmetic",
+                "output_name": "bus_hire_cost",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s2"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s2",
+                    "name": "buses_needed",
+                    "type": "number",
+                    "result": 0
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.3333,
+                "is_bottleneck": false,
+                "dependency_impact": 0.2333,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 0,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s3-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "0",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 3.0189524388406426,
+                  "prompt_tokens": 551,
+                  "completion_tokens": 13,
+                  "total_tokens": 564,
+                  "model_load_s": 0.105297585,
+                  "server_total_s": 3.017755935,
+                  "error": null,
+                  "result_value": 0
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 551,
+                  "known_sum": 551,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 13,
+                  "known_sum": 13,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 564,
+                  "known_sum": 564,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 3.0189524388406426,
+                  "known_sum": 3.0189524388406426,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 3.017755935,
+                  "known_sum": 3.017755935,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "skipped",
+              "verdict": null,
+              "passed": null,
+              "confidence": null,
+              "reason": "Dynamic policy did not require semantic review for this candidate.",
+              "checks": {},
+              "issues": [],
+              "reviewer_model": null,
+              "review_latency_s": 0.0,
+              "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s3-1-supervision",
+              "executions": []
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "candidate_confidence_sufficient"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "low",
+          "max_escalations": 1,
+          "max_tier": "medium",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": false,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "d33d31986ecc423aa12a4f05f6a59baa",
+      "saved_to": "executor/execution_outputs/workflows/a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545/subtasks/s3.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s5": {
+      "node_id": "s5",
+      "subtask": {
+        "id": "s5",
+        "description": "Calculate the combined trip cost (bus hire + admission). What is the total cost?",
+        "task_type": "arithmetic",
+        "output_name": "combined_trip_cost",
+        "output_type": "number",
+        "result_schema": null,
+        "depends_on": [
+          "s2",
+          "s4"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s2",
+            "name": "buses_needed",
+            "type": "number",
+            "result": 0
+          },
+          {
+            "from_id": "s4",
+            "name": "admission_cost",
+            "type": "number",
+            "result": 0
+          }
+        ],
+        "is_terminal": false,
+        "reach": 0.3333,
+        "is_bottleneck": false,
+        "dependency_impact": 0.2333,
+        "impact_level": "low"
+      },
+      "assigned_tier": "small",
+      "status": "succeeded",
+      "result": 0,
+      "confidence": 1.0,
+      "selected_model_tier": "small",
+      "executions": [
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s5-1",
+          "tier": "small",
+          "model": "qwen3:4b-q4_K_M",
+          "output_text": "0",
+          "confidence": 1.0,
+          "status": "succeeded",
+          "latency_s": 2.076999288983643,
+          "prompt_tokens": 443,
+          "completion_tokens": 13,
+          "total_tokens": 456,
+          "model_load_s": 0.095338319,
+          "server_total_s": 2.075759416,
+          "error": null,
+          "result_value": 0
+        }
+      ],
+      "accounting": {
+        "model_call_count": 1,
+        "prompt_tokens": {
+          "total": 443,
+          "known_sum": 443,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 13,
+          "known_sum": 13,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 456,
+          "known_sum": 456,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 2.076999288983643,
+          "known_sum": 2.076999288983643,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 2.075759416,
+          "known_sum": 2.075759416,
+          "calls_with_data": 1,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 2.0835723981726915
+      },
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s5",
+      "final_attempt_tier": "small",
+      "accepted": true,
+      "acceptance_reason": "candidate_confidence_sufficient",
+      "needs_review": false,
+      "review_reasons": [],
+      "supervision": {
+        "review_status": "skipped",
+        "verdict": null,
+        "passed": null,
+        "confidence": null,
+        "reason": "Dynamic policy did not require semantic review for this candidate.",
+        "checks": {},
+        "issues": [],
+        "reviewer_model": null,
+        "review_latency_s": 0.0,
+        "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s5-1-supervision",
+        "executions": []
+      },
+      "candidate_confidence": 1.0,
+      "supervisor_confidence": null,
+      "supervisor_verdict": null,
+      "effective_confidence": 1.0,
+      "effective_confidence_source": "candidate_self_reported",
+      "cross_check": {
+        "performed": false,
+        "trigger_confidence_source": null,
+        "agreement": null,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "execution",
+            "tier": "small",
+            "outcome": {
+              "node_id": "s5",
+              "subtask": {
+                "id": "s5",
+                "description": "Calculate the combined trip cost (bus hire + admission). What is the total cost?",
+                "task_type": "arithmetic",
+                "output_name": "combined_trip_cost",
+                "output_type": "number",
+                "result_schema": null,
+                "depends_on": [
+                  "s2",
+                  "s4"
+                ],
+                "complexity": 1,
+                "inputs": [
+                  {
+                    "from_id": "s2",
+                    "name": "buses_needed",
+                    "type": "number",
+                    "result": 0
+                  },
+                  {
+                    "from_id": "s4",
+                    "name": "admission_cost",
+                    "type": "number",
+                    "result": 0
+                  }
+                ],
+                "is_terminal": false,
+                "reach": 0.3333,
+                "is_bottleneck": false,
+                "dependency_impact": 0.2333,
+                "impact_level": "low"
+              },
+              "assigned_tier": "small",
+              "status": "succeeded",
+              "result": 0,
+              "confidence": 1.0,
+              "selected_model_tier": "small",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s5-1",
+                  "tier": "small",
+                  "model": "qwen3:4b-q4_K_M",
+                  "output_text": "0",
+                  "confidence": 1.0,
+                  "status": "succeeded",
+                  "latency_s": 2.076999288983643,
+                  "prompt_tokens": 443,
+                  "completion_tokens": 13,
+                  "total_tokens": 456,
+                  "model_load_s": 0.095338319,
+                  "server_total_s": 2.075759416,
+                  "error": null,
+                  "result_value": 0
+                }
+              ],
+              "accounting": {
+                "model_call_count": 1,
+                "prompt_tokens": {
+                  "total": 443,
+                  "known_sum": 443,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "completion_tokens": {
+                  "total": 13,
+                  "known_sum": 13,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "total_tokens": {
+                  "total": 456,
+                  "known_sum": 456,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "latency_s": {
+                  "total": 2.076999288983643,
+                  "known_sum": 2.076999288983643,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                },
+                "server_total_s": {
+                  "total": 2.075759416,
+                  "known_sum": 2.075759416,
+                  "calls_with_data": 1,
+                  "calls_missing_data": 0,
+                  "complete": true
+                }
+              }
+            },
+            "supervision": {
+              "review_status": "skipped",
+              "verdict": null,
+              "passed": null,
+              "confidence": null,
+              "reason": "Dynamic policy did not require semantic review for this candidate.",
+              "checks": {},
+              "issues": [],
+              "reviewer_model": null,
+              "review_latency_s": 0.0,
+              "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s5-1-supervision",
+              "executions": []
+            },
+            "decision": "ACCEPT",
+            "decision_reason": "candidate_confidence_sufficient"
+          }
+        ],
+        "decisions": [],
+        "termination_reason": "candidate_accepted",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "policy": {
+          "impact": "low",
+          "max_escalations": 1,
+          "max_tier": "medium",
+          "max_attempts": 6,
+          "max_model_calls": 12,
+          "max_wall_clock_s": 900.0,
+          "max_same_tier_retries": 1,
+          "review_every_success": false,
+          "cross_check": false,
+          "structural_priority": false,
+          "tier_ceiling_adjusted": false,
+          "source": "default"
+        },
+        "accepted_with_low_confidence": false,
+        "needs_review": false
+      },
+      "log_id": "335e4a8835524295983376796b77b8c3",
+      "saved_to": "executor/execution_outputs/workflows/a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545/subtasks/s5.json",
+      "execution_route": "ordinary_executor"
+    },
+    "s6": {
+      "node_id": "s6",
+      "subtask": {
+        "id": "s6",
+        "description": "Return the results: buses_needed, bus_hire_cost, admission_cost, combined_trip_cost.",
+        "task_type": "synthesis",
+        "output_name": "results",
+        "output_type": "list",
+        "result_schema": null,
+        "depends_on": [
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "complexity": 1,
+        "inputs": [
+          {
+            "from_id": "s2",
+            "name": "buses_needed",
+            "type": "number",
+            "result": 0
+          },
+          {
+            "from_id": "s3",
+            "name": "bus_hire_cost",
+            "type": "number",
+            "result": 0
+          },
+          {
+            "from_id": "s4",
+            "name": "admission_cost",
+            "type": "number",
+            "result": 0
+          },
+          {
+            "from_id": "s5",
+            "name": "combined_trip_cost",
+            "type": "number",
+            "result": 0
+          }
+        ],
+        "is_terminal": true,
+        "reach": 0.1667,
+        "is_bottleneck": true,
+        "dependency_impact": 0.4167,
+        "impact_level": "low"
+      },
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s6",
+      "execution_route": "combiner",
+      "status": "succeeded",
+      "result": [
+        {
+          "buses_needed": 0,
+          "bus_hire_cost": 0,
+          "admission_cost": 0,
+          "combined_trip_cost": 0
+        }
+      ],
+      "confidence": null,
+      "candidate_confidence": null,
+      "effective_confidence": null,
+      "effective_confidence_source": "unknown",
+      "parent_confidences": [
+        {
+          "task_id": "s2",
+          "candidate_confidence": 1.0,
+          "confidence_source": "candidate_self_reported",
+          "supervisor_confidence": 0.0,
+          "supervisor_verdict": "fail",
+          "accepted": false,
+          "needs_review": true
+        },
+        {
+          "task_id": "s3",
+          "candidate_confidence": 1.0,
+          "confidence_source": "candidate_self_reported",
+          "supervisor_confidence": null,
+          "supervisor_verdict": null,
+          "accepted": true,
+          "needs_review": false
+        },
+        {
+          "task_id": "s4",
+          "candidate_confidence": 1.0,
+          "confidence_source": "candidate_self_reported",
+          "supervisor_confidence": null,
+          "supervisor_verdict": null,
+          "accepted": true,
+          "needs_review": false
+        },
+        {
+          "task_id": "s5",
+          "candidate_confidence": 1.0,
+          "confidence_source": "candidate_self_reported",
+          "supervisor_confidence": null,
+          "supervisor_verdict": null,
+          "accepted": true,
+          "needs_review": false
+        }
+      ],
+      "combination_confidence": 0.3,
+      "combination_confidence_reason": "Only three of the four required results are fully computed (bus_hire_cost, admission_cost, combined_trip_cost), but buses_needed is partial and unverified. The value of buses_needed is missing or incorrect, which invalidates the downstream calculations. The partial status of task s2 and the lack of cross-check or supervisor validation significantly reduce confidence in the final combined result. Completeness check: 1 partial task(s); the model score (0.30) was already at or below the 0.84 heuristic ceiling. This is not a calibrated probability.",
+      "executions": [
+        {
+          "request_id": "combiner-c1633ab425aa4b67ab6b013abb2a9aff",
+          "tier": "combiner",
+          "purpose": "synthesis",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\n  \"answer\": \"The minimum number of buses needed is not fully determined because task s2 (buses_needed) returned a partial result. The bus hire cost, admission cost, and combined trip cost are calculated successfully, but without the correct number of buses, the bus hire cost cannot be accurately derived. Therefore, the full set of results cannot be reliably returned.\",\n  \"result_value\": [\n     {\n      \"buses_needed\": 0,\n      \"bus_hire_cost\": 0,\n      \"admission_cost\": 0,\n      \"combined_trip_cost\": 0\n    }\n  ],\n  \"combination_confidence\": 0.3,\n  \"confidence_reason\": \"Only three of the four required results are fully computed (bus_hire_cost, admission_cost, combined_trip_cost), but buses_needed is partial and unverified. The value of buses_needed is missing or incorrect, which invalidates the downstream calculations. The partial status of task s2 and the lack of cross-check or supervisor validation significantly reduce confidence in the final combined result.\"\n}",
+          "confidence": null,
+          "status": "succeeded",
+          "latency_s": 14.380033560097218,
+          "prompt_tokens": 1523,
+          "completion_tokens": 219,
+          "total_tokens": 1742,
+          "model_load_s": 12.613194354,
+          "server_total_s": 14.362147768,
+          "error": null,
+          "result_value": [
+            {
+              "buses_needed": 0,
+              "bus_hire_cost": 0,
+              "admission_cost": 0,
+              "combined_trip_cost": 0
+            }
+          ],
+          "combination_confidence": 0.3,
+          "node_id": "s6",
+          "candidate_request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s6"
+        },
+        {
+          "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s6-supervision-reviewer",
+          "tier": "reviewer",
+          "model": "qwen3:4b-instruct",
+          "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate returns zero values for all costs and buses, which contradicts the task of calculating actual costs for 48 students and 6 teachers. The inputs from parent outputs are all zero, but this does not justify a zero output without explicit reasoning or data support; the absence of any non-zero values indicates a failure to perform the required synthesis.\", \"issues\": [\"buses_needed is 0 despite 54 people requiring transportation\", \"bus_hire_cost is 0 without valid cost data\", \"admission_cost is 0 without valid admission pricing\", \"combined_trip_cost is 0 without valid cost aggregation\"]}",
+          "confidence": 0.1,
+          "status": "succeeded",
+          "latency_s": 1.2413697820156813,
+          "prompt_tokens": 950,
+          "completion_tokens": 145,
+          "total_tokens": 1095,
+          "model_load_s": 0.094863923,
+          "server_total_s": 1.239904386,
+          "error": null,
+          "result_value": {
+            "verdict": "fail",
+            "confidence": 0.1,
+            "reason": "The candidate returns zero values for all costs and buses, which contradicts the task of calculating actual costs for 48 students and 6 teachers. The inputs from parent outputs are all zero, but this does not justify a zero output without explicit reasoning or data support; the absence of any non-zero values indicates a failure to perform the required synthesis.",
+            "issues": [
+              "buses_needed is 0 despite 54 people requiring transportation",
+              "bus_hire_cost is 0 without valid cost data",
+              "admission_cost is 0 without valid admission pricing",
+              "combined_trip_cost is 0 without valid cost aggregation"
+            ]
+          }
+        }
+      ],
+      "parent_review_task_ids": [
+        "s2"
+      ],
+      "combiner": {
+        "answer": "The minimum number of buses needed is not fully determined because task s2 (buses_needed) returned a partial result. The bus hire cost, admission cost, and combined trip cost are calculated successfully, but without the correct number of buses, the bus hire cost cannot be accurately derived. Therefore, the full set of results cannot be reliably returned.",
+        "result_value": [
+          {
+            "buses_needed": 0,
+            "bus_hire_cost": 0,
+            "admission_cost": 0,
+            "combined_trip_cost": 0
+          }
+        ],
+        "result_type": "list",
+        "source_task_ids": [
+          "s2",
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "combination_confidence": 0.3,
+        "confidence_reason": "Only three of the four required results are fully computed (bus_hire_cost, admission_cost, combined_trip_cost), but buses_needed is partial and unverified. The value of buses_needed is missing or incorrect, which invalidates the downstream calculations. The partial status of task s2 and the lack of cross-check or supervisor validation significantly reduce confidence in the final combined result. Completeness check: 1 partial task(s); the model score (0.30) was already at or below the 0.84 heuristic ceiling. This is not a calibrated probability.",
+        "executions": [
+          {
+            "request_id": "combiner-c1633ab425aa4b67ab6b013abb2a9aff",
+            "tier": "combiner",
+            "purpose": "synthesis",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\n  \"answer\": \"The minimum number of buses needed is not fully determined because task s2 (buses_needed) returned a partial result. The bus hire cost, admission cost, and combined trip cost are calculated successfully, but without the correct number of buses, the bus hire cost cannot be accurately derived. Therefore, the full set of results cannot be reliably returned.\",\n  \"result_value\": [\n     {\n      \"buses_needed\": 0,\n      \"bus_hire_cost\": 0,\n      \"admission_cost\": 0,\n      \"combined_trip_cost\": 0\n    }\n  ],\n  \"combination_confidence\": 0.3,\n  \"confidence_reason\": \"Only three of the four required results are fully computed (bus_hire_cost, admission_cost, combined_trip_cost), but buses_needed is partial and unverified. The value of buses_needed is missing or incorrect, which invalidates the downstream calculations. The partial status of task s2 and the lack of cross-check or supervisor validation significantly reduce confidence in the final combined result.\"\n}",
+            "confidence": null,
+            "status": "succeeded",
+            "latency_s": 14.380033560097218,
+            "prompt_tokens": 1523,
+            "completion_tokens": 219,
+            "total_tokens": 1742,
+            "model_load_s": 12.613194354,
+            "server_total_s": 14.362147768,
+            "error": null,
+            "result_value": [
+              {
+                "buses_needed": 0,
+                "bus_hire_cost": 0,
+                "admission_cost": 0,
+                "combined_trip_cost": 0
+              }
+            ],
+            "combination_confidence": 0.3
+          }
+        ],
+        "workflow_metadata": {
+          "scope": "direct_parent_synthesis",
+          "original_query": "A school is organizing a museum trip for 48 students and 6 teachers. Each bus holds 20 people and costs $150 to hire. Museum admission costs $8 per student, and teachers enter free. Everyone must travel by bus. Calculate the minimum number of buses needed, the total bus hire cost, the total admission cost, and the combined trip cost. Return the four results with clear labels.",
+          "target_node_id": "s6",
+          "target_request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s6",
+          "expected_task_ids": [
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "expected_node_count": 4,
+          "parent_review_task_ids": [
+            "s2"
+          ],
+          "partial_task_ids": [
+            "s2"
+          ]
+        },
+        "unexecuted_task_ids": [],
+        "failed_task_ids": [],
+        "partial_task_ids": [
+          "s2"
+        ],
+        "unidentified_unexecuted_count": 0,
+        "verification_results": [],
+        "unresolved_issues": [
+          "Task s2 returned a partial result."
+        ],
+        "validation_errors": [],
+        "status": "succeeded"
+      },
+      "error": null,
+      "assigned_tier": "small",
+      "final_attempt_tier": "small",
+      "accepted": false,
+      "acceptance_reason": "supervisor_rejected_candidate",
+      "needs_review": true,
+      "review_reasons": [
+        "supervisor_rejected_candidate",
+        "parent_results_require_review",
+        "incomplete_parent_results"
+      ],
+      "supervision": {
+        "review_status": "completed",
+        "verdict": "fail",
+        "passed": false,
+        "confidence": 0.1,
+        "reason": "The candidate returns zero values for all costs and buses, which contradicts the task of calculating actual costs for 48 students and 6 teachers. The inputs from parent outputs are all zero, but this does not justify a zero output without explicit reasoning or data support; the absence of any non-zero values indicates a failure to perform the required synthesis.",
+        "checks": {
+          "execution_succeeded": true,
+          "output_type_matches": true,
+          "confidence_valid": true,
+          "declared_dependencies_available": true
+        },
+        "issues": [
+          "buses_needed is 0 despite 54 people requiring transportation",
+          "bus_hire_cost is 0 without valid cost data",
+          "admission_cost is 0 without valid admission pricing",
+          "combined_trip_cost is 0 without valid cost aggregation"
+        ],
+        "reviewer_model": "qwen3:4b-instruct",
+        "review_latency_s": 1.2413697820156813,
+        "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s6-supervision",
+        "executions": [
+          {
+            "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s6-supervision-reviewer",
+            "tier": "reviewer",
+            "model": "qwen3:4b-instruct",
+            "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate returns zero values for all costs and buses, which contradicts the task of calculating actual costs for 48 students and 6 teachers. The inputs from parent outputs are all zero, but this does not justify a zero output without explicit reasoning or data support; the absence of any non-zero values indicates a failure to perform the required synthesis.\", \"issues\": [\"buses_needed is 0 despite 54 people requiring transportation\", \"bus_hire_cost is 0 without valid cost data\", \"admission_cost is 0 without valid admission pricing\", \"combined_trip_cost is 0 without valid cost aggregation\"]}",
+            "confidence": 0.1,
+            "status": "succeeded",
+            "latency_s": 1.2413697820156813,
+            "prompt_tokens": 950,
+            "completion_tokens": 145,
+            "total_tokens": 1095,
+            "model_load_s": 0.094863923,
+            "server_total_s": 1.239904386,
+            "error": null,
+            "result_value": {
+              "verdict": "fail",
+              "confidence": 0.1,
+              "reason": "The candidate returns zero values for all costs and buses, which contradicts the task of calculating actual costs for 48 students and 6 teachers. The inputs from parent outputs are all zero, but this does not justify a zero output without explicit reasoning or data support; the absence of any non-zero values indicates a failure to perform the required synthesis.",
+              "issues": [
+                "buses_needed is 0 despite 54 people requiring transportation",
+                "bus_hire_cost is 0 without valid cost data",
+                "admission_cost is 0 without valid admission pricing",
+                "combined_trip_cost is 0 without valid cost aggregation"
+              ]
+            }
+          }
+        ]
+      },
+      "supervisor_confidence": 0.1,
+      "supervisor_verdict": "fail",
+      "accounting_incomplete": false,
+      "accounting": {
+        "model_call_count": 2,
+        "prompt_tokens": {
+          "total": 2473,
+          "known_sum": 2473,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "completion_tokens": {
+          "total": 364,
+          "known_sum": 364,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "total_tokens": {
+          "total": 2837,
+          "known_sum": 2837,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "latency_s": {
+          "total": 15.621403342112899,
+          "known_sum": 15.621403342112899,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "server_total_s": {
+          "total": 15.602052153999999,
+          "known_sum": 15.602052153999999,
+          "calls_with_data": 2,
+          "calls_missing_data": 0,
+          "complete": true
+        },
+        "executor_wall_clock_s": 24.092805825872347,
+        "complete": true,
+        "known_model_call_count": 2
+      },
+      "incomplete_parent_task_ids": [
+        "s2"
+      ],
+      "cross_check": {
+        "performed": false,
+        "resolution": "not_requested",
+        "follow_up_performed": false
+      },
+      "escalation": {
+        "attempt_count": 1,
+        "escalation_count": 0,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "attempts": [
+          {
+            "purpose": "combiner_synthesis",
+            "tier": "small",
+            "execution_route": "combiner",
+            "status": "succeeded",
+            "decision": "ESCALATE",
+            "decision_reason": "supervisor_rejected_candidate",
+            "supervision": {
+              "review_status": "completed",
+              "verdict": "fail",
+              "passed": false,
+              "confidence": 0.1,
+              "reason": "The candidate returns zero values for all costs and buses, which contradicts the task of calculating actual costs for 48 students and 6 teachers. The inputs from parent outputs are all zero, but this does not justify a zero output without explicit reasoning or data support; the absence of any non-zero values indicates a failure to perform the required synthesis.",
+              "checks": {
+                "execution_succeeded": true,
+                "output_type_matches": true,
+                "confidence_valid": true,
+                "declared_dependencies_available": true
+              },
+              "issues": [
+                "buses_needed is 0 despite 54 people requiring transportation",
+                "bus_hire_cost is 0 without valid cost data",
+                "admission_cost is 0 without valid admission pricing",
+                "combined_trip_cost is 0 without valid cost aggregation"
+              ],
+              "reviewer_model": "qwen3:4b-instruct",
+              "review_latency_s": 1.2413697820156813,
+              "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s6-supervision",
+              "executions": [
+                {
+                  "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s6-supervision-reviewer",
+                  "tier": "reviewer",
+                  "model": "qwen3:4b-instruct",
+                  "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate returns zero values for all costs and buses, which contradicts the task of calculating actual costs for 48 students and 6 teachers. The inputs from parent outputs are all zero, but this does not justify a zero output without explicit reasoning or data support; the absence of any non-zero values indicates a failure to perform the required synthesis.\", \"issues\": [\"buses_needed is 0 despite 54 people requiring transportation\", \"bus_hire_cost is 0 without valid cost data\", \"admission_cost is 0 without valid admission pricing\", \"combined_trip_cost is 0 without valid cost aggregation\"]}",
+                  "confidence": 0.1,
+                  "status": "succeeded",
+                  "latency_s": 1.2413697820156813,
+                  "prompt_tokens": 950,
+                  "completion_tokens": 145,
+                  "total_tokens": 1095,
+                  "model_load_s": 0.094863923,
+                  "server_total_s": 1.239904386,
+                  "error": null,
+                  "result_value": {
+                    "verdict": "fail",
+                    "confidence": 0.1,
+                    "reason": "The candidate returns zero values for all costs and buses, which contradicts the task of calculating actual costs for 48 students and 6 teachers. The inputs from parent outputs are all zero, but this does not justify a zero output without explicit reasoning or data support; the absence of any non-zero values indicates a failure to perform the required synthesis.",
+                    "issues": [
+                      "buses_needed is 0 despite 54 people requiring transportation",
+                      "bus_hire_cost is 0 without valid cost data",
+                      "admission_cost is 0 without valid admission pricing",
+                      "combined_trip_cost is 0 without valid cost aggregation"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "decisions": [
+          {
+            "action": "RUN_COMBINER",
+            "tier": "small",
+            "reason": "multi_parent_synthesis"
+          },
+          {
+            "action": "COMBINER_ESCALATION_NOT_IMPLEMENTED",
+            "tier": "small",
+            "reason": "supervisor_rejected_candidate"
+          }
+        ],
+        "termination_reason": "supervisor_rejected_candidate",
+        "budget_exhaustion_reason": null,
+        "same_tier_retries": [],
+        "accepted_with_low_confidence": false,
+        "needs_review": true
+      },
+      "log_id": "b75ac29f0a114ab98fa5cb0c5be111be",
+      "saved_to": "executor/execution_outputs/workflows/a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545/subtasks/s6.json"
+    }
+  },
+  "executions": [
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "0",
+      "confidence": 0.2,
+      "status": "succeeded",
+      "latency_s": 7.692672933219001,
+      "prompt_tokens": 911,
+      "completion_tokens": 15,
+      "total_tokens": 926,
+      "model_load_s": 2.228229875,
+      "server_total_s": 7.69105563,
+      "error": null,
+      "result_value": 0
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.\", \"issues\": [\"result is 0\", \"incorrect arithmetic\"]}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 17.672685069032013,
+      "prompt_tokens": 775,
+      "completion_tokens": 69,
+      "total_tokens": 844,
+      "model_load_s": 16.981702246,
+      "server_total_s": 17.671321571,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.",
+        "issues": [
+          "result is 0",
+          "incorrect arithmetic"
+        ]
+      }
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "0",
+      "confidence": 0.0,
+      "status": "succeeded",
+      "latency_s": 12.363161217886955,
+      "prompt_tokens": 737,
+      "completion_tokens": 13,
+      "total_tokens": 750,
+      "model_load_s": 2.960620877,
+      "server_total_s": 12.361666953,
+      "error": null,
+      "result_value": 0
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is invalid and unsupported by the evidence.\", \"issues\": [\"result is 0\", \"incorrect arithmetic\"]}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 16.613089993130416,
+      "prompt_tokens": 775,
+      "completion_tokens": 73,
+      "total_tokens": 848,
+      "model_load_s": 15.918357542,
+      "server_total_s": 16.611611058,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is invalid and unsupported by the evidence.",
+        "issues": [
+          "result is 0",
+          "incorrect arithmetic"
+        ]
+      }
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-3",
+      "tier": "large",
+      "model": "qwen3:32b-q4_K_M",
+      "output_text": "0",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 13.668254516087472,
+      "prompt_tokens": 388,
+      "completion_tokens": 15,
+      "total_tokens": 403,
+      "model_load_s": 4.353556298,
+      "server_total_s": 13.319065734,
+      "error": null,
+      "result_value": 0
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-3-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate returns a result of 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong, and the confidence of 0.1 indicates low trust in the result.\", \"issues\": [\"incorrect arithmetic result\", \"result does not match expected total of 54\"]}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 15.211115143960342,
+      "prompt_tokens": 775,
+      "completion_tokens": 92,
+      "total_tokens": 867,
+      "model_load_s": 14.387561624,
+      "server_total_s": 15.190581295,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "The candidate returns a result of 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong, and the confidence of 0.1 indicates low trust in the result.",
+        "issues": [
+          "incorrect arithmetic result",
+          "result does not match expected total of 54"
+        ]
+      }
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s1-4-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.\", \"issues\": [\"result is 0 instead of 54\", \"confidence is too low for a correct arithmetic task\"]}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 0.8467300639022142,
+      "prompt_tokens": 775,
+      "completion_tokens": 80,
+      "total_tokens": 855,
+      "model_load_s": 0.099742979,
+      "server_total_s": 0.842472368,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "The candidate result is 0, which is incorrect for the total number of people (48 students + 6 teachers = 54). The calculation is fundamentally wrong.",
+        "issues": [
+          "result is 0 instead of 54",
+          "confidence is too low for a correct arithmetic task"
+        ]
+      }
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "0",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 3.565046241041273,
+      "prompt_tokens": 391,
+      "completion_tokens": 15,
+      "total_tokens": 406,
+      "model_load_s": 1.808442057,
+      "server_total_s": 3.563657062,
+      "error": null,
+      "result_value": 0
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.0, \"reason\": \"The input 'total_people' is 0 in the parent outputs, which implies no people are being transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.\", \"issues\": [\"total_people is incorrectly set to 0 in the evidence\", \"candidate result does not reflect the actual number of participants\"]}",
+      "confidence": 0.0,
+      "status": "succeeded",
+      "latency_s": 2.9586832798086107,
+      "prompt_tokens": 810,
+      "completion_tokens": 113,
+      "total_tokens": 923,
+      "model_load_s": 2.007373808,
+      "server_total_s": 2.956095869,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.0,
+        "reason": "The input 'total_people' is 0 in the parent outputs, which implies no people are being transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.",
+        "issues": [
+          "total_people is incorrectly set to 0 in the evidence",
+          "candidate result does not reflect the actual number of participants"
+        ]
+      }
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "0",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 21.530160445952788,
+      "prompt_tokens": 389,
+      "completion_tokens": 13,
+      "total_tokens": 402,
+      "model_load_s": 2.819308855,
+      "server_total_s": 21.528940298,
+      "error": null,
+      "result_value": 0
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.0, \"reason\": \"The input 'total_people' is 0 in the parent outputs, which implies no people are to be transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.\", \"issues\": [\"total_people is incorrectly set to 0 in the evidence\", \"candidate result does not reflect the actual number of participants\"]}",
+      "confidence": 0.0,
+      "status": "succeeded",
+      "latency_s": 3.1575725220609456,
+      "prompt_tokens": 810,
+      "completion_tokens": 114,
+      "total_tokens": 924,
+      "model_load_s": 2.031412321,
+      "server_total_s": 3.156201442,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.0,
+        "reason": "The input 'total_people' is 0 in the parent outputs, which implies no people are to be transported, yet the task describes a museum trip for 48 students and 6 teachers, indicating a total of 54 people. The candidate result of 0 is inconsistent with the actual scenario and the provided context.",
+        "issues": [
+          "total_people is incorrectly set to 0 in the evidence",
+          "candidate result does not reflect the actual number of participants"
+        ]
+      }
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-3",
+      "tier": "large",
+      "model": "qwen3:32b-q4_K_M",
+      "output_text": "0",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 11.548444749088958,
+      "prompt_tokens": 356,
+      "completion_tokens": 15,
+      "total_tokens": 371,
+      "model_load_s": 4.35640921,
+      "server_total_s": 11.54729773,
+      "error": null,
+      "result_value": 0
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s2-3-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.0, \"reason\": \"The input 'total_people' is missing a value in the parent_outputs, making it impossible to calculate the number of buses.\", \"issues\": [\"total_people is not provided in parent_outputs\"]}",
+      "confidence": 0.0,
+      "status": "succeeded",
+      "latency_s": 13.592751421965659,
+      "prompt_tokens": 810,
+      "completion_tokens": 58,
+      "total_tokens": 868,
+      "model_load_s": 12.967560684,
+      "server_total_s": 13.591188874,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.0,
+        "reason": "The input 'total_people' is missing a value in the parent_outputs, making it impossible to calculate the number of buses.",
+        "issues": [
+          "total_people is not provided in parent_outputs"
+        ]
+      }
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s4-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "0",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 5.123807908035815,
+      "prompt_tokens": 527,
+      "completion_tokens": 13,
+      "total_tokens": 540,
+      "model_load_s": 2.180934135,
+      "server_total_s": 5.122369237,
+      "error": null,
+      "result_value": 0
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s3-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "0",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 3.0189524388406426,
+      "prompt_tokens": 551,
+      "completion_tokens": 13,
+      "total_tokens": 564,
+      "model_load_s": 0.105297585,
+      "server_total_s": 3.017755935,
+      "error": null,
+      "result_value": 0
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s5-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "0",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 2.076999288983643,
+      "prompt_tokens": 443,
+      "completion_tokens": 13,
+      "total_tokens": 456,
+      "model_load_s": 0.095338319,
+      "server_total_s": 2.075759416,
+      "error": null,
+      "result_value": 0
+    },
+    {
+      "request_id": "combiner-c1633ab425aa4b67ab6b013abb2a9aff",
+      "tier": "combiner",
+      "purpose": "synthesis",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"answer\": \"The minimum number of buses needed is not fully determined because task s2 (buses_needed) returned a partial result. The bus hire cost, admission cost, and combined trip cost are calculated successfully, but without the correct number of buses, the bus hire cost cannot be accurately derived. Therefore, the full set of results cannot be reliably returned.\",\n  \"result_value\": [\n     {\n      \"buses_needed\": 0,\n      \"bus_hire_cost\": 0,\n      \"admission_cost\": 0,\n      \"combined_trip_cost\": 0\n    }\n  ],\n  \"combination_confidence\": 0.3,\n  \"confidence_reason\": \"Only three of the four required results are fully computed (bus_hire_cost, admission_cost, combined_trip_cost), but buses_needed is partial and unverified. The value of buses_needed is missing or incorrect, which invalidates the downstream calculations. The partial status of task s2 and the lack of cross-check or supervisor validation significantly reduce confidence in the final combined result.\"\n}",
+      "confidence": null,
+      "status": "succeeded",
+      "latency_s": 14.380033560097218,
+      "prompt_tokens": 1523,
+      "completion_tokens": 219,
+      "total_tokens": 1742,
+      "model_load_s": 12.613194354,
+      "server_total_s": 14.362147768,
+      "error": null,
+      "result_value": [
+        {
+          "buses_needed": 0,
+          "bus_hire_cost": 0,
+          "admission_cost": 0,
+          "combined_trip_cost": 0
+        }
+      ],
+      "combination_confidence": 0.3,
+      "node_id": "s6",
+      "candidate_request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s6"
+    },
+    {
+      "request_id": "a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545-s6-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate returns zero values for all costs and buses, which contradicts the task of calculating actual costs for 48 students and 6 teachers. The inputs from parent outputs are all zero, but this does not justify a zero output without explicit reasoning or data support; the absence of any non-zero values indicates a failure to perform the required synthesis.\", \"issues\": [\"buses_needed is 0 despite 54 people requiring transportation\", \"bus_hire_cost is 0 without valid cost data\", \"admission_cost is 0 without valid admission pricing\", \"combined_trip_cost is 0 without valid cost aggregation\"]}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 1.2413697820156813,
+      "prompt_tokens": 950,
+      "completion_tokens": 145,
+      "total_tokens": 1095,
+      "model_load_s": 0.094863923,
+      "server_total_s": 1.239904386,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "The candidate returns zero values for all costs and buses, which contradicts the task of calculating actual costs for 48 students and 6 teachers. The inputs from parent outputs are all zero, but this does not justify a zero output without explicit reasoning or data support; the absence of any non-zero values indicates a failure to perform the required synthesis.",
+        "issues": [
+          "buses_needed is 0 despite 54 people requiring transportation",
+          "bus_hire_cost is 0 without valid cost data",
+          "admission_cost is 0 without valid admission pricing",
+          "combined_trip_cost is 0 without valid cost aggregation"
+        ]
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 18,
+    "prompt_tokens": {
+      "total": 12696,
+      "known_sum": 12696,
+      "calls_with_data": 18,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 1088,
+      "known_sum": 1088,
+      "calls_with_data": 18,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 13784,
+      "known_sum": 13784,
+      "calls_with_data": 18,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 166.26153057510965,
+      "known_sum": 166.26153057510965,
+      "calls_with_data": 18,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 165.849092626,
+      "known_sum": 165.849092626,
+      "calls_with_data": 18,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "known_model_call_count": 18,
+    "complete": true,
+    "incomplete_node_ids": [],
+    "workflow_wall_clock_s": 174.8262987791095
+  },
+  "execution_summary": {
+    "completed_subtask_count": 6,
+    "total_subtask_count": 6,
+    "model_call_count": 18,
+    "reviewer_model_call_count": 8,
+    "escalation_count": 5,
+    "same_tier_retry_count": 0,
+    "cross_check_count": 0,
+    "cross_check_follow_up_count": 0,
+    "known_model_call_count": 18,
+    "accounting_complete": true,
+    "combiner_node_count": 1,
+    "combiner_model_call_count": 1,
+    "workflow_wall_clock_s": 174.8262987791095
+  },
+  "final_answer_file": "executor/execution_outputs/workflows/a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545/final_answer.json",
+  "final_answer_save_error": null,
+  "log_id": "cc61a39928d24a31ae1c10b1912446dc",
+  "saved_to": "executor/execution_outputs/workflows/a-school-is-organizing-a-museum-trip-for-48-students-and-6-teachers-ea-0b0f2545/workflow_summary.json"
+}

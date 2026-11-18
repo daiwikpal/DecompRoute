@@ -1,0 +1,17 @@
+{
+  "run_id": "a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08",
+  "query": "A laptop costs $1,200. The store gives 15% off, then adds 7.5% sales tax to the discounted price. What are the discount amount, the tax amount, and the final price?",
+  "status": "succeeded",
+  "terminal_id": "s3",
+  "final_answer": 1110,
+  "needs_review": false,
+  "stopped_at": null,
+  "error": null,
+  "subtask_outputs": {
+    "s1": 180,
+    "s2": 90,
+    "s3": 1110
+  },
+  "log_id": "0cf3dbb5264040989674a3539514ad8d",
+  "saved_to": "executor/execution_outputs/workflows/a-laptop-costs-1-200-the-store-gives-15-off-then-adds-7-5-sales-tax-to-29c22f08/final_answer.json"
+}

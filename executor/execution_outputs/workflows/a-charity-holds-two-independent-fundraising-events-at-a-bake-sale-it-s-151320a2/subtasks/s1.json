@@ -1,0 +1,665 @@
+{
+  "node_id": "s1",
+  "subtask": {
+    "id": "s1",
+    "description": "Calculate the total revenue from selling cakes at the bake sale (45 cakes * $6 per cake). Subtract the cost of supplies ($70) to find the net profit for the bake sale.",
+    "task_type": "arithmetic",
+    "output_name": "bake_sale_profit",
+    "output_type": "number",
+    "depends_on": [],
+    "complexity": 2,
+    "inputs": [],
+    "is_terminal": false,
+    "reach": 0.6667,
+    "is_bottleneck": false,
+    "dependency_impact": 0.4667,
+    "impact_level": "high"
+  },
+  "assigned_tier": "small",
+  "status": "succeeded",
+  "result": 200,
+  "confidence": 1.0,
+  "selected_model_tier": "large",
+  "executions": [
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "200",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 4.864366322057322,
+      "prompt_tokens": 422,
+      "completion_tokens": 18,
+      "total_tokens": 440,
+      "model_load_s": 2.173697391,
+      "server_total_s": 4.861985418,
+      "error": null,
+      "result_value": 200
+    },
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. While the candidate's result matches the correct arithmetic, the task requires the net profit, and the candidate's confidence of 0.95 is unjustified given the simplicity of the calculation. However, the arithmetic is correct, so the error is not in the result but in the confidence level. Since the result is correct, the verdict should be 'pass'. This indicates a contradiction in the assessment. Therefore, the correct verdict is 'pass'.\",\n  \"issues\": []\n}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 3.919801293173805,
+      "prompt_tokens": 790,
+      "completion_tokens": 158,
+      "total_tokens": 948,
+      "model_load_s": 2.024264025,
+      "server_total_s": 3.918436422,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. While the candidate's result matches the correct arithmetic, the task requires the net profit, and the candidate's confidence of 0.95 is unjustified given the simplicity of the calculation. However, the arithmetic is correct, so the error is not in the result but in the confidence level. Since the result is correct, the verdict should be 'pass'. This indicates a contradiction in the assessment. Therefore, the correct verdict is 'pass'.",
+        "issues": []
+      }
+    },
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "200",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 16.1823650309816,
+      "prompt_tokens": 454,
+      "completion_tokens": 17,
+      "total_tokens": 471,
+      "model_load_s": 9.904589757,
+      "server_total_s": 16.181067943,
+      "error": null,
+      "result_value": 200
+    },
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.0,\n  \"reason\": \"The correct revenue from selling 45 cakes at $6 each is 45 * 6 = $270. Subtracting the cost of supplies ($70) gives a net profit of $270 - $70 = $200. While the candidate result is numerically correct, the task requires the calculation to be derived from the inputs, and the evidence shows the candidate's result is correct only because it matches the arithmetic, not because it was computed from the provided inputs. However, the issue is not in the arithmetic but in the lack of explicit derivation from inputs. Since the task specifies to calculate based on given inputs and the candidate does not show the step-by-step reasoning or input usage, and the inputs are empty, the candidate's answer is not supported by the provided evidence. Thus, the failure is due to missing derivation from inputs, not an arithmetic error.\",\n  \"issues\": [\n    \"The task requires calculation from inputs, but the inputs are empty, making it impossible to verify the derivation process. The candidate's result is correct numerically, but the absence of input usage or derivation undermines the validity of the response in the context of the task.\"\n  ]\n}",
+      "confidence": 0.0,
+      "status": "succeeded",
+      "latency_s": 4.936106133041903,
+      "prompt_tokens": 789,
+      "completion_tokens": 268,
+      "total_tokens": 1057,
+      "model_load_s": 1.922711868,
+      "server_total_s": 4.934597585,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.0,
+        "reason": "The correct revenue from selling 45 cakes at $6 each is 45 * 6 = $270. Subtracting the cost of supplies ($70) gives a net profit of $270 - $70 = $200. While the candidate result is numerically correct, the task requires the calculation to be derived from the inputs, and the evidence shows the candidate's result is correct only because it matches the arithmetic, not because it was computed from the provided inputs. However, the issue is not in the arithmetic but in the lack of explicit derivation from inputs. Since the task specifies to calculate based on given inputs and the candidate does not show the step-by-step reasoning or input usage, and the inputs are empty, the candidate's answer is not supported by the provided evidence. Thus, the failure is due to missing derivation from inputs, not an arithmetic error.",
+        "issues": [
+          "The task requires calculation from inputs, but the inputs are empty, making it impossible to verify the derivation process. The candidate's result is correct numerically, but the absence of input usage or derivation undermines the validity of the response in the context of the task."
+        ]
+      }
+    },
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-3",
+      "tier": "large",
+      "model": "qwen3:32b-q4_K_M",
+      "output_text": "200",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 35.281229755142704,
+      "prompt_tokens": 428,
+      "completion_tokens": 17,
+      "total_tokens": 445,
+      "model_load_s": 19.368427561,
+      "server_total_s": 35.279682924,
+      "error": null,
+      "result_value": 200
+    },
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-3-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.0,\n  \"reason\": \"The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. The candidate's result of 200 is correct, but the task requires the net profit, and the candidate's answer matches the expected outcome. However, the candidate's confidence of 1.0 is not justified by the evidence, as the arithmetic is not shown. The output is correct, but the reasoning is missing. Since the task is arithmetic and the result is correct, the verdict should be 'pass'. This indicates a contradiction in the evaluation. Therefore, the correct verdict is 'pass'.\",\n  \"issues\": []\n}",
+      "confidence": 0.0,
+      "status": "succeeded",
+      "latency_s": 4.1708583978470415,
+      "prompt_tokens": 789,
+      "completion_tokens": 170,
+      "total_tokens": 959,
+      "model_load_s": 2.166394568,
+      "server_total_s": 4.169279224,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.0,
+        "reason": "The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. The candidate's result of 200 is correct, but the task requires the net profit, and the candidate's answer matches the expected outcome. However, the candidate's confidence of 1.0 is not justified by the evidence, as the arithmetic is not shown. The output is correct, but the reasoning is missing. Since the task is arithmetic and the result is correct, the verdict should be 'pass'. This indicates a contradiction in the evaluation. Therefore, the correct verdict is 'pass'.",
+        "issues": []
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 6,
+    "prompt_tokens": {
+      "total": 3672,
+      "known_sum": 3672,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 648,
+      "known_sum": 648,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 4320,
+      "known_sum": 4320,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 69.35472693224438,
+      "known_sum": 69.35472693224438,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 69.34504951599999,
+      "known_sum": 69.34504951599999,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "executor_wall_clock_s": 69.362640817184
+  },
+  "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1",
+  "final_attempt_tier": "large",
+  "accepted": false,
+  "acceptance_reason": "supervisor_rejected_candidate",
+  "needs_review": true,
+  "review_reasons": [
+    "supervisor_rejected_candidate"
+  ],
+  "supervision": {
+    "review_status": "completed",
+    "verdict": "fail",
+    "passed": false,
+    "confidence": 0.0,
+    "reason": "The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. The candidate's result of 200 is correct, but the task requires the net profit, and the candidate's answer matches the expected outcome. However, the candidate's confidence of 1.0 is not justified by the evidence, as the arithmetic is not shown. The output is correct, but the reasoning is missing. Since the task is arithmetic and the result is correct, the verdict should be 'pass'. This indicates a contradiction in the evaluation. Therefore, the correct verdict is 'pass'.",
+    "checks": {
+      "execution_succeeded": true,
+      "output_type_matches": true,
+      "confidence_valid": true,
+      "declared_dependencies_available": true
+    },
+    "issues": [],
+    "reviewer_model": "qwen3:4b-instruct",
+    "review_latency_s": 4.1708583978470415,
+    "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-3-supervision",
+    "executions": [
+      {
+        "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-3-supervision-reviewer",
+        "tier": "reviewer",
+        "model": "qwen3:4b-instruct",
+        "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.0,\n  \"reason\": \"The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. The candidate's result of 200 is correct, but the task requires the net profit, and the candidate's answer matches the expected outcome. However, the candidate's confidence of 1.0 is not justified by the evidence, as the arithmetic is not shown. The output is correct, but the reasoning is missing. Since the task is arithmetic and the result is correct, the verdict should be 'pass'. This indicates a contradiction in the evaluation. Therefore, the correct verdict is 'pass'.\",\n  \"issues\": []\n}",
+        "confidence": 0.0,
+        "status": "succeeded",
+        "latency_s": 4.1708583978470415,
+        "prompt_tokens": 789,
+        "completion_tokens": 170,
+        "total_tokens": 959,
+        "model_load_s": 2.166394568,
+        "server_total_s": 4.169279224,
+        "error": null,
+        "result_value": {
+          "verdict": "fail",
+          "confidence": 0.0,
+          "reason": "The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. The candidate's result of 200 is correct, but the task requires the net profit, and the candidate's answer matches the expected outcome. However, the candidate's confidence of 1.0 is not justified by the evidence, as the arithmetic is not shown. The output is correct, but the reasoning is missing. Since the task is arithmetic and the result is correct, the verdict should be 'pass'. This indicates a contradiction in the evaluation. Therefore, the correct verdict is 'pass'.",
+          "issues": []
+        }
+      }
+    ]
+  },
+  "candidate_confidence": 1.0,
+  "supervisor_confidence": 0.0,
+  "supervisor_verdict": "fail",
+  "effective_confidence": 1.0,
+  "effective_confidence_source": "candidate_self_reported",
+  "cross_check": {
+    "performed": false,
+    "trigger_confidence_source": null,
+    "agreement": null,
+    "resolution": "not_requested",
+    "follow_up_performed": false
+  },
+  "escalation": {
+    "attempt_count": 3,
+    "escalation_count": 2,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "purpose": "execution",
+        "tier": "small",
+        "outcome": {
+          "node_id": "s1",
+          "subtask": {
+            "id": "s1",
+            "description": "Calculate the total revenue from selling cakes at the bake sale (45 cakes * $6 per cake). Subtract the cost of supplies ($70) to find the net profit for the bake sale.",
+            "task_type": "arithmetic",
+            "output_name": "bake_sale_profit",
+            "output_type": "number",
+            "depends_on": [],
+            "complexity": 2,
+            "inputs": [],
+            "is_terminal": false,
+            "reach": 0.6667,
+            "is_bottleneck": false,
+            "dependency_impact": 0.4667,
+            "impact_level": "high"
+          },
+          "assigned_tier": "small",
+          "status": "succeeded",
+          "result": 200,
+          "confidence": 0.95,
+          "selected_model_tier": "small",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-1",
+              "tier": "small",
+              "model": "qwen3:4b-q4_K_M",
+              "output_text": "200",
+              "confidence": 0.95,
+              "status": "succeeded",
+              "latency_s": 4.864366322057322,
+              "prompt_tokens": 422,
+              "completion_tokens": 18,
+              "total_tokens": 440,
+              "model_load_s": 2.173697391,
+              "server_total_s": 4.861985418,
+              "error": null,
+              "result_value": 200
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 422,
+              "known_sum": 422,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 18,
+              "known_sum": 18,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 440,
+              "known_sum": 440,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 4.864366322057322,
+              "known_sum": 4.864366322057322,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "server_total_s": {
+              "total": 4.861985418,
+              "known_sum": 4.861985418,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        },
+        "supervision": {
+          "review_status": "completed",
+          "verdict": "fail",
+          "passed": false,
+          "confidence": 0.1,
+          "reason": "The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. While the candidate's result matches the correct arithmetic, the task requires the net profit, and the candidate's confidence of 0.95 is unjustified given the simplicity of the calculation. However, the arithmetic is correct, so the error is not in the result but in the confidence level. Since the result is correct, the verdict should be 'pass'. This indicates a contradiction in the assessment. Therefore, the correct verdict is 'pass'.",
+          "checks": {
+            "execution_succeeded": true,
+            "output_type_matches": true,
+            "confidence_valid": true,
+            "declared_dependencies_available": true
+          },
+          "issues": [],
+          "reviewer_model": "qwen3:4b-instruct",
+          "review_latency_s": 3.919801293173805,
+          "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-1-supervision",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-1-supervision-reviewer",
+              "tier": "reviewer",
+              "model": "qwen3:4b-instruct",
+              "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. While the candidate's result matches the correct arithmetic, the task requires the net profit, and the candidate's confidence of 0.95 is unjustified given the simplicity of the calculation. However, the arithmetic is correct, so the error is not in the result but in the confidence level. Since the result is correct, the verdict should be 'pass'. This indicates a contradiction in the assessment. Therefore, the correct verdict is 'pass'.\",\n  \"issues\": []\n}",
+              "confidence": 0.1,
+              "status": "succeeded",
+              "latency_s": 3.919801293173805,
+              "prompt_tokens": 790,
+              "completion_tokens": 158,
+              "total_tokens": 948,
+              "model_load_s": 2.024264025,
+              "server_total_s": 3.918436422,
+              "error": null,
+              "result_value": {
+                "verdict": "fail",
+                "confidence": 0.1,
+                "reason": "The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. While the candidate's result matches the correct arithmetic, the task requires the net profit, and the candidate's confidence of 0.95 is unjustified given the simplicity of the calculation. However, the arithmetic is correct, so the error is not in the result but in the confidence level. Since the result is correct, the verdict should be 'pass'. This indicates a contradiction in the assessment. Therefore, the correct verdict is 'pass'.",
+                "issues": []
+              }
+            }
+          ]
+        },
+        "decision": "ESCALATE",
+        "decision_reason": "supervisor_rejected_candidate"
+      },
+      {
+        "purpose": "execution",
+        "tier": "medium",
+        "outcome": {
+          "node_id": "s1",
+          "subtask": {
+            "id": "s1",
+            "description": "Calculate the total revenue from selling cakes at the bake sale (45 cakes * $6 per cake). Subtract the cost of supplies ($70) to find the net profit for the bake sale.",
+            "task_type": "arithmetic",
+            "output_name": "bake_sale_profit",
+            "output_type": "number",
+            "depends_on": [],
+            "complexity": 2,
+            "inputs": [],
+            "is_terminal": false,
+            "reach": 0.6667,
+            "is_bottleneck": false,
+            "dependency_impact": 0.4667,
+            "impact_level": "high"
+          },
+          "assigned_tier": "medium",
+          "status": "succeeded",
+          "result": 200,
+          "confidence": 1.0,
+          "selected_model_tier": "medium",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-2",
+              "tier": "medium",
+              "model": "qwen3:14b-q4_K_M",
+              "output_text": "200",
+              "confidence": 1.0,
+              "status": "succeeded",
+              "latency_s": 16.1823650309816,
+              "prompt_tokens": 454,
+              "completion_tokens": 17,
+              "total_tokens": 471,
+              "model_load_s": 9.904589757,
+              "server_total_s": 16.181067943,
+              "error": null,
+              "result_value": 200
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 454,
+              "known_sum": 454,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 17,
+              "known_sum": 17,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 471,
+              "known_sum": 471,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 16.1823650309816,
+              "known_sum": 16.1823650309816,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "server_total_s": {
+              "total": 16.181067943,
+              "known_sum": 16.181067943,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        },
+        "supervision": {
+          "review_status": "completed",
+          "verdict": "fail",
+          "passed": false,
+          "confidence": 0.0,
+          "reason": "The correct revenue from selling 45 cakes at $6 each is 45 * 6 = $270. Subtracting the cost of supplies ($70) gives a net profit of $270 - $70 = $200. While the candidate result is numerically correct, the task requires the calculation to be derived from the inputs, and the evidence shows the candidate's result is correct only because it matches the arithmetic, not because it was computed from the provided inputs. However, the issue is not in the arithmetic but in the lack of explicit derivation from inputs. Since the task specifies to calculate based on given inputs and the candidate does not show the step-by-step reasoning or input usage, and the inputs are empty, the candidate's answer is not supported by the provided evidence. Thus, the failure is due to missing derivation from inputs, not an arithmetic error.",
+          "checks": {
+            "execution_succeeded": true,
+            "output_type_matches": true,
+            "confidence_valid": true,
+            "declared_dependencies_available": true
+          },
+          "issues": [
+            "The task requires calculation from inputs, but the inputs are empty, making it impossible to verify the derivation process. The candidate's result is correct numerically, but the absence of input usage or derivation undermines the validity of the response in the context of the task."
+          ],
+          "reviewer_model": "qwen3:4b-instruct",
+          "review_latency_s": 4.936106133041903,
+          "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-2-supervision",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-2-supervision-reviewer",
+              "tier": "reviewer",
+              "model": "qwen3:4b-instruct",
+              "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.0,\n  \"reason\": \"The correct revenue from selling 45 cakes at $6 each is 45 * 6 = $270. Subtracting the cost of supplies ($70) gives a net profit of $270 - $70 = $200. While the candidate result is numerically correct, the task requires the calculation to be derived from the inputs, and the evidence shows the candidate's result is correct only because it matches the arithmetic, not because it was computed from the provided inputs. However, the issue is not in the arithmetic but in the lack of explicit derivation from inputs. Since the task specifies to calculate based on given inputs and the candidate does not show the step-by-step reasoning or input usage, and the inputs are empty, the candidate's answer is not supported by the provided evidence. Thus, the failure is due to missing derivation from inputs, not an arithmetic error.\",\n  \"issues\": [\n    \"The task requires calculation from inputs, but the inputs are empty, making it impossible to verify the derivation process. The candidate's result is correct numerically, but the absence of input usage or derivation undermines the validity of the response in the context of the task.\"\n  ]\n}",
+              "confidence": 0.0,
+              "status": "succeeded",
+              "latency_s": 4.936106133041903,
+              "prompt_tokens": 789,
+              "completion_tokens": 268,
+              "total_tokens": 1057,
+              "model_load_s": 1.922711868,
+              "server_total_s": 4.934597585,
+              "error": null,
+              "result_value": {
+                "verdict": "fail",
+                "confidence": 0.0,
+                "reason": "The correct revenue from selling 45 cakes at $6 each is 45 * 6 = $270. Subtracting the cost of supplies ($70) gives a net profit of $270 - $70 = $200. While the candidate result is numerically correct, the task requires the calculation to be derived from the inputs, and the evidence shows the candidate's result is correct only because it matches the arithmetic, not because it was computed from the provided inputs. However, the issue is not in the arithmetic but in the lack of explicit derivation from inputs. Since the task specifies to calculate based on given inputs and the candidate does not show the step-by-step reasoning or input usage, and the inputs are empty, the candidate's answer is not supported by the provided evidence. Thus, the failure is due to missing derivation from inputs, not an arithmetic error.",
+                "issues": [
+                  "The task requires calculation from inputs, but the inputs are empty, making it impossible to verify the derivation process. The candidate's result is correct numerically, but the absence of input usage or derivation undermines the validity of the response in the context of the task."
+                ]
+              }
+            }
+          ]
+        },
+        "decision": "ESCALATE",
+        "decision_reason": "supervisor_rejected_candidate"
+      },
+      {
+        "purpose": "execution",
+        "tier": "large",
+        "outcome": {
+          "node_id": "s1",
+          "subtask": {
+            "id": "s1",
+            "description": "Calculate the total revenue from selling cakes at the bake sale (45 cakes * $6 per cake). Subtract the cost of supplies ($70) to find the net profit for the bake sale.",
+            "task_type": "arithmetic",
+            "output_name": "bake_sale_profit",
+            "output_type": "number",
+            "depends_on": [],
+            "complexity": 2,
+            "inputs": [],
+            "is_terminal": false,
+            "reach": 0.6667,
+            "is_bottleneck": false,
+            "dependency_impact": 0.4667,
+            "impact_level": "high"
+          },
+          "assigned_tier": "large",
+          "status": "succeeded",
+          "result": 200,
+          "confidence": 1.0,
+          "selected_model_tier": "large",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-3",
+              "tier": "large",
+              "model": "qwen3:32b-q4_K_M",
+              "output_text": "200",
+              "confidence": 1.0,
+              "status": "succeeded",
+              "latency_s": 35.281229755142704,
+              "prompt_tokens": 428,
+              "completion_tokens": 17,
+              "total_tokens": 445,
+              "model_load_s": 19.368427561,
+              "server_total_s": 35.279682924,
+              "error": null,
+              "result_value": 200
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 428,
+              "known_sum": 428,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 17,
+              "known_sum": 17,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 445,
+              "known_sum": 445,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 35.281229755142704,
+              "known_sum": 35.281229755142704,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "server_total_s": {
+              "total": 35.279682924,
+              "known_sum": 35.279682924,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        },
+        "supervision": {
+          "review_status": "completed",
+          "verdict": "fail",
+          "passed": false,
+          "confidence": 0.0,
+          "reason": "The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. The candidate's result of 200 is correct, but the task requires the net profit, and the candidate's answer matches the expected outcome. However, the candidate's confidence of 1.0 is not justified by the evidence, as the arithmetic is not shown. The output is correct, but the reasoning is missing. Since the task is arithmetic and the result is correct, the verdict should be 'pass'. This indicates a contradiction in the evaluation. Therefore, the correct verdict is 'pass'.",
+          "checks": {
+            "execution_succeeded": true,
+            "output_type_matches": true,
+            "confidence_valid": true,
+            "declared_dependencies_available": true
+          },
+          "issues": [],
+          "reviewer_model": "qwen3:4b-instruct",
+          "review_latency_s": 4.1708583978470415,
+          "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-3-supervision",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s1-3-supervision-reviewer",
+              "tier": "reviewer",
+              "model": "qwen3:4b-instruct",
+              "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.0,\n  \"reason\": \"The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. The candidate's result of 200 is correct, but the task requires the net profit, and the candidate's answer matches the expected outcome. However, the candidate's confidence of 1.0 is not justified by the evidence, as the arithmetic is not shown. The output is correct, but the reasoning is missing. Since the task is arithmetic and the result is correct, the verdict should be 'pass'. This indicates a contradiction in the evaluation. Therefore, the correct verdict is 'pass'.\",\n  \"issues\": []\n}",
+              "confidence": 0.0,
+              "status": "succeeded",
+              "latency_s": 4.1708583978470415,
+              "prompt_tokens": 789,
+              "completion_tokens": 170,
+              "total_tokens": 959,
+              "model_load_s": 2.166394568,
+              "server_total_s": 4.169279224,
+              "error": null,
+              "result_value": {
+                "verdict": "fail",
+                "confidence": 0.0,
+                "reason": "The calculated revenue from 45 cakes at $6 each is $270. Subtracting the $70 cost of supplies results in a net profit of $200. The candidate's result of 200 is correct, but the task requires the net profit, and the candidate's answer matches the expected outcome. However, the candidate's confidence of 1.0 is not justified by the evidence, as the arithmetic is not shown. The output is correct, but the reasoning is missing. Since the task is arithmetic and the result is correct, the verdict should be 'pass'. This indicates a contradiction in the evaluation. Therefore, the correct verdict is 'pass'.",
+                "issues": []
+              }
+            }
+          ]
+        },
+        "decision": "ESCALATE",
+        "decision_reason": "supervisor_rejected_candidate"
+      }
+    ],
+    "decisions": [
+      {
+        "action": "ESCALATE",
+        "from_tier": "small",
+        "to_tier": "medium",
+        "reason": "supervisor_rejected_candidate",
+        "candidate_confidence": 0.95,
+        "supervisor_confidence": 0.1,
+        "supervisor_verdict": "fail"
+      },
+      {
+        "action": "ESCALATE",
+        "from_tier": "medium",
+        "to_tier": "large",
+        "reason": "supervisor_rejected_candidate",
+        "candidate_confidence": 1.0,
+        "supervisor_confidence": 0.0,
+        "supervisor_verdict": "fail"
+      }
+    ],
+    "termination_reason": "supervisor_rejected_candidate_no_escalation_remaining",
+    "budget_exhaustion_reason": null,
+    "same_tier_retries": [],
+    "policy": {
+      "impact": "high",
+      "max_escalations": 2,
+      "max_tier": "large",
+      "max_attempts": 6,
+      "max_model_calls": 12,
+      "max_wall_clock_s": 900.0,
+      "max_same_tier_retries": 1,
+      "review_every_success": true,
+      "cross_check": false,
+      "structural_priority": false,
+      "tier_ceiling_adjusted": false,
+      "source": "default"
+    },
+    "accepted_with_low_confidence": false,
+    "needs_review": true
+  },
+  "log_id": "7080260cc1244f49afec623518b80921",
+  "saved_to": "executor/execution_outputs/workflows/a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2/subtasks/s1.json"
+}

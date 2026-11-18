@@ -1,0 +1,17 @@
+{
+  "run_id": "a-conference-has-240-attendees-35-are-students-and-18-of-all-attendees-dcf9304c",
+  "query": "A conference has 240 attendees. 35% are students, and 18% of all attendees are from outside the country. How many attendees are students, and how many are international?",
+  "status": "succeeded",
+  "terminal_id": "s3",
+  "final_answer": false,
+  "needs_review": true,
+  "stopped_at": null,
+  "error": null,
+  "subtask_outputs": {
+    "s1": 84,
+    "s2": 43.2,
+    "s3": false
+  },
+  "log_id": "e8e4fb39a0d14dd186389f7c4c54d1eb",
+  "saved_to": "executor/execution_outputs/workflows/a-conference-has-240-attendees-35-are-students-and-18-of-all-attendees-dcf9304c/final_answer.json"
+}

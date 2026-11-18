@@ -151,6 +151,18 @@ def _normalize_reviewer_payload(payload: dict[str, Any]) -> dict[str, Any]:
     status = payload.get("review_status", "completed")
     if status not in VALID_REVIEW_STATUSES:
         raise ValueError(f"Unsupported review_status: {status!r}.")
+        
+    allowed_verdicts = {
+        "completed": {"pass", "fail", "uncertain"},
+        "error": {"uncertain"},
+        "skipped": {None},
+        "not_configured": {None},
+    }
+    
+    if verdict not in allowed_verdicts[status]:
+        raise ValueError(
+            f"Inconsistent review_status/verdict: {status!r}/{verdict!r}."
+        )
 
     issues = payload.get("issues", [])
     if not isinstance(issues, list):
@@ -181,7 +193,9 @@ class Supervisor:
         enabled: bool = SUPERVISOR_ENABLED,
     ) -> None:
         self.enabled = enabled
-        self.reviewer = reviewer if reviewer is not None else OllamaReviewer()
+        self.reviewer = reviewer
+        if self.enabled and self.reviewer is None:
+            self.reviewer = OllamaReviewer()
 
     def review(
         self,

@@ -1,0 +1,18 @@
+{
+  "run_id": "kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873",
+  "query": "Kyle is 5 years older than Julian. Julian is 20 years younger than Frederick. Frederick is 2 times older than Tyson. If Tyson is 20, how old is Kyle?",
+  "status": "succeeded",
+  "terminal_id": "s4",
+  "final_answer": 25,
+  "needs_review": true,
+  "stopped_at": null,
+  "error": null,
+  "subtask_outputs": {
+    "s1": 40,
+    "s2": 20,
+    "s3": 25,
+    "s4": 25
+  },
+  "log_id": "f22cde2c73ff4c019eaf833a1b70a982",
+  "saved_to": "executor/execution_outputs/workflows/kyle-is-5-years-older-than-julian-julian-is-20-years-younger-than-fred-f6e84873/final_answer.json"
+}

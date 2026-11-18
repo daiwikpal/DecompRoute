@@ -1,0 +1,697 @@
+{
+  "node_id": "s2",
+  "subtask": {
+    "id": "s2",
+    "description": "Calculate the total revenue from washing cars at the car wash (32 cars * $10 per car). Subtract the cost of supplies ($80) to find the net profit for the car wash.",
+    "task_type": "arithmetic",
+    "output_name": "car_wash_profit",
+    "output_type": "number",
+    "depends_on": [],
+    "complexity": 2,
+    "inputs": [],
+    "is_terminal": false,
+    "reach": 0.6667,
+    "is_bottleneck": false,
+    "dependency_impact": 0.4667,
+    "impact_level": "high"
+  },
+  "assigned_tier": "small",
+  "status": "succeeded",
+  "result": 240,
+  "confidence": 0.95,
+  "selected_model_tier": "large",
+  "executions": [
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "240",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 4.835561223793775,
+      "prompt_tokens": 423,
+      "completion_tokens": 18,
+      "total_tokens": 441,
+      "model_load_s": 2.173879764,
+      "server_total_s": 4.833910838,
+      "error": null,
+      "result_value": 240
+    },
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies to calculate net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were properly interpreted. However, the task description mentions a bake sale, not a car wash, and the inputs do not support the car wash scenario. The evidence shows a mismatch between the task and the context, making the candidate's answer ungrounded in the actual task. Thus, the candidate fails to correctly interpret the task despite the correct arithmetic.\", \"issues\": [\"task context mismatch: the task describes a car wash, but the scenario is about a bake sale\", \"no input data provided to support the car wash revenue calculation\"]}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 4.350101850926876,
+      "prompt_tokens": 791,
+      "completion_tokens": 208,
+      "total_tokens": 999,
+      "model_load_s": 2.044108519,
+      "server_total_s": 4.348568969,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies to calculate net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were properly interpreted. However, the task description mentions a bake sale, not a car wash, and the inputs do not support the car wash scenario. The evidence shows a mismatch between the task and the context, making the candidate's answer ungrounded in the actual task. Thus, the candidate fails to correctly interpret the task despite the correct arithmetic.",
+        "issues": [
+          "task context mismatch: the task describes a car wash, but the scenario is about a bake sale",
+          "no input data provided to support the car wash revenue calculation"
+        ]
+      }
+    },
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-2",
+      "tier": "medium",
+      "model": "qwen3:14b-q4_K_M",
+      "output_text": "240",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 15.287637271219864,
+      "prompt_tokens": 431,
+      "completion_tokens": 18,
+      "total_tokens": 449,
+      "model_load_s": 9.502845992,
+      "server_total_s": 15.286485867,
+      "error": null,
+      "result_value": 240
+    },
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-2-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies to calculate net profit from car wash, and the candidate's result is 240, which is the net profit. However, the task description and inputs do not mention any revenue from a bake sale or fundraising events, and the candidate's answer is not supported by the context provided. The task is about car wash revenue, not bake sale events. Thus, the candidate's answer is irrelevant to the actual task.\",\n  \"issues\": [\n    \"The task is about car wash revenue and profit, but the candidate's answer is derived from a bake sale context that is not present in the inputs or task description.\",\n    \"The task does not mention any bake sale or fundraising events, making the candidate's answer based on irrelevant information.\"\n  ]\n}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 5.103918312117457,
+      "prompt_tokens": 791,
+      "completion_tokens": 227,
+      "total_tokens": 1018,
+      "model_load_s": 2.409605035,
+      "server_total_s": 5.102181984,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies to calculate net profit from car wash, and the candidate's result is 240, which is the net profit. However, the task description and inputs do not mention any revenue from a bake sale or fundraising events, and the candidate's answer is not supported by the context provided. The task is about car wash revenue, not bake sale events. Thus, the candidate's answer is irrelevant to the actual task.",
+        "issues": [
+          "The task is about car wash revenue and profit, but the candidate's answer is derived from a bake sale context that is not present in the inputs or task description.",
+          "The task does not mention any bake sale or fundraising events, making the candidate's answer based on irrelevant information."
+        ]
+      }
+    },
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-3",
+      "tier": "large",
+      "model": "qwen3:32b-q4_K_M",
+      "output_text": "240",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 35.82750190910883,
+      "prompt_tokens": 435,
+      "completion_tokens": 18,
+      "total_tokens": 453,
+      "model_load_s": 19.692950419,
+      "server_total_s": 35.826264986,
+      "error": null,
+      "result_value": 240
+    },
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-3-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies calculating net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were as stated. However, the task description refers to a 'bake sale' and mentions 'washing cars' in a separate context, implying a mismatch between the task and the inputs. The evidence does not support the task as described, and the inputs are missing, making the calculation ungrounded. Thus, the candidate answer is not supported by the provided context.\", \"issues\": [\"task description does not align with inputs\", \"inputs are missing\", \"no evidence to validate the scenario\"]}",
+      "confidence": 0.1,
+      "status": "succeeded",
+      "latency_s": 4.175175077049062,
+      "prompt_tokens": 791,
+      "completion_tokens": 200,
+      "total_tokens": 991,
+      "model_load_s": 1.954236708,
+      "server_total_s": 4.173643951,
+      "error": null,
+      "result_value": {
+        "verdict": "fail",
+        "confidence": 0.1,
+        "reason": "The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies calculating net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were as stated. However, the task description refers to a 'bake sale' and mentions 'washing cars' in a separate context, implying a mismatch between the task and the inputs. The evidence does not support the task as described, and the inputs are missing, making the calculation ungrounded. Thus, the candidate answer is not supported by the provided context.",
+        "issues": [
+          "task description does not align with inputs",
+          "inputs are missing",
+          "no evidence to validate the scenario"
+        ]
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 6,
+    "prompt_tokens": {
+      "total": 3662,
+      "known_sum": 3662,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 689,
+      "known_sum": 689,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 4351,
+      "known_sum": 4351,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 69.57989564421587,
+      "known_sum": 69.57989564421587,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 69.571056595,
+      "known_sum": 69.571056595,
+      "calls_with_data": 6,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "executor_wall_clock_s": 69.58765563811176
+  },
+  "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2",
+  "final_attempt_tier": "large",
+  "accepted": false,
+  "acceptance_reason": "supervisor_rejected_candidate",
+  "needs_review": true,
+  "review_reasons": [
+    "supervisor_rejected_candidate"
+  ],
+  "supervision": {
+    "review_status": "completed",
+    "verdict": "fail",
+    "passed": false,
+    "confidence": 0.1,
+    "reason": "The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies calculating net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were as stated. However, the task description refers to a 'bake sale' and mentions 'washing cars' in a separate context, implying a mismatch between the task and the inputs. The evidence does not support the task as described, and the inputs are missing, making the calculation ungrounded. Thus, the candidate answer is not supported by the provided context.",
+    "checks": {
+      "execution_succeeded": true,
+      "output_type_matches": true,
+      "confidence_valid": true,
+      "declared_dependencies_available": true
+    },
+    "issues": [
+      "task description does not align with inputs",
+      "inputs are missing",
+      "no evidence to validate the scenario"
+    ],
+    "reviewer_model": "qwen3:4b-instruct",
+    "review_latency_s": 4.175175077049062,
+    "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-3-supervision",
+    "executions": [
+      {
+        "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-3-supervision-reviewer",
+        "tier": "reviewer",
+        "model": "qwen3:4b-instruct",
+        "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies calculating net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were as stated. However, the task description refers to a 'bake sale' and mentions 'washing cars' in a separate context, implying a mismatch between the task and the inputs. The evidence does not support the task as described, and the inputs are missing, making the calculation ungrounded. Thus, the candidate answer is not supported by the provided context.\", \"issues\": [\"task description does not align with inputs\", \"inputs are missing\", \"no evidence to validate the scenario\"]}",
+        "confidence": 0.1,
+        "status": "succeeded",
+        "latency_s": 4.175175077049062,
+        "prompt_tokens": 791,
+        "completion_tokens": 200,
+        "total_tokens": 991,
+        "model_load_s": 1.954236708,
+        "server_total_s": 4.173643951,
+        "error": null,
+        "result_value": {
+          "verdict": "fail",
+          "confidence": 0.1,
+          "reason": "The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies calculating net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were as stated. However, the task description refers to a 'bake sale' and mentions 'washing cars' in a separate context, implying a mismatch between the task and the inputs. The evidence does not support the task as described, and the inputs are missing, making the calculation ungrounded. Thus, the candidate answer is not supported by the provided context.",
+          "issues": [
+            "task description does not align with inputs",
+            "inputs are missing",
+            "no evidence to validate the scenario"
+          ]
+        }
+      }
+    ]
+  },
+  "candidate_confidence": 0.95,
+  "supervisor_confidence": 0.1,
+  "supervisor_verdict": "fail",
+  "effective_confidence": 0.95,
+  "effective_confidence_source": "candidate_self_reported",
+  "cross_check": {
+    "performed": false,
+    "trigger_confidence_source": null,
+    "agreement": null,
+    "resolution": "not_requested",
+    "follow_up_performed": false
+  },
+  "escalation": {
+    "attempt_count": 3,
+    "escalation_count": 2,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "purpose": "execution",
+        "tier": "small",
+        "outcome": {
+          "node_id": "s2",
+          "subtask": {
+            "id": "s2",
+            "description": "Calculate the total revenue from washing cars at the car wash (32 cars * $10 per car). Subtract the cost of supplies ($80) to find the net profit for the car wash.",
+            "task_type": "arithmetic",
+            "output_name": "car_wash_profit",
+            "output_type": "number",
+            "depends_on": [],
+            "complexity": 2,
+            "inputs": [],
+            "is_terminal": false,
+            "reach": 0.6667,
+            "is_bottleneck": false,
+            "dependency_impact": 0.4667,
+            "impact_level": "high"
+          },
+          "assigned_tier": "small",
+          "status": "succeeded",
+          "result": 240,
+          "confidence": 0.95,
+          "selected_model_tier": "small",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-1",
+              "tier": "small",
+              "model": "qwen3:4b-q4_K_M",
+              "output_text": "240",
+              "confidence": 0.95,
+              "status": "succeeded",
+              "latency_s": 4.835561223793775,
+              "prompt_tokens": 423,
+              "completion_tokens": 18,
+              "total_tokens": 441,
+              "model_load_s": 2.173879764,
+              "server_total_s": 4.833910838,
+              "error": null,
+              "result_value": 240
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 423,
+              "known_sum": 423,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 18,
+              "known_sum": 18,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 441,
+              "known_sum": 441,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 4.835561223793775,
+              "known_sum": 4.835561223793775,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "server_total_s": {
+              "total": 4.833910838,
+              "known_sum": 4.833910838,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        },
+        "supervision": {
+          "review_status": "completed",
+          "verdict": "fail",
+          "passed": false,
+          "confidence": 0.1,
+          "reason": "The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies to calculate net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were properly interpreted. However, the task description mentions a bake sale, not a car wash, and the inputs do not support the car wash scenario. The evidence shows a mismatch between the task and the context, making the candidate's answer ungrounded in the actual task. Thus, the candidate fails to correctly interpret the task despite the correct arithmetic.",
+          "checks": {
+            "execution_succeeded": true,
+            "output_type_matches": true,
+            "confidence_valid": true,
+            "declared_dependencies_available": true
+          },
+          "issues": [
+            "task context mismatch: the task describes a car wash, but the scenario is about a bake sale",
+            "no input data provided to support the car wash revenue calculation"
+          ],
+          "reviewer_model": "qwen3:4b-instruct",
+          "review_latency_s": 4.350101850926876,
+          "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-1-supervision",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-1-supervision-reviewer",
+              "tier": "reviewer",
+              "model": "qwen3:4b-instruct",
+              "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies to calculate net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were properly interpreted. However, the task description mentions a bake sale, not a car wash, and the inputs do not support the car wash scenario. The evidence shows a mismatch between the task and the context, making the candidate's answer ungrounded in the actual task. Thus, the candidate fails to correctly interpret the task despite the correct arithmetic.\", \"issues\": [\"task context mismatch: the task describes a car wash, but the scenario is about a bake sale\", \"no input data provided to support the car wash revenue calculation\"]}",
+              "confidence": 0.1,
+              "status": "succeeded",
+              "latency_s": 4.350101850926876,
+              "prompt_tokens": 791,
+              "completion_tokens": 208,
+              "total_tokens": 999,
+              "model_load_s": 2.044108519,
+              "server_total_s": 4.348568969,
+              "error": null,
+              "result_value": {
+                "verdict": "fail",
+                "confidence": 0.1,
+                "reason": "The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies to calculate net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were properly interpreted. However, the task description mentions a bake sale, not a car wash, and the inputs do not support the car wash scenario. The evidence shows a mismatch between the task and the context, making the candidate's answer ungrounded in the actual task. Thus, the candidate fails to correctly interpret the task despite the correct arithmetic.",
+                "issues": [
+                  "task context mismatch: the task describes a car wash, but the scenario is about a bake sale",
+                  "no input data provided to support the car wash revenue calculation"
+                ]
+              }
+            }
+          ]
+        },
+        "decision": "ESCALATE",
+        "decision_reason": "supervisor_rejected_candidate"
+      },
+      {
+        "purpose": "execution",
+        "tier": "medium",
+        "outcome": {
+          "node_id": "s2",
+          "subtask": {
+            "id": "s2",
+            "description": "Calculate the total revenue from washing cars at the car wash (32 cars * $10 per car). Subtract the cost of supplies ($80) to find the net profit for the car wash.",
+            "task_type": "arithmetic",
+            "output_name": "car_wash_profit",
+            "output_type": "number",
+            "depends_on": [],
+            "complexity": 2,
+            "inputs": [],
+            "is_terminal": false,
+            "reach": 0.6667,
+            "is_bottleneck": false,
+            "dependency_impact": 0.4667,
+            "impact_level": "high"
+          },
+          "assigned_tier": "medium",
+          "status": "succeeded",
+          "result": 240,
+          "confidence": 0.99,
+          "selected_model_tier": "medium",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-2",
+              "tier": "medium",
+              "model": "qwen3:14b-q4_K_M",
+              "output_text": "240",
+              "confidence": 0.99,
+              "status": "succeeded",
+              "latency_s": 15.287637271219864,
+              "prompt_tokens": 431,
+              "completion_tokens": 18,
+              "total_tokens": 449,
+              "model_load_s": 9.502845992,
+              "server_total_s": 15.286485867,
+              "error": null,
+              "result_value": 240
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 431,
+              "known_sum": 431,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 18,
+              "known_sum": 18,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 449,
+              "known_sum": 449,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 15.287637271219864,
+              "known_sum": 15.287637271219864,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "server_total_s": {
+              "total": 15.286485867,
+              "known_sum": 15.286485867,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        },
+        "supervision": {
+          "review_status": "completed",
+          "verdict": "fail",
+          "passed": false,
+          "confidence": 0.1,
+          "reason": "The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies to calculate net profit from car wash, and the candidate's result is 240, which is the net profit. However, the task description and inputs do not mention any revenue from a bake sale or fundraising events, and the candidate's answer is not supported by the context provided. The task is about car wash revenue, not bake sale events. Thus, the candidate's answer is irrelevant to the actual task.",
+          "checks": {
+            "execution_succeeded": true,
+            "output_type_matches": true,
+            "confidence_valid": true,
+            "declared_dependencies_available": true
+          },
+          "issues": [
+            "The task is about car wash revenue and profit, but the candidate's answer is derived from a bake sale context that is not present in the inputs or task description.",
+            "The task does not mention any bake sale or fundraising events, making the candidate's answer based on irrelevant information."
+          ],
+          "reviewer_model": "qwen3:4b-instruct",
+          "review_latency_s": 5.103918312117457,
+          "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-2-supervision",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-2-supervision-reviewer",
+              "tier": "reviewer",
+              "model": "qwen3:4b-instruct",
+              "output_text": "{\n  \"verdict\": \"fail\",\n  \"confidence\": 0.1,\n  \"reason\": \"The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies to calculate net profit from car wash, and the candidate's result is 240, which is the net profit. However, the task description and inputs do not mention any revenue from a bake sale or fundraising events, and the candidate's answer is not supported by the context provided. The task is about car wash revenue, not bake sale events. Thus, the candidate's answer is irrelevant to the actual task.\",\n  \"issues\": [\n    \"The task is about car wash revenue and profit, but the candidate's answer is derived from a bake sale context that is not present in the inputs or task description.\",\n    \"The task does not mention any bake sale or fundraising events, making the candidate's answer based on irrelevant information.\"\n  ]\n}",
+              "confidence": 0.1,
+              "status": "succeeded",
+              "latency_s": 5.103918312117457,
+              "prompt_tokens": 791,
+              "completion_tokens": 227,
+              "total_tokens": 1018,
+              "model_load_s": 2.409605035,
+              "server_total_s": 5.102181984,
+              "error": null,
+              "result_value": {
+                "verdict": "fail",
+                "confidence": 0.1,
+                "reason": "The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies to calculate net profit from car wash, and the candidate's result is 240, which is the net profit. However, the task description and inputs do not mention any revenue from a bake sale or fundraising events, and the candidate's answer is not supported by the context provided. The task is about car wash revenue, not bake sale events. Thus, the candidate's answer is irrelevant to the actual task.",
+                "issues": [
+                  "The task is about car wash revenue and profit, but the candidate's answer is derived from a bake sale context that is not present in the inputs or task description.",
+                  "The task does not mention any bake sale or fundraising events, making the candidate's answer based on irrelevant information."
+                ]
+              }
+            }
+          ]
+        },
+        "decision": "ESCALATE",
+        "decision_reason": "supervisor_rejected_candidate"
+      },
+      {
+        "purpose": "execution",
+        "tier": "large",
+        "outcome": {
+          "node_id": "s2",
+          "subtask": {
+            "id": "s2",
+            "description": "Calculate the total revenue from washing cars at the car wash (32 cars * $10 per car). Subtract the cost of supplies ($80) to find the net profit for the car wash.",
+            "task_type": "arithmetic",
+            "output_name": "car_wash_profit",
+            "output_type": "number",
+            "depends_on": [],
+            "complexity": 2,
+            "inputs": [],
+            "is_terminal": false,
+            "reach": 0.6667,
+            "is_bottleneck": false,
+            "dependency_impact": 0.4667,
+            "impact_level": "high"
+          },
+          "assigned_tier": "large",
+          "status": "succeeded",
+          "result": 240,
+          "confidence": 0.95,
+          "selected_model_tier": "large",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-3",
+              "tier": "large",
+              "model": "qwen3:32b-q4_K_M",
+              "output_text": "240",
+              "confidence": 0.95,
+              "status": "succeeded",
+              "latency_s": 35.82750190910883,
+              "prompt_tokens": 435,
+              "completion_tokens": 18,
+              "total_tokens": 453,
+              "model_load_s": 19.692950419,
+              "server_total_s": 35.826264986,
+              "error": null,
+              "result_value": 240
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 435,
+              "known_sum": 435,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 18,
+              "known_sum": 18,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 453,
+              "known_sum": 453,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 35.82750190910883,
+              "known_sum": 35.82750190910883,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "server_total_s": {
+              "total": 35.826264986,
+              "known_sum": 35.826264986,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        },
+        "supervision": {
+          "review_status": "completed",
+          "verdict": "fail",
+          "passed": false,
+          "confidence": 0.1,
+          "reason": "The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies calculating net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were as stated. However, the task description refers to a 'bake sale' and mentions 'washing cars' in a separate context, implying a mismatch between the task and the inputs. The evidence does not support the task as described, and the inputs are missing, making the calculation ungrounded. Thus, the candidate answer is not supported by the provided context.",
+          "checks": {
+            "execution_succeeded": true,
+            "output_type_matches": true,
+            "confidence_valid": true,
+            "declared_dependencies_available": true
+          },
+          "issues": [
+            "task description does not align with inputs",
+            "inputs are missing",
+            "no evidence to validate the scenario"
+          ],
+          "reviewer_model": "qwen3:4b-instruct",
+          "review_latency_s": 4.175175077049062,
+          "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-3-supervision",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s2-3-supervision-reviewer",
+              "tier": "reviewer",
+              "model": "qwen3:4b-instruct",
+              "output_text": "{\"verdict\": \"fail\", \"confidence\": 0.1, \"reason\": \"The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies calculating net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were as stated. However, the task description refers to a 'bake sale' and mentions 'washing cars' in a separate context, implying a mismatch between the task and the inputs. The evidence does not support the task as described, and the inputs are missing, making the calculation ungrounded. Thus, the candidate answer is not supported by the provided context.\", \"issues\": [\"task description does not align with inputs\", \"inputs are missing\", \"no evidence to validate the scenario\"]}",
+              "confidence": 0.1,
+              "status": "succeeded",
+              "latency_s": 4.175175077049062,
+              "prompt_tokens": 791,
+              "completion_tokens": 200,
+              "total_tokens": 991,
+              "model_load_s": 1.954236708,
+              "server_total_s": 4.173643951,
+              "error": null,
+              "result_value": {
+                "verdict": "fail",
+                "confidence": 0.1,
+                "reason": "The candidate result of 240 does not match the correct calculation: 32 cars * $10 = $320; $320 - $80 = $240. While the arithmetic is correct, the task specifies calculating net profit from car wash revenue minus supplies, and the candidate's result is 240, which is correct only if the inputs were as stated. However, the task description refers to a 'bake sale' and mentions 'washing cars' in a separate context, implying a mismatch between the task and the inputs. The evidence does not support the task as described, and the inputs are missing, making the calculation ungrounded. Thus, the candidate answer is not supported by the provided context.",
+                "issues": [
+                  "task description does not align with inputs",
+                  "inputs are missing",
+                  "no evidence to validate the scenario"
+                ]
+              }
+            }
+          ]
+        },
+        "decision": "ESCALATE",
+        "decision_reason": "supervisor_rejected_candidate"
+      }
+    ],
+    "decisions": [
+      {
+        "action": "ESCALATE",
+        "from_tier": "small",
+        "to_tier": "medium",
+        "reason": "supervisor_rejected_candidate",
+        "candidate_confidence": 0.95,
+        "supervisor_confidence": 0.1,
+        "supervisor_verdict": "fail"
+      },
+      {
+        "action": "ESCALATE",
+        "from_tier": "medium",
+        "to_tier": "large",
+        "reason": "supervisor_rejected_candidate",
+        "candidate_confidence": 0.99,
+        "supervisor_confidence": 0.1,
+        "supervisor_verdict": "fail"
+      }
+    ],
+    "termination_reason": "supervisor_rejected_candidate_no_escalation_remaining",
+    "budget_exhaustion_reason": null,
+    "same_tier_retries": [],
+    "policy": {
+      "impact": "high",
+      "max_escalations": 2,
+      "max_tier": "large",
+      "max_attempts": 6,
+      "max_model_calls": 12,
+      "max_wall_clock_s": 900.0,
+      "max_same_tier_retries": 1,
+      "review_every_success": true,
+      "cross_check": false,
+      "structural_priority": false,
+      "tier_ceiling_adjusted": false,
+      "source": "default"
+    },
+    "accepted_with_low_confidence": false,
+    "needs_review": true
+  },
+  "log_id": "3abfd4854a5f4e47a6da159ebbced51f",
+  "saved_to": "executor/execution_outputs/workflows/a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2/subtasks/s2.json"
+}

@@ -12,6 +12,7 @@ from combiner.tools.classification_tools import validate_classification_output
 from combiner.tools.math_tools import verify_math_output
 from combiner.tools.qa_tools import assess_qa_evidence
 from combiner.tools.code_tools import run_code_tests as execute_code_tests
+from combiner.synthesis import CombinerSynthesisError
 
 mcp = MCPServer("DecompRoute Combiner")
 
@@ -20,22 +21,54 @@ def _combine_normalized_payload(
     user_question: str,
     subtask_outputs: list[dict[str, Any]],
     workflow_metadata: dict[str, Any] | None = None,
+    *,
+    output_type: str | None = None,
+    result_schema: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    outputs = [SubtaskOutput.model_validate(item) for item in subtask_outputs]
+    outputs = [
+        SubtaskOutput.model_validate(item)
+        for item in subtask_outputs
+    ]
+
     try:
         result = combine_outputs(
             question=user_question,
             outputs=outputs,
             workflow_metadata=workflow_metadata,
+            output_type=output_type,
+            result_schema=result_schema,
         )
+
     except NoUsableSubtaskOutputsError as exc:
         return {
             "status": "rejected",
             "error_code": "no_usable_subtask_outputs",
             "error": str(exc),
             "unexecuted_task_ids": exc.unexecuted_task_ids,
+            "executions": [],
         }
-    return result.model_dump(mode="json")
+
+    except CombinerSynthesisError as exc:
+        return {
+            "status": "failed",
+            "error_code": "synthesis_failed",
+            "error": str(exc),
+            "executions": exc.executions,
+        }
+
+    payload = result.model_dump(mode="json")
+
+    # Structural validation errors must not appear as success.
+    if result.validation_errors:
+        payload.update({
+            "status": "failed",
+            "error_code": "output_validation_failed",
+            "error": "; ".join(result.validation_errors),
+        })
+    else:
+        payload["status"] = "succeeded"
+
+    return payload
 
 
 @mcp.tool()
@@ -43,14 +76,22 @@ def combine_subtask_outputs(
     user_question: str,
     subtask_outputs: list[dict[str, Any]],
     workflow_metadata: dict[str, Any] | None = None,
+    output_type: str | None = None,
+    result_schema: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Synthesize normalized subtask outputs into one answer and confidence."""
+    """Synthesize supplied results, optionally as a typed child-node value.
+
+    When output_type is supplied, user_question must contain the
+    child node's instruction. The original workflow query may be
+    supplied separately in workflow_metadata as context.
+    """
     return _combine_normalized_payload(
         user_question=user_question,
         subtask_outputs=subtask_outputs,
         workflow_metadata=workflow_metadata,
+        output_type=output_type,
+        result_schema=result_schema,
     )
-
 
 @mcp.tool()
 def combine_executor_workflow(

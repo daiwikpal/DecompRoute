@@ -208,6 +208,9 @@ def combine_outputs(
     question: str,
     outputs: list[SubtaskOutput],
     workflow_metadata: dict[str, Any] | None = None,
+    *,
+    output_type: str | None = None,
+    result_schema: dict[str, Any] | None = None,
 ) -> CombinedOutput:
     """Combine available outputs and report the full completion state.
 
@@ -217,6 +220,23 @@ def combine_outputs(
 
     if not isinstance(question, str) or not question.strip():
         raise ValueError("The original question cannot be empty.")
+        
+    supported_output_types = {
+        "number",
+        "text",
+        "list",
+        "boolean",
+        "code",
+        "label",
+    }
+
+    if (
+        output_type is not None
+        and output_type not in supported_output_types
+    ):
+        raise ValueError(
+            f"Unsupported Combiner output_type: {output_type!r}"
+        )
 
     if not outputs or all(item.status == "not_executed" for item in outputs):
         metadata_unexecuted = _metadata_task_ids(
@@ -230,7 +250,16 @@ def combine_outputs(
         raise NoUsableSubtaskOutputsError(unexecuted_ids)
 
     prepared = prepare_subtask_outputs(outputs, workflow_metadata)
-    synthesis_result = synthesize(question=question, prepared_outputs=prepared)
+    synthesis_kwargs: dict[str, Any] = {
+        "question": question,
+        "prepared_outputs": prepared,
+        "output_type": output_type,
+    }
+    
+    if result_schema is not None:
+        synthesis_kwargs["result_schema"] = result_schema
+    
+    synthesis_result = synthesize(**synthesis_kwargs)
 
     unexecuted_task_ids = prepared["unexecuted_task_ids"]
     failed_task_ids = prepared["failed_task_ids"]
@@ -274,12 +303,15 @@ def combine_outputs(
     if unidentified_unexecuted_count:
         enriched_metadata["unidentified_unexecuted_count"] = unidentified_unexecuted_count
 
-    source_task_ids = [item.task_id for item in outputs if item.status != "not_executed"]
+    source_task_ids = [item.task_id for item in outputs if item.status != "not_executed"]   
     result = CombinedOutput(
         answer=synthesis_result["answer"],
+        result_value=synthesis_result.get("result_value"),
+        result_type=synthesis_result.get("result_type"),
         source_task_ids=source_task_ids,
         combination_confidence=confidence,
         confidence_reason=confidence_reason,
+        executions=synthesis_result["executions"],
         workflow_metadata=enriched_metadata,
         unexecuted_task_ids=unexecuted_task_ids,
         failed_task_ids=failed_task_ids,

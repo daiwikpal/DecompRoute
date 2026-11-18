@@ -1,0 +1,346 @@
+{
+  "node_id": "s3",
+  "subtask": {
+    "id": "s3",
+    "description": "Add the net profits from both events to find the combined net profit. Output the individual event profits and the combined profit.",
+    "task_type": "arithmetic",
+    "output_name": "combined_profit",
+    "output_type": "number",
+    "depends_on": [
+      "s1",
+      "s2"
+    ],
+    "complexity": 2,
+    "inputs": [
+      {
+        "from_id": "s1",
+        "name": "bake_sale_profit",
+        "type": "number",
+        "result": 200
+      },
+      {
+        "from_id": "s2",
+        "name": "car_wash_profit",
+        "type": "number",
+        "result": 240
+      }
+    ],
+    "is_terminal": true,
+    "reach": 0.3333,
+    "is_bottleneck": true,
+    "dependency_impact": 0.5333,
+    "impact_level": "high"
+  },
+  "assigned_tier": "small",
+  "status": "succeeded",
+  "result": 440,
+  "confidence": 1.0,
+  "selected_model_tier": "small",
+  "executions": [
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s3-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "440",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 3.2247840829659253,
+      "prompt_tokens": 376,
+      "completion_tokens": 15,
+      "total_tokens": 391,
+      "model_load_s": 1.812043649,
+      "server_total_s": 3.223511407,
+      "error": null,
+      "result_value": 440
+    },
+    {
+      "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s3-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"The candidate correctly adds the individual profits (200 + 240) to obtain the combined net profit of 440, which is consistent with the input values and the task requirement.\",\n  \"issues\": []\n}",
+      "confidence": 1.0,
+      "status": "succeeded",
+      "latency_s": 2.729989654151723,
+      "prompt_tokens": 858,
+      "completion_tokens": 71,
+      "total_tokens": 929,
+      "model_load_s": 1.995299067,
+      "server_total_s": 2.728425493,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 1.0,
+        "reason": "The candidate correctly adds the individual profits (200 + 240) to obtain the combined net profit of 440, which is consistent with the input values and the task requirement.",
+        "issues": []
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 2,
+    "prompt_tokens": {
+      "total": 1234,
+      "known_sum": 1234,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 86,
+      "known_sum": 86,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 1320,
+      "known_sum": 1320,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 5.954773737117648,
+      "known_sum": 5.954773737117648,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 5.9519369,
+      "known_sum": 5.9519369,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "executor_wall_clock_s": 5.961580799892545
+  },
+  "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s3",
+  "final_attempt_tier": "small",
+  "accepted": true,
+  "acceptance_reason": "supervisor_pass",
+  "needs_review": false,
+  "review_reasons": [],
+  "supervision": {
+    "review_status": "completed",
+    "verdict": "pass",
+    "passed": true,
+    "confidence": 1.0,
+    "reason": "The candidate correctly adds the individual profits (200 + 240) to obtain the combined net profit of 440, which is consistent with the input values and the task requirement.",
+    "checks": {
+      "execution_succeeded": true,
+      "output_type_matches": true,
+      "confidence_valid": true,
+      "declared_dependencies_available": true
+    },
+    "issues": [],
+    "reviewer_model": "qwen3:4b-instruct",
+    "review_latency_s": 2.729989654151723,
+    "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s3-1-supervision",
+    "executions": [
+      {
+        "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s3-1-supervision-reviewer",
+        "tier": "reviewer",
+        "model": "qwen3:4b-instruct",
+        "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"The candidate correctly adds the individual profits (200 + 240) to obtain the combined net profit of 440, which is consistent with the input values and the task requirement.\",\n  \"issues\": []\n}",
+        "confidence": 1.0,
+        "status": "succeeded",
+        "latency_s": 2.729989654151723,
+        "prompt_tokens": 858,
+        "completion_tokens": 71,
+        "total_tokens": 929,
+        "model_load_s": 1.995299067,
+        "server_total_s": 2.728425493,
+        "error": null,
+        "result_value": {
+          "verdict": "pass",
+          "confidence": 1.0,
+          "reason": "The candidate correctly adds the individual profits (200 + 240) to obtain the combined net profit of 440, which is consistent with the input values and the task requirement.",
+          "issues": []
+        }
+      }
+    ]
+  },
+  "candidate_confidence": 1.0,
+  "supervisor_confidence": 1.0,
+  "supervisor_verdict": "pass",
+  "effective_confidence": 1.0,
+  "effective_confidence_source": "candidate_self_reported",
+  "cross_check": {
+    "performed": false,
+    "trigger_confidence_source": null,
+    "agreement": null,
+    "resolution": "not_requested",
+    "follow_up_performed": false
+  },
+  "escalation": {
+    "attempt_count": 1,
+    "escalation_count": 0,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "purpose": "execution",
+        "tier": "small",
+        "outcome": {
+          "node_id": "s3",
+          "subtask": {
+            "id": "s3",
+            "description": "Add the net profits from both events to find the combined net profit. Output the individual event profits and the combined profit.",
+            "task_type": "arithmetic",
+            "output_name": "combined_profit",
+            "output_type": "number",
+            "depends_on": [
+              "s1",
+              "s2"
+            ],
+            "complexity": 2,
+            "inputs": [
+              {
+                "from_id": "s1",
+                "name": "bake_sale_profit",
+                "type": "number",
+                "result": 200
+              },
+              {
+                "from_id": "s2",
+                "name": "car_wash_profit",
+                "type": "number",
+                "result": 240
+              }
+            ],
+            "is_terminal": true,
+            "reach": 0.3333,
+            "is_bottleneck": true,
+            "dependency_impact": 0.5333,
+            "impact_level": "high"
+          },
+          "assigned_tier": "small",
+          "status": "succeeded",
+          "result": 440,
+          "confidence": 1.0,
+          "selected_model_tier": "small",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s3-1",
+              "tier": "small",
+              "model": "qwen3:4b-q4_K_M",
+              "output_text": "440",
+              "confidence": 1.0,
+              "status": "succeeded",
+              "latency_s": 3.2247840829659253,
+              "prompt_tokens": 376,
+              "completion_tokens": 15,
+              "total_tokens": 391,
+              "model_load_s": 1.812043649,
+              "server_total_s": 3.223511407,
+              "error": null,
+              "result_value": 440
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 376,
+              "known_sum": 376,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 15,
+              "known_sum": 15,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 391,
+              "known_sum": 391,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 3.2247840829659253,
+              "known_sum": 3.2247840829659253,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "server_total_s": {
+              "total": 3.223511407,
+              "known_sum": 3.223511407,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        },
+        "supervision": {
+          "review_status": "completed",
+          "verdict": "pass",
+          "passed": true,
+          "confidence": 1.0,
+          "reason": "The candidate correctly adds the individual profits (200 + 240) to obtain the combined net profit of 440, which is consistent with the input values and the task requirement.",
+          "checks": {
+            "execution_succeeded": true,
+            "output_type_matches": true,
+            "confidence_valid": true,
+            "declared_dependencies_available": true
+          },
+          "issues": [],
+          "reviewer_model": "qwen3:4b-instruct",
+          "review_latency_s": 2.729989654151723,
+          "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s3-1-supervision",
+          "executions": [
+            {
+              "request_id": "a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2-s3-1-supervision-reviewer",
+              "tier": "reviewer",
+              "model": "qwen3:4b-instruct",
+              "output_text": "{\n  \"verdict\": \"pass\",\n  \"confidence\": 1.0,\n  \"reason\": \"The candidate correctly adds the individual profits (200 + 240) to obtain the combined net profit of 440, which is consistent with the input values and the task requirement.\",\n  \"issues\": []\n}",
+              "confidence": 1.0,
+              "status": "succeeded",
+              "latency_s": 2.729989654151723,
+              "prompt_tokens": 858,
+              "completion_tokens": 71,
+              "total_tokens": 929,
+              "model_load_s": 1.995299067,
+              "server_total_s": 2.728425493,
+              "error": null,
+              "result_value": {
+                "verdict": "pass",
+                "confidence": 1.0,
+                "reason": "The candidate correctly adds the individual profits (200 + 240) to obtain the combined net profit of 440, which is consistent with the input values and the task requirement.",
+                "issues": []
+              }
+            }
+          ]
+        },
+        "decision": "ACCEPT",
+        "decision_reason": "supervisor_pass"
+      }
+    ],
+    "decisions": [],
+    "termination_reason": "candidate_accepted",
+    "budget_exhaustion_reason": null,
+    "same_tier_retries": [],
+    "policy": {
+      "impact": "high",
+      "max_escalations": 2,
+      "max_tier": "large",
+      "max_attempts": 6,
+      "max_model_calls": 12,
+      "max_wall_clock_s": 900.0,
+      "max_same_tier_retries": 1,
+      "review_every_success": true,
+      "cross_check": false,
+      "structural_priority": true,
+      "tier_ceiling_adjusted": false,
+      "source": "default"
+    },
+    "accepted_with_low_confidence": false,
+    "needs_review": false
+  },
+  "log_id": "fca8f4da1a924b5496e53edcd9135ff5",
+  "saved_to": "executor/execution_outputs/workflows/a-charity-holds-two-independent-fundraising-events-at-a-bake-sale-it-s-151320a2/subtasks/s3.json"
+}

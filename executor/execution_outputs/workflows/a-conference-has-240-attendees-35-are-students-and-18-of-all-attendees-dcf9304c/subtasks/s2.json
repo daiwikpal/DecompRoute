@@ -1,0 +1,316 @@
+{
+  "node_id": "s2",
+  "subtask": {
+    "id": "s2",
+    "description": "Calculate the number of international attendees (18% of 240).",
+    "task_type": "arithmetic",
+    "output_name": "international_attendees",
+    "output_type": "number",
+    "result_schema": null,
+    "depends_on": [],
+    "complexity": 1,
+    "inputs": [],
+    "is_terminal": false,
+    "reach": 0.6667,
+    "is_bottleneck": false,
+    "dependency_impact": 0.4667,
+    "impact_level": "high"
+  },
+  "assigned_tier": "small",
+  "status": "succeeded",
+  "result": 43.2,
+  "confidence": 0.95,
+  "selected_model_tier": "small",
+  "executions": [
+    {
+      "request_id": "a-conference-has-240-attendees-35-are-students-and-18-of-all-attendees-dcf9304c-s2-1",
+      "tier": "small",
+      "model": "qwen3:4b-q4_K_M",
+      "output_text": "43.2",
+      "confidence": 0.95,
+      "status": "succeeded",
+      "latency_s": 21.992974535096437,
+      "prompt_tokens": 514,
+      "completion_tokens": 19,
+      "total_tokens": 533,
+      "model_load_s": 18.694374862,
+      "server_total_s": 21.991751931,
+      "error": null,
+      "result_value": 43.2
+    },
+    {
+      "request_id": "a-conference-has-240-attendees-35-are-students-and-18-of-all-attendees-dcf9304c-s2-1-supervision-reviewer",
+      "tier": "reviewer",
+      "model": "qwen3:4b-instruct",
+      "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate correctly calculates 18% of 240 as 43.2, which is consistent with the task requirement and supported by the input data.\", \"issues\": []}",
+      "confidence": 0.99,
+      "status": "succeeded",
+      "latency_s": 2.667734900955111,
+      "prompt_tokens": 775,
+      "completion_tokens": 60,
+      "total_tokens": 835,
+      "model_load_s": 2.001937627,
+      "server_total_s": 2.666209821,
+      "error": null,
+      "result_value": {
+        "verdict": "pass",
+        "confidence": 0.99,
+        "reason": "The candidate correctly calculates 18% of 240 as 43.2, which is consistent with the task requirement and supported by the input data.",
+        "issues": []
+      }
+    }
+  ],
+  "accounting": {
+    "model_call_count": 2,
+    "prompt_tokens": {
+      "total": 1289,
+      "known_sum": 1289,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "completion_tokens": {
+      "total": 79,
+      "known_sum": 79,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "total_tokens": {
+      "total": 1368,
+      "known_sum": 1368,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "latency_s": {
+      "total": 24.660709436051548,
+      "known_sum": 24.660709436051548,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "server_total_s": {
+      "total": 24.657961752,
+      "known_sum": 24.657961752,
+      "calls_with_data": 2,
+      "calls_missing_data": 0,
+      "complete": true
+    },
+    "executor_wall_clock_s": 24.667146464111283
+  },
+  "request_id": "a-conference-has-240-attendees-35-are-students-and-18-of-all-attendees-dcf9304c-s2",
+  "final_attempt_tier": "small",
+  "accepted": true,
+  "acceptance_reason": "supervisor_pass",
+  "needs_review": false,
+  "review_reasons": [],
+  "supervision": {
+    "review_status": "completed",
+    "verdict": "pass",
+    "passed": true,
+    "confidence": 0.99,
+    "reason": "The candidate correctly calculates 18% of 240 as 43.2, which is consistent with the task requirement and supported by the input data.",
+    "checks": {
+      "execution_succeeded": true,
+      "output_type_matches": true,
+      "confidence_valid": true,
+      "declared_dependencies_available": true
+    },
+    "issues": [],
+    "reviewer_model": "qwen3:4b-instruct",
+    "review_latency_s": 2.667734900955111,
+    "request_id": "a-conference-has-240-attendees-35-are-students-and-18-of-all-attendees-dcf9304c-s2-1-supervision",
+    "executions": [
+      {
+        "request_id": "a-conference-has-240-attendees-35-are-students-and-18-of-all-attendees-dcf9304c-s2-1-supervision-reviewer",
+        "tier": "reviewer",
+        "model": "qwen3:4b-instruct",
+        "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate correctly calculates 18% of 240 as 43.2, which is consistent with the task requirement and supported by the input data.\", \"issues\": []}",
+        "confidence": 0.99,
+        "status": "succeeded",
+        "latency_s": 2.667734900955111,
+        "prompt_tokens": 775,
+        "completion_tokens": 60,
+        "total_tokens": 835,
+        "model_load_s": 2.001937627,
+        "server_total_s": 2.666209821,
+        "error": null,
+        "result_value": {
+          "verdict": "pass",
+          "confidence": 0.99,
+          "reason": "The candidate correctly calculates 18% of 240 as 43.2, which is consistent with the task requirement and supported by the input data.",
+          "issues": []
+        }
+      }
+    ]
+  },
+  "candidate_confidence": 0.95,
+  "supervisor_confidence": 0.99,
+  "supervisor_verdict": "pass",
+  "effective_confidence": 0.95,
+  "effective_confidence_source": "candidate_self_reported",
+  "cross_check": {
+    "performed": false,
+    "trigger_confidence_source": null,
+    "agreement": null,
+    "resolution": "not_requested",
+    "follow_up_performed": false
+  },
+  "escalation": {
+    "attempt_count": 1,
+    "escalation_count": 0,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempts": [
+      {
+        "purpose": "execution",
+        "tier": "small",
+        "outcome": {
+          "node_id": "s2",
+          "subtask": {
+            "id": "s2",
+            "description": "Calculate the number of international attendees (18% of 240).",
+            "task_type": "arithmetic",
+            "output_name": "international_attendees",
+            "output_type": "number",
+            "result_schema": null,
+            "depends_on": [],
+            "complexity": 1,
+            "inputs": [],
+            "is_terminal": false,
+            "reach": 0.6667,
+            "is_bottleneck": false,
+            "dependency_impact": 0.4667,
+            "impact_level": "high"
+          },
+          "assigned_tier": "small",
+          "status": "succeeded",
+          "result": 43.2,
+          "confidence": 0.95,
+          "selected_model_tier": "small",
+          "executions": [
+            {
+              "request_id": "a-conference-has-240-attendees-35-are-students-and-18-of-all-attendees-dcf9304c-s2-1",
+              "tier": "small",
+              "model": "qwen3:4b-q4_K_M",
+              "output_text": "43.2",
+              "confidence": 0.95,
+              "status": "succeeded",
+              "latency_s": 21.992974535096437,
+              "prompt_tokens": 514,
+              "completion_tokens": 19,
+              "total_tokens": 533,
+              "model_load_s": 18.694374862,
+              "server_total_s": 21.991751931,
+              "error": null,
+              "result_value": 43.2
+            }
+          ],
+          "accounting": {
+            "model_call_count": 1,
+            "prompt_tokens": {
+              "total": 514,
+              "known_sum": 514,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "completion_tokens": {
+              "total": 19,
+              "known_sum": 19,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "total_tokens": {
+              "total": 533,
+              "known_sum": 533,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "latency_s": {
+              "total": 21.992974535096437,
+              "known_sum": 21.992974535096437,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            },
+            "server_total_s": {
+              "total": 21.991751931,
+              "known_sum": 21.991751931,
+              "calls_with_data": 1,
+              "calls_missing_data": 0,
+              "complete": true
+            }
+          }
+        },
+        "supervision": {
+          "review_status": "completed",
+          "verdict": "pass",
+          "passed": true,
+          "confidence": 0.99,
+          "reason": "The candidate correctly calculates 18% of 240 as 43.2, which is consistent with the task requirement and supported by the input data.",
+          "checks": {
+            "execution_succeeded": true,
+            "output_type_matches": true,
+            "confidence_valid": true,
+            "declared_dependencies_available": true
+          },
+          "issues": [],
+          "reviewer_model": "qwen3:4b-instruct",
+          "review_latency_s": 2.667734900955111,
+          "request_id": "a-conference-has-240-attendees-35-are-students-and-18-of-all-attendees-dcf9304c-s2-1-supervision",
+          "executions": [
+            {
+              "request_id": "a-conference-has-240-attendees-35-are-students-and-18-of-all-attendees-dcf9304c-s2-1-supervision-reviewer",
+              "tier": "reviewer",
+              "model": "qwen3:4b-instruct",
+              "output_text": "{\"verdict\": \"pass\", \"confidence\": 0.99, \"reason\": \"The candidate correctly calculates 18% of 240 as 43.2, which is consistent with the task requirement and supported by the input data.\", \"issues\": []}",
+              "confidence": 0.99,
+              "status": "succeeded",
+              "latency_s": 2.667734900955111,
+              "prompt_tokens": 775,
+              "completion_tokens": 60,
+              "total_tokens": 835,
+              "model_load_s": 2.001937627,
+              "server_total_s": 2.666209821,
+              "error": null,
+              "result_value": {
+                "verdict": "pass",
+                "confidence": 0.99,
+                "reason": "The candidate correctly calculates 18% of 240 as 43.2, which is consistent with the task requirement and supported by the input data.",
+                "issues": []
+              }
+            }
+          ]
+        },
+        "decision": "ACCEPT",
+        "decision_reason": "supervisor_pass"
+      }
+    ],
+    "decisions": [],
+    "termination_reason": "candidate_accepted",
+    "budget_exhaustion_reason": null,
+    "same_tier_retries": [],
+    "policy": {
+      "impact": "high",
+      "max_escalations": 2,
+      "max_tier": "large",
+      "max_attempts": 6,
+      "max_model_calls": 12,
+      "max_wall_clock_s": 900.0,
+      "max_same_tier_retries": 1,
+      "review_every_success": true,
+      "cross_check": false,
+      "structural_priority": false,
+      "tier_ceiling_adjusted": false,
+      "source": "default"
+    },
+    "accepted_with_low_confidence": false,
+    "needs_review": false
+  },
+  "log_id": "a162b6d7fbbc4736ba2fbbed5a876b87",
+  "saved_to": "executor/execution_outputs/workflows/a-conference-has-240-attendees-35-are-students-and-18-of-all-attendees-dcf9304c/subtasks/s2.json"
+}

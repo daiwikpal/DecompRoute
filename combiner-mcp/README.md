@@ -1,9 +1,15 @@
 # DecompRoute Combiner MCP
 
-The Combiner is an MCP server that accepts available Decomposer/Executor
-subtask outputs, explicitly accounts for partial, failed, and unexecuted tasks,
-synthesizes the available results with a local Ollama model, and returns one
-answer with a guarded heuristic combination-confidence score and source metadata.
+The Combiner is an MCP server that synthesizes available subtask outputs
+using a local Ollama model and returns an answer, a guarded heuristic
+combination-confidence score, and source metadata. Its workflow adapter
+explicitly accounts for partial, failed, and unexecuted tasks.
+
+The Combiner supports post-execution synthesis of an Executor workflow.
+The Executor also provides an optional integration that routes eligible
+multi-parent synthesis nodes through its combiner adapter during workflow
+execution. These are separate integration modes; enabling one does not
+automatically invoke the other.
 
 ## Responsibilities
 
@@ -40,7 +46,7 @@ ollama pull qwen3:4b-instruct
 export COMBINER_MODEL=qwen3:4b-instruct
 ```
 
-## How the integration works
+## Post-execution workflow synthesis
 
 The Router does not own subtask outputs; it produces model-tier decisions. The
 Executor runs the DAG and returns `workflow_result` with `node_results`,
@@ -71,15 +77,74 @@ print(combined["combination_confidence"])
 print(combined["confidence_reason"])
 ```
 
-This is intentionally a call after Executor completion. Router decisions are
-already reflected in the Executor's `initial_tiers` and per-node execution
-metadata. The Combiner does not need a direct Router call. If a caller already
-has normalized results instead of an Executor workflow, it can use
-`call_combiner_subtask_outputs(question, outputs)` from the same client module.
+This client call runs after Executor completion. It does not replace the
+Executor's terminal node or modify the completed execution graph. Router
+decisions are already reflected in the Executor's starting tiers and
+per-node execution metadata, so the Combiner does not need a direct
+Router call.
+
+This mode is separate from the optional in-workflow combiner route
+described below. Calling this helper after a workflow that already used
+the combiner route requests an additional synthesis operation.
+
+If a caller already has normalized results instead of an Executor
+workflow, it can use `call_combiner_subtask_outputs(question, outputs)`
+from the same client module.
 
 The helper uses MCP stdio transport and launches `python -m combiner.server`
 with the current Python interpreter. Therefore the environment running the
 caller must have the editable Combiner package installed as shown above.
+
+## Optional Executor synthesis-node integration
+
+The Executor supports an experimental in-workflow combiner route through
+its `enable_combiner` option. This is disabled by default.
+
+When enabled, nodes with `task_type="synthesis"` and more than one declared
+dependency are routed through the Executor's `execute_combiner_node()`
+integration. Other nodes continue through the ordinary executor.
+
+From the repository root:
+
+```python
+from executor.executor import execute_workflow
+
+workflow_result = execute_workflow(
+    decomposition,
+    initial_tiers,
+    output_dir="executor/execution_outputs/workflows",
+    enable_combiner=True,
+    stop_on_review=False,
+    max_concurrent_nodes=2,
+)
+```
+
+The Executor-side adapter receives resolved node inputs, direct-parent
+outputs, parent execution results, and the original query. This route
+executes within the workflow rather than waiting for the entire workflow
+to finish.
+
+Eligibility depends on the saved plan. Enabling the option does not
+guarantee a Combiner invocation: a plan without a multi-parent synthesis
+node continues without using this route.
+
+`max_concurrent_nodes` controls Executor scheduling, not Combiner
+configuration. Eligible synthesis nodes still wait for all declared
+dependencies to succeed.
+
+The repository-level `Orchestration.ipynb` demonstrates plan generation,
+routing, SharedContext persistence, and execution with these options.
+See the Executor README for scheduling behavior, concurrency
+restrictions, and execution records.
+
+## Relationship to Executor review
+
+The Executor's semantic Reviewer uses `COMBINER_MODEL` by default unless
+`SUPERVISOR_MODEL` overrides it.
+
+Sharing a model setting does not make review a Combiner synthesis call.
+Disabling the optional combiner route does not disable Executor review,
+and enabling that route does not by itself enable or disable review.
 
 ## Native MCP tool option
 
@@ -95,6 +160,11 @@ with status `succeeded` are accepted.
 
 For already-normalized inputs, call `combine_subtask_outputs` with
 `user_question`, `subtask_outputs`, and optional `workflow_metadata`.
+
+The workflow-status mapping, missing-task accounting, rejection gate,
+and incomplete-workflow confidence ceilings below describe the
+post-execution workflow adapter. Do not assume that every field or gate
+applies unchanged to the Executor's synthesis-node integration.
 
 ## Important semantics
 
@@ -138,16 +208,17 @@ For already-normalized inputs, call `combine_subtask_outputs` with
   consistency and completeness, then receives a deterministic upper-bound check
   for known partial, failed, and unexecuted tasks. It is not a calibrated
   probability of factual correctness.
-- The Combiner runs after the existing Executor has produced its terminal
-  output. This post-execution mode adds an LLM synthesis call. Replacing the
-  Executor's terminal generation with Combiner finalization would require a
-  change to the external orchestration/executor flow and is not done here.
+- In post-execution mode, the Combiner adds synthesis after the Executor
+  has returned its terminal output. In the optional in-workflow mode,
+  eligible synthesis nodes use the Executor's combiner adapter.
+  Neither mode automatically enables the other.
 
 ## Tests
 
-From this directory, install the dev extra and run:
+After installing the package as described above, install pytest and run
+the suite from `combiner-mcp/`:
 
 ```bash
 python -m pip install pytest
-pytest -q
+python -m pytest -q
 ```

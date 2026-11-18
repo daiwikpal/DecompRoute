@@ -14,6 +14,9 @@ def test_workflow_passes_supervisor_and_policy_to_node_executor(monkeypatch):
             "executions": [],
             "final_attempt_tier": "small",
             "escalation": {"needs_review": False},
+            "accounting": {
+                "model_call_count": 0,
+            },
         }
 
     monkeypatch.setattr(workflow_executor, "execute_with_escalation", fake_execute)

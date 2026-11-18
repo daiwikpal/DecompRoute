@@ -26,7 +26,9 @@ def test_synthesis_parses_structured_response(monkeypatch):
         {"subtask_outputs": [{"task_id": "s1", "output": 42}]},
     )
 
-    assert result == expected
+    assert {key: result[key] for key in expected} == expected
+    assert len(result["executions"]) == 1
+    assert result["executions"][0]["status"] == "succeeded"
     assert seen["format"] == synthesis.OUTPUT_SCHEMA
     assert seen["stream"] is False
 

@@ -5,13 +5,14 @@ from combiner.schemas import SubtaskOutput
 def test_processor_synthesizes_and_preserves_sources(monkeypatch):
     captured = {}
 
-    def fake_synthesize(question, prepared_outputs):
+    def fake_synthesize(question, prepared_outputs, *, output_type=None, result_schema=None,):
         captured["question"] = question
         captured["prepared"] = prepared_outputs
         return {
             "answer": "There are 42 items in total.",
             "combination_confidence": 0.91,
             "confidence_reason": "The two outputs complement each other.",
+            "executions": [],
         }
 
     monkeypatch.setattr("combiner.processor.synthesize", fake_synthesize)
@@ -50,7 +51,7 @@ def test_processor_synthesizes_and_preserves_sources(monkeypatch):
 
 
 def test_processor_does_not_run_task_verifiers(monkeypatch):
-    def fake_synthesize(question, prepared_outputs):
+    def fake_synthesize(question, prepared_outputs, *, output_type=None, result_schema=None,):
         # A plain scalar arithmetic result is passed through; it is not rejected
         # for not having the old custom expression/claimed_result wrapper.
         assert prepared_outputs["subtask_outputs"][0]["output"] == 36
@@ -58,6 +59,7 @@ def test_processor_does_not_run_task_verifiers(monkeypatch):
             "answer": "36",
             "combination_confidence": 0.88,
             "confidence_reason": "The supplied outputs are consistent.",
+            "executions": [],
         }
 
     monkeypatch.setattr("combiner.processor.synthesize", fake_synthesize)
@@ -100,12 +102,13 @@ def test_pending_task_ids_from_workflow_metadata_are_explicit(monkeypatch):
 
     captured = {}
 
-    def fake_synthesize(question, prepared_outputs):
+    def fake_synthesize(question, prepared_outputs, *, output_type=None, result_schema=None,):
         captured.update(prepared_outputs)
         return {
             "answer": "Demand was 120 trips; event analysis is unavailable.",
             "combination_confidence": 0.90,
             "confidence_reason": "The available output is internally consistent.",
+            "executions": [],
         }
 
     monkeypatch.setattr("combiner.processor.synthesize", fake_synthesize)
@@ -143,11 +146,12 @@ def test_not_executed_inputs_are_not_reported_as_sources(monkeypatch):
 
 
 def test_failed_and_partial_task_states_are_returned_structurally(monkeypatch):
-    def fake_synthesize(question, prepared_outputs):
+    def fake_synthesize(question, prepared_outputs,*, output_type=None, result_schema=None,):
         return {
             "answer": "Demand is 120 trips; the weather result is partial and events failed.",
             "combination_confidence": 0.92,
             "confidence_reason": "The available result is clear but incomplete.",
+            "executions": [],
         }
 
     monkeypatch.setattr("combiner.processor.synthesize", fake_synthesize)
@@ -165,7 +169,7 @@ def test_failed_and_partial_task_states_are_returned_structurally(monkeypatch):
 
 
 def test_expected_task_count_without_ids_is_not_silently_ignored(monkeypatch):
-    def fake_synthesize(question, prepared_outputs):
+    def fake_synthesize(question, prepared_outputs, *, output_type=None, result_schema=None,):
         assert prepared_outputs["unidentified_unexecuted_count"] == 1
         assert any("1 additional unexecuted task" in issue
                    for issue in prepared_outputs["unresolved_issues"])
@@ -173,6 +177,7 @@ def test_expected_task_count_without_ids_is_not_silently_ignored(monkeypatch):
             "answer": "The supplied analysis is incomplete.",
             "combination_confidence": 0.95,
             "confidence_reason": "The returned outputs are consistent.",
+            "executions": [],
         }
 
     monkeypatch.setattr("combiner.processor.synthesize", fake_synthesize)
@@ -191,11 +196,12 @@ def test_expected_task_count_without_ids_is_not_silently_ignored(monkeypatch):
 
 
 def test_single_partial_task_uses_partial_only_confidence_ceiling(monkeypatch):
-    def fake_synthesize(question, prepared_outputs):
+    def fake_synthesize(question, prepared_outputs, *, output_type=None, result_schema=None,):
         return {
             "answer": "A partial result is available.",
             "combination_confidence": 0.95,
             "confidence_reason": "The available result is consistent.",
+            "executions": [],
         }
 
     monkeypatch.setattr("combiner.processor.synthesize", fake_synthesize)
