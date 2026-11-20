@@ -27,24 +27,37 @@ automatically invoke the other.
   classification helpers. The main synthesis pipeline does not automatically
   run these validators; it combines the outputs supplied by Executor.
 
-## Install in the environment used by orchestration
+## Installation
 
-From the DecompRoute repository root:
+The Combiner is part of the shared DecompRoute Python environment.
 
-```bash
-python -m pip install -e ./combiner-mcp
-```
+### 1. Activate the shared environment
 
-This installs the Combiner's own dependencies into the active environment and
-makes `combiner` importable there. No Decomposer, Router, Executor, or root
-requirements files need to be edited.
-
-Ensure Ollama is running and the model is pulled. For the default local model:
+From the repository root:
 
 ```bash
-ollama pull qwen3:4b-instruct
-export COMBINER_MODEL=qwen3:4b-instruct
+conda activate decomproute
 ```
+
+### 2. Install project dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+The root `requirements.txt` installs the Combiner and its dependencies alongside the other DecompRoute components.
+
+### 3. Verify installation
+
+```bash
+python -m pip check
+```
+
+The Combiner does not require a separate Conda environment or virtual environment when used within DecompRoute.
+
+Its `pyproject.toml` retains the package metadata, build configuration and dependency declarations.
+
+For standalone development outside the integrated repository, the Combiner can still be installed independently.
 
 ## Post-execution workflow synthesis
 

@@ -22,20 +22,67 @@ accounting for inspection and comparison.
 
 ## Setup
 
-Create a shared virtual environment at the repository root and install
-the requirements for the integrated workflow:
+DecompRoute uses one shared Conda environment for all components.
+
+### 1. Create the environment
+
+From the repository root:
 
 ```bash
-uv venv --python 3.12 .venv      # or: python3.12 -m venv .venv
-uv pip install --python .venv/bin/python -r requirements.txt
+conda env create -f environment.yml
 ```
 
-The root requirements include the Decomposer, Router, and Executor
-requirements and install the Decomposer, Router, and Combiner packages
-in editable mode.
+### 2. Activate the environment
 
-Use this environment as the notebook's Python kernel. See each
-component's README for standalone installation and configuration.
+```bash
+conda activate decomproute
+```
+
+### 3. Install all project dependencies
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+The root requirements file installs dependencies for:
+
+- Decomposer
+- Router
+- Executor
+- Combiner
+
+All four components are installed into the same Python environment in editable mode.
+
+### 4. Register the Jupyter kernel
+
+```bash
+python -m ipykernel install --user \
+    --name decomproute \
+    --display-name "DecompRoute"
+```
+
+Select the **DecompRoute** kernel when opening `Orchestration.ipynb`.
+
+### 5. Verify installation
+
+```bash
+python -m pip check
+```
+
+Verify component imports:
+
+```bash
+python -c "
+from decomposer.decomposer import Decomposer
+from router import Router
+from executor.executor import execute_workflow
+
+print('DecompRoute installation successful!')
+"
+```
+
+All components share one environment. Individual component virtual environments are not required.
 
 ### Ollama and models
 
