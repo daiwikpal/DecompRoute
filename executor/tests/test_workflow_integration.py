@@ -14,6 +14,7 @@ def test_workflow_passes_supervisor_and_policy_to_node_executor(monkeypatch):
             "executions": [],
             "final_attempt_tier": "small",
             "escalation": {"needs_review": False},
+            "router_feedback": {"confidence": 0.94, "is_correct": True},
             "accounting": {
                 "model_call_count": 0,
             },
@@ -44,3 +45,7 @@ def test_workflow_passes_supervisor_and_policy_to_node_executor(monkeypatch):
     assert seen["supervisor"] is supervisor
     assert seen["escalation_policy"] is policy
     assert result["final_answer"] == 42
+    assert result["router_feedback"] == {
+        "s1": {"confidence": 0.94, "is_correct": True}
+    }
+    assert result["execution_summary"]["router_feedback_count"] == 1

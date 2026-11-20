@@ -14,6 +14,20 @@ VALID_VERDICTS = {"pass", "fail", "uncertain", None}
 VALID_REVIEW_STATUSES = {"completed", "not_configured", "skipped", "error"}
 
 
+def _router_feedback(
+    review_status: str,
+    verdict: str | None,
+    confidence: float | None,
+) -> dict[str, Any] | None:
+    """Return a two-field Router signal only for conclusive completed reviews."""
+    if review_status != "completed" or verdict not in {"pass", "fail"}:
+        return None
+    return {
+        "confidence": confidence,
+        "is_correct": verdict == "pass",
+    }
+
+
 class LLMReviewerPlaceholder:
     """Explicit no-op reviewer for tests or runs that intentionally disable semantics."""
 
@@ -180,6 +194,7 @@ def _normalize_reviewer_payload(payload: dict[str, Any]) -> dict[str, Any]:
         "review_latency_s": payload.get("review_latency_s", 0.0),
         "request_id": payload.get("request_id"),
         "executions": payload.get("executions", []),
+        "router_feedback": _router_feedback(status, verdict, confidence),
     }
 
 
@@ -224,6 +239,7 @@ class Supervisor:
                 "checks": {},
                 "issues": [],
                 "reviewer_model": None,
+                "router_feedback": None,
                 "review_latency_s": time.perf_counter() - started,
                 "request_id": request_id,
                 "executions": [],
@@ -239,6 +255,7 @@ class Supervisor:
                 "checks": {},
                 "issues": [eligibility["reason"]],
                 "reviewer_model": None,
+                "router_feedback": None,
                 "review_latency_s": time.perf_counter() - started,
                 "request_id": request_id,
                 "executions": [],
@@ -254,6 +271,10 @@ class Supervisor:
                 "checks": deterministic["checks"],
                 "issues": deterministic["issues"],
                 "reviewer_model": None,
+                "router_feedback": {
+                    "confidence": None,
+                    "is_correct": False,
+                },
                 "review_latency_s": time.perf_counter() - started,
                 "request_id": request_id,
                 "executions": [],
@@ -276,6 +297,7 @@ class Supervisor:
                 "checks": {},
                 "issues": ["semantic_reviewer_error"],
                 "reviewer_model": getattr(self.reviewer, "model_name", None),
+                "router_feedback": None,
                 "executions": [],
             }
 

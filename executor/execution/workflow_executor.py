@@ -140,6 +140,7 @@ def execute_workflow(
     outputs = {}
     node_results = {}
     executions = []
+    router_feedback = {}
     needs_review = False
     stopped_at = None
     error = None
@@ -336,6 +337,16 @@ def execute_workflow(
                 node_results[node_id] = result
                 executions.extend(result["executions"])
 
+                feedback = result.get("router_feedback")
+                if (
+                    isinstance(feedback, dict)
+                    and type(feedback.get("is_correct")) is bool
+                ):
+                    router_feedback[node_id] = {
+                        "confidence": feedback.get("confidence"),
+                        "is_correct": feedback["is_correct"],
+                    }
+
                 node_needs_review = bool(
                     result["escalation"]["needs_review"]
                 )
@@ -405,6 +416,7 @@ def execute_workflow(
         "combiner_enabled": enable_combiner,
         "outputs": outputs,
         "node_results": node_results,
+        "router_feedback": router_feedback,
         "executions": executions,
         "accounting": summarize_executions(executions),
     }
@@ -456,6 +468,11 @@ def execute_workflow(
             record.get("tier") == "reviewer"
             for record in executions
         ),
+        "reviewer_model_success_count": sum(
+            record.get("tier") == "reviewer"
+            and record.get("status") == "succeeded"
+            for record in executions
+        ),
         "escalation_count": sum(
             result["escalation"].get("escalation_count", 0)
             for result in node_results.values()
@@ -487,6 +504,7 @@ def execute_workflow(
             record.get("tier") == "combiner"
             for record in executions
         ),
+        "router_feedback_count": len(router_feedback),
         "workflow_wall_clock_s": (
             workflow_result["accounting"]["workflow_wall_clock_s"]
         ),

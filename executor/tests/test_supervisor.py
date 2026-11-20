@@ -99,3 +99,63 @@ class _FakeOllamaClient:
     def chat(self, **kwargs):
         self.calls.append(kwargs)
         return self.response
+
+
+class _StaticRouterFeedbackReviewer:
+    def __init__(self, verdict, confidence):
+        self.verdict = verdict
+        self.confidence = confidence
+
+    def review(self, context):
+        return {
+            "review_status": "completed",
+            "verdict": self.verdict,
+            "confidence": self.confidence,
+            "reason": "Test feedback.",
+            "issues": [],
+        }
+
+
+def test_supervisor_exposes_two_field_router_feedback_on_pass():
+    review = Supervisor(
+        reviewer=_StaticRouterFeedbackReviewer("pass", 0.94)
+    ).review(
+        node=_node(),
+        parent_outputs={},
+        result=_result(),
+        tier="small",
+        request_id="router-feedback-pass",
+    )
+    assert review["router_feedback"] == {
+        "confidence": 0.94,
+        "is_correct": True,
+    }
+
+
+def test_supervisor_exposes_two_field_router_feedback_on_fail():
+    review = Supervisor(
+        reviewer=_StaticRouterFeedbackReviewer("fail", 0.12)
+    ).review(
+        node=_node(),
+        parent_outputs={},
+        result=_result(),
+        tier="small",
+        request_id="router-feedback-fail",
+    )
+    assert review["router_feedback"] == {
+        "confidence": 0.12,
+        "is_correct": False,
+    }
+
+
+def test_supervisor_does_not_emit_router_feedback_for_uncertain_review():
+    review = Supervisor(
+        reviewer=_StaticRouterFeedbackReviewer("uncertain", 0.5)
+    ).review(
+        node=_node(),
+        parent_outputs={},
+        result=_result(),
+        tier="small",
+        request_id="router-feedback-uncertain",
+    )
+    assert review["router_feedback"] is None

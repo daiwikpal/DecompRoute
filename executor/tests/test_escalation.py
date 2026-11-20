@@ -208,3 +208,49 @@ def test_real_reviewer_call_is_included_in_escalation_accounting(monkeypatch):
     assert [item["tier"] for item in result["executions"]] == ["small", "reviewer"]
     assert result["accounting"]["model_call_count"] == 2
     assert result["accounting"]["total_tokens"]["total"] == 164
+
+
+def test_router_feedback_uses_original_tier_not_successful_escalation(monkeypatch):
+    seen_tiers = []
+
+    def fake_execute(node, parents, tier, **kwargs):
+        seen_tiers.append(tier)
+        return _outcome(value=len(seen_tiers), confidence=0.8, tier=tier)
+
+    class SequenceSupervisor:
+        def __init__(self):
+            self.calls = 0
+
+        def review(self, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                return {"review_status": "completed", "verdict": "fail", "confidence": 0.12}
+            return {"review_status": "completed", "verdict": "pass", "confidence": 0.96}
+
+    monkeypatch.setattr(escalation, "execute_node", fake_execute)
+    result = escalation.execute_with_escalation(
+        _node("high"), {}, "small", supervisor=SequenceSupervisor(), output_dir=None
+    )
+
+    assert seen_tiers == ["small", "medium"]
+    assert result["final_attempt_tier"] == "medium"
+    assert result["router_feedback"] == {
+        "confidence": 0.12,
+        "is_correct": False,
+    }
+
+
+def test_router_feedback_ignores_combiner_and_cross_check_attempts():
+    attempts = [
+        {
+            "purpose": "cross_check",
+            "tier": "small",
+            "supervision": {"router_feedback": {"confidence": 0.99, "is_correct": True}},
+        },
+        {
+            "purpose": "execution",
+            "tier": "medium",
+            "supervision": {"router_feedback": {"confidence": 0.99, "is_correct": True}},
+        },
+    ]
+    assert escalation._router_feedback_for_assigned_tier(attempts, "small") is None

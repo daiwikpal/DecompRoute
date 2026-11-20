@@ -96,6 +96,7 @@ def _invoke_supervisor(
             "checks": {},
             "issues": ["supervisor_exception"],
             "reviewer_model": None,
+            "router_feedback": None,
             "review_latency_s": time.perf_counter() - started,
             "request_id": request_id,
             "executions": [],
@@ -112,6 +113,7 @@ def _skipped_supervision(request_id: str, reason: str) -> dict:
         "checks": {},
         "issues": [],
         "reviewer_model": None,
+        "router_feedback": None,
         "review_latency_s": 0.0,
         "request_id": request_id,
         "executions": [],
@@ -133,6 +135,43 @@ def _attempt_record(
         "supervision": supervision,
         "decision": decision,
     }
+
+
+def _router_feedback_for_assigned_tier(
+    attempts: list[dict],
+    assigned_tier: str,
+) -> dict | None:
+    """Return the first conclusive review for the Router-selected tier.
+
+    A later escalated tier or a cross-check must not be credited to the
+    original Router decision. A same-tier retry remains eligible.
+    """
+    for attempt in attempts:
+        if attempt.get("purpose") != "execution":
+            continue
+        if attempt.get("tier") != assigned_tier:
+            continue
+
+        supervision = attempt.get("supervision") or {}
+        feedback = supervision.get("router_feedback")
+        if not isinstance(feedback, dict):
+            continue
+
+        is_correct = feedback.get("is_correct")
+        if type(is_correct) is not bool:
+            continue
+
+        confidence = feedback.get("confidence")
+        if confidence is not None:
+            if type(confidence) not in (int, float):
+                continue
+            if not 0.0 <= float(confidence) <= 1.0:
+                continue
+            confidence = float(confidence)
+
+        return {"confidence": confidence, "is_correct": is_correct}
+
+    return None
 
 
 def _next_tier(policy: ResolvedEscalationPolicy, tier: str, escalation_count: int) -> str | None:
@@ -575,6 +614,7 @@ def execute_combiner_node(
         "supervision": review,
         "supervisor_confidence": review.get("confidence"),
         "supervisor_verdict": review.get("verdict"),
+        "router_feedback": None,
         "executions": execution_logs,
         "accounting_incomplete": accounting_incomplete,
         "accounting": accounting,
@@ -1192,10 +1232,16 @@ def execute_with_escalation(
     if not accepted:
         review_reasons.append(final_acceptance_reason)
     
+    feedback = _router_feedback_for_assigned_tier(
+        attempts,
+        assigned_tier=model_tier,
+    )
+
     final_result.update({
         "request_id": base_id,
         "assigned_tier": model_tier,
         "final_attempt_tier": retained_tier,
+        "router_feedback": feedback,
         "accepted": accepted,
         "acceptance_reason": final_acceptance_reason,
         "needs_review": needs_review,
