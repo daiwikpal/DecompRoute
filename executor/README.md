@@ -46,7 +46,7 @@ DecompRoute/
 | --- | --- |
 | `executor.py` | Public entry point. Exports `execute_workflow`, `execute_node`, `execute_with_escalation`, and `call_model`. |
 | `execution/` | Executor package: dependency-aware threaded workflow scheduling, prompt and input validation, Ollama calls, response parsing, supervisor review, dynamic escalation policy, ensemble voting, result comparison, combiner request/response adaptation, result-schema validation, usage accounting, and JSON persistence. |
-| `00_PACE_environment_and_model_serving.ipynb` | PACE setup notebook. Checks the compute environment, configures a persistent Ollama model store, starts a local Ollama service, and pulls the configured models. |
+| `00_PACE_environment_and_model_serving.ipynb` | Diagnostics-only notebook for checking the active PACE allocation, runtime configuration, Ollama API, and installed model tags. Use the repository-level `scripts/pace/setup.sh` to install Ollama and pull models. |
 | `requirements.txt` | Runtime and analysis dependencies: the Ollama client, jsonschema for result-schema validation, and pandas and Hugging Face datasets for optional analysis workflows. |
 | `execution_outputs/` | Example workflow output records already produced by the executor. New workflow results are saved here by the orchestration example. |
 | `tests/` | Executor regression tests covering escalation, policy, review, supervision, workflow integration, and optional combiner integration. Run with pytest. |
@@ -63,7 +63,7 @@ The executor calls local models through Ollama. The default model tags are:
 
 An `ensemble` runs all three tiers, groups equivalent answers, and chooses the group with the highest weighted confidence support. When text answers differ in wording, a small-tier Qwen3 call attempts semantic grouping; if that grouping fails, exact text grouping is used. The selected answer and each candidate call are recorded.
 
-Model tags can be changed with `OLLAMA_SMALL_MODEL`, `OLLAMA_MEDIUM_MODEL`, and `OLLAMA_LARGE_MODEL`. Ensemble weights can be set with `ENSEMBLE_SMALL_WEIGHT`, `ENSEMBLE_MEDIUM_WEIGHT`, and `ENSEMBLE_LARGE_WEIGHT`. Generation defaults are temperature `0.0`, maximum output `2048` tokens, and context size `8192`; these can be configured with `GENERATION_TEMPERATURE`, `GENERATION_MAX_TOKENS`, and `GENERATION_NUM_CTX`.
+These are the code defaults. The root `scripts/pace/models.env` overrides them on PACE with `qwen3:1.7b`, `qwen3:4b-instruct`, and `qwen3:8b` for the 16 GB V100 configuration. Model tags can be changed with `OLLAMA_SMALL_MODEL`, `OLLAMA_MEDIUM_MODEL`, and `OLLAMA_LARGE_MODEL`. Ensemble weights can be set with `ENSEMBLE_SMALL_WEIGHT`, `ENSEMBLE_MEDIUM_WEIGHT`, and `ENSEMBLE_LARGE_WEIGHT`. Generation defaults are temperature `0.0`, maximum output `2048` tokens, and context size `8192`; these can be configured with `GENERATION_TEMPERATURE`, `GENERATION_MAX_TOKENS`, and `GENERATION_NUM_CTX`.
 
 ## Workflow
 
@@ -71,7 +71,7 @@ Model tags can be changed with `OLLAMA_SMALL_MODEL`, `OLLAMA_MEDIUM_MODEL`, and 
 2. `execute_workflow` validates subtask IDs, dependencies, impact values, and starting routes, and checks the graph for cycles before making model calls.
 3. Subtasks are scheduled when all their declared dependencies have succeeded. By default, one node executes at a time. Setting `max_concurrent_nodes` above 1 allows independent nodes to execute concurrently, up to the configured limit. Each subtask receives only its declared direct-parent outputs, and input types are checked before the model is called. Submission and result-collection order can differ from the order of nodes in the decomposition.
 4. The assigned tier generates a structured JSON response with `result` and self-reported `confidence`. Supported result types are `number`, `text`, `label`, `code`, `list`, and `boolean`.
-5. The supervisor applies deterministic output-contract checks and then calls an Ollama-backed semantic reviewer. By default, the reviewer reuses the Combiner model from `COMBINER_MODEL` (default `qwen3:4b-instruct`). Set `SUPERVISOR_MODEL` to override it. The reviewer returns `pass`, `fail`, or `uncertain`; reviewer calls are included in execution logs and model-call accounting. A reviewer outage or malformed response becomes an uncertain review, never an automatic pass.
+5. The Supervisor applies deterministic output-contract checks and then calls an Ollama-backed semantic Reviewer. The Reviewer uses `SUPERVISOR_MODEL` (default `gemma4:12b`), independently of the Combiner's `COMBINER_MODEL` (default `qwen3:4b-instruct`). The Reviewer returns `pass`, `fail`, or `uncertain`; reviewer calls are included in execution logs and model-call accounting. A reviewer outage or malformed response becomes an uncertain review, never an automatic pass.
 6. The escalation policy is resolved from `impact_level` and optional per-node overrides. The starting tier assigned by the Router is never reduced. Default caps are `low: small → medium`, `high: up to large`, and `very_high: up to ensemble`. Low-confidence candidates can escalate; explicit supervisor rejection or uncertainty can also escalate. Transient connection/time-out failures get one same-tier retry rather than immediately consuming a larger model tier.
 7. Policy-enabled cross-checks can execute a higher-tier candidate when the trigger confidence meets `HIGH_CONFIDENCE_THRESHOLD` and policy and budgets permit. After a completed supervisor `pass`, the trigger uses supervisor confidence. Candidate confidence is used only when review is not required and supervision is skipped or not configured. Agreement is consistency evidence, not proof of correctness. A higher-tier answer is not selected merely because its model is larger; an explicit supervisor pass can approve it. Otherwise, eligible disagreements can receive one follow-up tier, subject to policy and budgets, with unresolved concerns marked for review.
 8. Every node is subject to attempt, model-call, same-tier-retry, and wall-clock budgets. The run summary records the resolved policy, reviewer status/verdict, separate candidate and reviewer confidence values, escalation decisions, cross-checks, usage, and timings.
@@ -83,21 +83,17 @@ Model confidence is a self-reported estimate. Reviewer confidence estimates how 
 
 ## Setup
 
-### 1. Prepare the Python environment
+### 1. Prepare the shared Python environment
 
-Use Python 3.10 or newer, then install the requirements in the same environment that will run Jupyter or the executor:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-The runtime requires the `ollama` Python client and `jsonschema` for result-schema validation. `pandas` and `datasets` support optional data analysis and are not needed for a basic model call. The semantic Reviewer uses the Combiner's configured model by default. Make sure that model is available to the same Ollama service; with the default setting, run `ollama pull qwen3:4b-instruct` if it is not already installed.
+Use the single Conda environment and root installation instructions in the repository-level README. From the repository root, activate `decomproute` and install with `python -m pip install -r requirements.txt`. Do not create a separate Executor environment.
 
 ### 2. Prepare Ollama and model storage
 
-For the included PACE workflow, request a GPU-backed compute session and use the same allocated node for Jupyter and Ollama. Choose a persistent directory with sufficient space for the three model downloads, then run `00_PACE_environment_and_model_serving.ipynb` from top to bottom. The notebook sets `OLLAMA_MODELS`, checks that Ollama is available, starts the local service, and pulls the configured small, medium, and large models.
+On PACE, request a GPU-backed compute allocation and run `bash scripts/pace/setup.sh` from the repository root on the allocated compute node. The installer configures the shared Python paths, installs the user-space Ollama runtime in persistent scratch by default, starts the local service, pulls all unique configured model tags, and verifies inference and the Router embedding/checkpoint artifacts. It writes `.decomproute.env` for later terminal and notebook sessions.
 
-Model files live in the directory selected by `OLLAMA_MODELS`, outside this project folder. On a non-PACE machine, install Ollama for that operating system, start its service, and pull each configured model with `ollama pull <model-tag>`. Confirm the Ollama service is reachable from the Python environment.
+`00_PACE_environment_and_model_serving.ipynb` is diagnostics-only; it does not install Ollama, start the daemon, or download models. Use it to inspect the active allocation and confirm the configured service and model tags.
+
+On a non-PACE machine, install Ollama for that operating system, start its service, pull the tags from `scripts/pace/models.env` (or your overrides), and confirm that the service is reachable from the Python environment.
 
 Useful connection settings:
 
@@ -105,7 +101,7 @@ Useful connection settings:
 | --- | --- | --- |
 | `OLLAMA_HOST` | `127.0.0.1:11434` | Ollama API address. |
 | `OLLAMA_TIMEOUT_S` | `300` | Per-request timeout. |
-| `OLLAMA_MODELS` | Ollama's own default | Directory for model weights; the PACE notebook asks you to choose this explicitly. |
+| `OLLAMA_MODELS` | set by the PACE setup script | Persistent directory for model weights; configured under `DECOMPROUTE_DATA_DIR` in scratch. |
 
 
 ## Usage
@@ -137,7 +133,7 @@ The starting-tier mapping must provide a route for every node. Supported routes 
 From the repository root, pass an existing decomposition and a mapping of subtask IDs to starting tiers:
 
 ```python
-from executor.executor import execute_workflow
+from executor import execute_workflow
 
 workflow_result = execute_workflow(
     decomposition,
@@ -204,7 +200,7 @@ The combiner receives resolved node inputs, direct-parent outputs, parent execut
 
 Keep this route disabled in normal orchestration until live-model result-contract behavior has been validated. Passing integration and schema tests does not by itself establish answer correctness.
 
-Disabling this route does not disable the semantic Reviewer. The Reviewer can still use the model configured by `COMBINER_MODEL`, unless overridden by `SUPERVISOR_MODEL`.
+Disabling this route does not disable the semantic Reviewer. The Reviewer uses `SUPERVISOR_MODEL` (default `gemma4:12b`), independently of the Combiner model.
 
 
 ## Where to find results
@@ -232,15 +228,15 @@ Additional settings are defined in `execution/config.py`:
 | `LOW_CONFIDENCE_THRESHOLD` | `0.55` | Confidence below this value can trigger escalation. |
 | `HIGH_CONFIDENCE_THRESHOLD` | `0.90` | Minimum trigger confidence for policy-enabled cross-checks; uses supervisor confidence after a completed pass, or candidate confidence when review is not required and supervision is skipped or not configured. |
 | `SUPERVISOR_ENABLED` | `true` | Enables deterministic supervisor checks and the reviewer interface. |
-| `COMBINER_MODEL` | `qwen3:4b-instruct` | Model used by the Combiner and, by default, the Executor Reviewer. |
-| `SUPERVISOR_MODEL` | value of `COMBINER_MODEL` | Optional override for the semantic Reviewer model. |
+| `COMBINER_MODEL` | `qwen3:4b-instruct` | Model used by the Combiner. |
+| `SUPERVISOR_MODEL` | `gemma4:12b` | Independent model used by the semantic Reviewer. |
 | `SUPERVISOR_MAX_TOKENS` | `512` | Maximum generated tokens for a Reviewer response. |
 | `MAX_EXECUTION_ATTEMPTS` | `6` | Maximum candidate executions, including retries and cross-checks. |
 | `MAX_MODEL_CALLS` | `12` | Default per-node model-call budget, subject to resolved policy overrides; not a workflow-wide limit. Reviewer calls count toward the node’s budget. |
 | `MAX_EXECUTOR_WALL_CLOCK_S` | `900` | Maximum wall-clock budget for one node execution. |
 | `MAX_SAME_TIER_RETRIES` | `1` | Same-tier retries for transient or malformed-output failures. |
 
-Ollama responses are constrained to JSON schemas. Candidate responses are checked against the requested result type; Reviewer responses are checked for a valid verdict, confidence, reason, and issues list. Per-call records include model tag, tier, latency, status, and token counts when provided by Ollama. Reviewer calls use tier `reviewer` and are included in accounting. Failed model calls, reviewer errors, and workflow errors are retained in the output records to support debugging. The Reviewer is a separate call and prompt, but it reuses the Combiner model by default; it is not an independent model family or a guarantee of correctness.
+Ollama responses are constrained to JSON schemas. Candidate responses are checked against the requested result type; Reviewer responses are checked for a valid verdict, confidence, reason, and issues list. Per-call records include model tag, tier, latency, status, and token counts when provided by Ollama. Reviewer calls use tier `reviewer` and are included in accounting. Failed model calls, reviewer errors, and workflow errors are retained in the output records to support debugging. The Reviewer is a separate call and prompt, with an independent model setting; a different model family does not make its verdict a guarantee of correctness.
 
-For PACE GPU or memory issues, check the allocated GPU and available memory, verify that `OLLAMA_MODELS` points to persistent storage with enough quota, and consider lowering `GENERATION_NUM_CTX`. The large model has the highest GPU memory requirement. The setup notebook includes PACE and Ollama references.
+For PACE GPU or memory issues, check the allocated GPU and available memory, verify that `OLLAMA_MODELS` points to persistent storage with enough quota, and consider lowering `GENERATION_NUM_CTX`. The large model has the highest GPU memory requirement. Use the repository-level PACE setup and diagnostics notebook described above.
 

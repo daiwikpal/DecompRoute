@@ -35,9 +35,10 @@ def _context():
     }
 
 
-def test_reviewer_defaults_to_combiner_model():
-    assert SUPERVISOR_MODEL == COMBINER_MODEL
-    assert OllamaReviewer().model_name == COMBINER_MODEL
+def test_reviewer_defaults_to_configured_reviewer_model():
+    assert SUPERVISOR_MODEL == "gemma4:12b"
+    assert SUPERVISOR_MODEL != COMBINER_MODEL
+    assert OllamaReviewer().model_name == SUPERVISOR_MODEL
 
 
 def test_reviewer_sends_context_and_returns_structured_verdict():
@@ -57,13 +58,13 @@ def test_reviewer_sends_context_and_returns_structured_verdict():
     assert result["review_status"] == "completed"
     assert result["verdict"] == "pass"
     assert result["confidence"] == 0.96
-    assert result["reviewer_model"] == COMBINER_MODEL
+    assert result["reviewer_model"] == SUPERVISOR_MODEL
     assert result["executions"][0]["tier"] == "reviewer"
     assert result["executions"][0]["status"] == "succeeded"
     assert result["executions"][0]["total_tokens"] == 120
 
     request = client.calls[0]
-    assert request["model"] == COMBINER_MODEL
+    assert request["model"] == SUPERVISOR_MODEL
     assert request["format"] == REVIEW_OUTPUT_SCHEMA
     assert request["options"]["temperature"] == 0
     assert "Add 2 and 3." in request["messages"][1]["content"]

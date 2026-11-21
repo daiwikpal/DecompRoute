@@ -1,8 +1,7 @@
-"""Ollama-backed semantic reviewer for Executor candidate results.
+"""Ollama-backed semantic reviewer for Executor candidates.
 
-The reviewer reuses the model configured for the Combiner by default. It is a
-separate call with a review-specific prompt and output schema; it does not call
-the Combiner synthesis function.
+The reviewer uses an independently configured model, separate
+from the Combiner synthesis model.
 """
 
 from __future__ import annotations
@@ -132,7 +131,7 @@ def _validate_payload(raw_content: str) -> dict[str, Any]:
 
 
 class OllamaReviewer:
-    """Evaluate candidate answers using the Combiner's configured Ollama model."""
+    """Evaluate candidate answers using the configured reviewer model."""
 
     def __init__(
         self,
@@ -145,7 +144,7 @@ class OllamaReviewer:
     ) -> None:
         self.model_name = model_name or SUPERVISOR_MODEL
         if not self.model_name:
-            raise ValueError("SUPERVISOR_MODEL or COMBINER_MODEL must identify a reviewer model.")
+            raise ValueError("SUPERVISOR_MODEL must identify a reviewer model.")
         self.client = client or ollama.Client(host=OLLAMA_HOST, timeout=timeout_s)
         self.max_tokens = max_tokens
         self.num_ctx = num_ctx
@@ -171,6 +170,7 @@ class OllamaReviewer:
                         "content": json.dumps(context, ensure_ascii=False, default=str),
                     },
                 ],
+                think=False,
                 stream=False,
                 format=REVIEW_OUTPUT_SCHEMA,
                 options={

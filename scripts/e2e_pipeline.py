@@ -31,6 +31,33 @@ from typing import Any, Callable, Mapping
 from uuid import uuid4
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def configure_component_import_paths(repo_root: Path = REPO_ROOT) -> list[str]:
+    """Add the component source roots needed by the repository's mixed layouts."""
+    paths = [
+        repo_root / "decomposer",
+        repo_root / "router" / "src",
+        repo_root / "executor",
+        repo_root / "combiner-mcp" / "src",
+        repo_root,
+    ]
+    normalized = [str(path.resolve()) for path in paths if path.is_dir()]
+    for value in reversed(normalized):
+        if value in sys.path:
+            sys.path.remove(value)
+        sys.path.insert(0, value)
+    existing = [value for value in os.environ.get("PYTHONPATH", "").split(os.pathsep) if value]
+    os.environ["PYTHONPATH"] = os.pathsep.join(
+        normalized + [value for value in existing if value not in normalized]
+    )
+    return normalized
+
+
+# Running `python scripts/e2e_pipeline.py` puts scripts/ first on sys.path.
+# Configure source roots before any deferred component imports are attempted.
+configure_component_import_paths()
+
 DEFAULT_QUERY = (
     "A charity holds two independent fundraising events. "
     "At a bake sale, it sells 45 cakes for $6 each and spends $70 on supplies. "
@@ -219,7 +246,7 @@ def _check_ollama_models(required_models: set[str], *, timeout_s: float = 5.0) -
 def _load_dependencies(args: argparse.Namespace) -> PipelineDependencies:
     # Imports are deferred so helper tests can run without heavyweight runtime
     # dependencies and so the generated .decomproute.env is loaded first.
-    from decomposer.decomposer import Decomposer
+    from decomposer import Decomposer
     from router import Router
     from router.routing import DEFAULT_BANDIT_DIR
     from executor import execute_workflow
@@ -251,8 +278,8 @@ def _load_dependencies(args: argparse.Namespace) -> PipelineDependencies:
 
 
 def _required_model_tags(combiner_mode: str) -> set[str]:
-    from decomposer.decomposer.planner import DecomposerConfig
-    from executor.execution.config import (
+    from decomposer.planner import DecomposerConfig
+    from execution.config import (
         MODEL_BY_TIER as EXECUTOR_MODEL_BY_TIER,
         COMBINER_MODEL,
         SUPERVISOR_ENABLED,

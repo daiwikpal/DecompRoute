@@ -61,11 +61,17 @@ TEMPERATURE = float(os.getenv("GENERATION_TEMPERATURE", "0.0"))
 MAX_TOKENS = int(os.getenv("GENERATION_MAX_TOKENS", "2048"))
 NUM_CTX = int(os.getenv("GENERATION_NUM_CTX", "8192"))
 
-# Reuse the Combiner's Qwen model for semantic review by default. Set
-# SUPERVISOR_MODEL explicitly only when a different reviewer model is desired.
-COMBINER_MODEL = os.getenv("COMBINER_MODEL", "qwen3:4b-instruct")
+# Combiner synthesis and semantic review use independent model settings.
+COMBINER_MODEL = os.getenv(
+    "COMBINER_MODEL", "qwen3:4b-instruct"
+)
+
 SUPERVISOR_ENABLED = _env_bool("SUPERVISOR_ENABLED", True)
-SUPERVISOR_MODEL = os.getenv("SUPERVISOR_MODEL") or COMBINER_MODEL
+
+# Gemma 4 is the default semantic reviewer.
+SUPERVISOR_MODEL = (
+    os.getenv("SUPERVISOR_MODEL") or "gemma4:12b"
+)
 SUPERVISOR_MAX_TOKENS = _env_int("SUPERVISOR_MAX_TOKENS", 512)
 
 # Hard execution budgets. Preflight also reserves the semantic review call;

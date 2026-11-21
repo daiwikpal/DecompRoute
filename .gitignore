@@ -6,4 +6,7 @@ __pycache__/
 .ipynb_checkpoints/
 *.egg-info/
 build/
+artifacts/e2e/
+executor/execution_outputs/
 dist/
+.decomproute.env

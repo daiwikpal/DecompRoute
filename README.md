@@ -45,6 +45,17 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
+The components use mixed source layouts (`decomposer/`, `router/src/`,
+`executor/`, and `combiner-mcp/src/`). Set their source roots before using
+imports from a terminal:
+
+```bash
+export PYTHONPATH="$PWD/decomposer:$PWD/router/src:$PWD/executor:$PWD/combiner-mcp/src:$PWD${PYTHONPATH:+:$PYTHONPATH}"
+```
+
+The `Orchestration.ipynb` bootstrap cell configures these paths automatically
+and loads `.decomproute.env` when it exists.
+
 The root requirements file installs dependencies for:
 
 - Decomposer
@@ -68,15 +79,24 @@ Select the **DecompRoute** kernel when opening `Orchestration.ipynb`.
 
 ```bash
 python -m pip check
+python scripts/pace/check_imports.py
+bash scripts/pace/validate.sh
 ```
+
+The validation script compiles the source, checks notebook structure and all
+component imports, then runs each component's regression suite and the
+mocked end-to-end orchestration tests. It does not start Ollama or require a
+GPU. The seven Router math-verification cases require the declared
+`math-verify` dependency; on a temporary audit machine without that package,
+`SKIP_ROUTER_MATH_TESTS=1 bash scripts/pace/validate.sh` skips only those cases.
 
 Verify component imports:
 
 ```bash
 python -c "
-from decomposer.decomposer import Decomposer
+from decomposer import Decomposer
 from router import Router
-from executor.executor import execute_workflow
+from executor import execute_workflow
 
 print('DecompRoute installation successful!')
 "
@@ -90,9 +110,22 @@ The Executor and Combiner use local models through Ollama. Start a
 reachable Ollama service and pull the models configured for the
 components you intend to run.
 
-See `executor/README.md` for model-tier defaults, environment variables,
-and PACE setup. See `combiner-mcp/README.md` for Combiner installation and
-model configuration.
+For PACE, start an allocated compute job and run the unified installer:
+
+```bash
+bash scripts/pace/setup.sh
+```
+
+It installs the environment, configures source paths, checks all component
+imports, starts Ollama, downloads the configured model tags, and verifies the
+Router embedding/checkpoint artifacts. The default is a pinned user-space
+Ollama runtime in persistent scratch; set `OLLAMA_MODULE` to a tested PACE
+module only when you explicitly want to use one. To repair only Python
+dependencies and imports without starting Ollama, use
+`bash scripts/pace/setup.sh --python-only`.
+
+See `executor/README.md` for model-tier defaults and execution settings. See
+`combiner-mcp/README.md` for the Combiner protocol and model configuration.
 
 ## Run the integrated example
 

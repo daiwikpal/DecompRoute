@@ -120,7 +120,7 @@ integration. Other nodes continue through the ordinary executor.
 From the repository root:
 
 ```python
-from executor.executor import execute_workflow
+from executor import execute_workflow
 
 workflow_result = execute_workflow(
     decomposition,
@@ -152,12 +152,12 @@ restrictions, and execution records.
 
 ## Relationship to Executor review
 
-The Executor's semantic Reviewer uses `COMBINER_MODEL` by default unless
-`SUPERVISOR_MODEL` overrides it.
-
-Sharing a model setting does not make review a Combiner synthesis call.
-Disabling the optional combiner route does not disable Executor review,
-and enabling that route does not by itself enable or disable review.
+The Executor's semantic Reviewer uses the independent `SUPERVISOR_MODEL`
+setting (default `gemma4:12b`); Combiner synthesis uses `COMBINER_MODEL`
+(default `qwen3:4b-instruct`). They are separate model calls with separate
+responsibilities. Disabling the optional Combiner route does not disable
+Executor review, and enabling that route does not by itself enable or
+disable review.
 
 ## Native MCP tool option
 
