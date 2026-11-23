@@ -14,6 +14,7 @@ from copy import deepcopy
 from .escalation import execute_with_escalation, execute_combiner_node
 from .accounting import summarize_executions
 from .persistence import save_execution_log
+from .prompts import FORMAT_HINTS
 
 
 def execute_workflow(
@@ -26,11 +27,29 @@ def execute_workflow(
     escalation_policy=None,
     enable_combiner: bool = False,
     max_concurrent_nodes: int = 1,
+    include_query_context: bool = False,
+    answer_format: str | None = None,
 ):
     
     if not isinstance(enable_combiner, bool):
         raise TypeError("enable_combiner must be a bool.")
+    if include_query_context is True:
+        query_context_mode = "all"
+    elif include_query_context is False:
+        query_context_mode = "none"
+    elif include_query_context in ("none", "terminal", "all"):
+        query_context_mode = include_query_context
+    else:
+        raise ValueError(
+            "include_query_context must be a bool or one of "
+            "'none', 'terminal', 'all'."
+        )
 
+    if answer_format is not None and answer_format not in FORMAT_HINTS:
+        raise ValueError(
+            f"answer_format must be one of {sorted(FORMAT_HINTS)}"
+        )
+    
     if (
         type(max_concurrent_nodes) is not int
         or max_concurrent_nodes < 1
@@ -168,6 +187,12 @@ def execute_workflow(
         node_for_execution = {
             **node,
             "inputs": resolved_input_records,
+            "is_terminal": node["id"] == terminal_id,
+            "answer_format_hint": (
+                FORMAT_HINTS[answer_format]
+                if answer_format and node["id"] == terminal_id
+                else None
+            ),
         }
 
         task_type = getattr(
@@ -186,6 +211,20 @@ def execute_workflow(
             "output_dir": subtask_dir,
         }
 
+        prompt_context = {}
+        wants_context = (
+            query_context_mode == "all"
+            or (query_context_mode == "terminal" and node["id"] == terminal_id)
+        )
+        if wants_context:
+            prompt_context = {
+                "original_query": decomposition["query"],
+                "parent_nodes": {
+                    parent_id: nodes_by_id[parent_id]
+                    for parent_id in node["depends_on"]
+                },
+            }
+
         use_combiner = (
             enable_combiner
             and task_type == "synthesis"
@@ -199,7 +238,7 @@ def execute_workflow(
                 original_query=decomposition["query"],
             )
 
-        result = execute_with_escalation(**common_kwargs)
+        result = execute_with_escalation(**common_kwargs, **prompt_context)
         result.setdefault(
             "execution_route",
             "ordinary_executor",
@@ -403,6 +442,8 @@ def execute_workflow(
         "exception_node_ids": exception_node_ids,
         "initial_tiers": dict(initial_tiers),
         "combiner_enabled": enable_combiner,
+        "include_query_context": query_context_mode,
+        "answer_format": answer_format,
         "outputs": outputs,
         "node_results": node_results,
         "executions": executions,
