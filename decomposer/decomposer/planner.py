@@ -21,12 +21,12 @@ from .schema import Plan, PlanDraft
 @dataclass
 class DecomposerConfig:
     base_url: str = field(default_factory=lambda: os.environ.get("DECOMP_BASE_URL", "http://localhost:11434/v1"))
-    model: str = field(default_factory=lambda: os.environ.get("DECOMP_MODEL", "qwen2.5:3b"))
+    model: str = field(default_factory=lambda: os.environ.get("DECOMP_MODEL", "qwen2.5:14b"))
     api_key: str = field(default_factory=lambda: os.environ.get("DECOMP_API_KEY", "ollama"))
     temperature: float = 0.0
     retry_temperature: float = 0.4
     max_tokens: int = 1024
-    max_subtasks: int = 6
+    max_subtasks: int = 4
     max_attempts: int = 2
     timeout_s: float = 180.0
     impact: ImpactConfig = field(default_factory=ImpactConfig)

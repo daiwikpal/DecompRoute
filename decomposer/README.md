@@ -22,7 +22,7 @@ outputs/
 
 ```
 pip install -r requirements.txt
-ollama pull qwen2.5:3b
+ollama pull qwen2.5:14b
 python -m pytest
 jupyter lab notebooks/01_decomposer.ipynb
 ```
