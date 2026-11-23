@@ -683,6 +683,8 @@ def execute_with_escalation(
     supervisor: Any | None = None,
     escalation_policy: EscalationPolicy | None = None,
     output_dir: str | Path | None = "execution_outputs",
+    original_query: str | None = None,
+    parent_nodes: dict[str, dict] | None = None,
 ) -> dict:
     """Execute a node under a resolved policy and bounded resource budgets.
 
@@ -703,7 +705,7 @@ def execute_with_escalation(
         raise ValueError(f"Unknown tier {model_tier!r}")
 
     base_id = request_id or node["id"]
-    messages = make_node_messages(node, parent_outputs)
+    messages = make_node_messages(node, parent_outputs, original_query=original_query, parent_nodes=parent_nodes,)
     policy_resolver = escalation_policy or EscalationPolicy()
     policy = policy_resolver.resolve(node, model_tier)
     active_supervisor = supervisor if supervisor is not None else Supervisor()
@@ -745,6 +747,8 @@ def execute_with_escalation(
             request_id=attempt_id,
             save=False,
             candidate_cache=candidate_cache,
+            original_query=original_query,
+            parent_nodes=parent_nodes,
         )
         execution_logs.extend(outcome.get("executions", []))
         
