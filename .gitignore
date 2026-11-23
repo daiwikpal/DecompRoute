@@ -3,3 +3,11 @@ __pycache__/
 *.pyc
 .pytest_cache/
 *.tar
+.DS_Store
+.ipynb_checkpoints/
+*.egg-info/
+build/
+artifacts/e2e/
+executor/execution_outputs/
+dist/
+.decomproute.env

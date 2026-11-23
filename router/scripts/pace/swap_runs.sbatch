@@ -12,10 +12,12 @@
 # share it, which needs ~70 GB (A100-80GB / H100 / H200).
 #
 # Environment overrides:
-#   OLLAMA_DIR       Ollama install (bin/ollama), default ~/scratch/ollama
+#   OLLAMA_DIR       Ollama install directory, default $DECOMPROUTE_DATA_DIR/ollama
 #   OLLAMA_MODELS    model store, default $OLLAMA_DIR/models
 #   OLLAMA_{SMALL,MEDIUM,LARGE}_MODEL   tier models (see src/warmstart/executor.py)
-#   OLLAMA_NUM_PARALLEL   concurrent sequences per model, default 8
+#   SWAP_OLLAMA_NUM_PARALLEL   concurrent sequences per model, default 8
+#   SWAP_OLLAMA_CONTEXT_LENGTH context length, default 8192
+#   SWAP_{SMALL,MEDIUM,LARGE}_MODEL model tags for this experiment
 #   SWAP_WORKERS     queries in flight, default 24
 #SBATCH -J dr-swaps
 #SBATCH -p coc-gpu
@@ -28,16 +30,56 @@
 
 set -euo pipefail
 
-OLLAMA_DIR=${OLLAMA_DIR:-$HOME/scratch/ollama}
-export OLLAMA_MODELS=${OLLAMA_MODELS:-$OLLAMA_DIR/models}
-export OLLAMA_SMALL_MODEL=${OLLAMA_SMALL_MODEL:-qwen3:4b-q4_K_M}
-export OLLAMA_MEDIUM_MODEL=${OLLAMA_MEDIUM_MODEL:-qwen3:14b-q4_K_M}
-export OLLAMA_LARGE_MODEL=${OLLAMA_LARGE_MODEL:-qwen3:32b-q4_K_M}
-export OLLAMA_NUM_PARALLEL=${OLLAMA_NUM_PARALLEL:-8}
-export OLLAMA_CONTEXT_LENGTH=${OLLAMA_CONTEXT_LENGTH:-8192}
+# Resolve and activate the repository-level environment installed by setup.sh.
+if [[ -z "${SLURM_SUBMIT_DIR:-}" ]]; then
+    echo "Submit this script with sbatch from the router/ directory." >&2
+    exit 2
+fi
+REPO_ROOT="$(cd "$SLURM_SUBMIT_DIR/.." && pwd)"
+RUNTIME_ENV="$REPO_ROOT/.decomproute.env"
+if [[ ! -f "$RUNTIME_ENV" ]]; then
+    echo "Missing $RUNTIME_ENV. Run bash scripts/pace/setup.sh from a GPU allocation first." >&2
+    exit 2
+fi
+if ! type module >/dev/null 2>&1; then
+    [[ -r /etc/profile ]] && source /etc/profile || true
+    for module_init in /etc/profile.d/lmod.sh /etc/profile.d/modules.sh /usr/share/Modules/init/bash; do
+        if [[ -r "$module_init" ]]; then
+            # shellcheck disable=SC1090
+            source "$module_init"
+            type module >/dev/null 2>&1 && break
+        fi
+    done
+fi
+if ! command -v conda >/dev/null 2>&1; then
+    if type module >/dev/null 2>&1; then
+        module load anaconda3
+    else
+        echo "Conda is unavailable in this Slurm job; load the anaconda3 module." >&2
+        exit 2
+    fi
+fi
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate decomproute
+# Restore the Ollama runtime, cache locations, and installed component paths.
+# shellcheck disable=SC1090
+source "$RUNTIME_ENV"
+PYTHONPATH="$REPO_ROOT/decomposer:$REPO_ROOT/router/src:$REPO_ROOT/executor:$REPO_ROOT/combiner-mcp/src:$REPO_ROOT${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+
+DECOMPROUTE_DATA_DIR=${DECOMPROUTE_DATA_DIR:-$HOME/scratch/decomproute}
+OLLAMA_DIR=${OLLAMA_DIR:-$DECOMPROUTE_DATA_DIR/ollama}
+OLLAMA_BIN=${OLLAMA_BIN:-$OLLAMA_DIR/bin/ollama}
+[[ -x "$OLLAMA_BIN" ]] || { echo "Ollama binary not found: $OLLAMA_BIN" >&2; exit 2; }
+OLLAMA="$OLLAMA_BIN"
+export OLLAMA_MODELS=${OLLAMA_MODELS:-$DECOMPROUTE_DATA_DIR/ollama_models}
+export OLLAMA_SMALL_MODEL=${SWAP_SMALL_MODEL:-qwen3:4b-q4_K_M}
+export OLLAMA_MEDIUM_MODEL=${SWAP_MEDIUM_MODEL:-qwen3:14b-q4_K_M}
+export OLLAMA_LARGE_MODEL=${SWAP_LARGE_MODEL:-qwen3:32b-q4_K_M}
+export OLLAMA_NUM_PARALLEL=${SWAP_OLLAMA_NUM_PARALLEL:-8}
+export OLLAMA_CONTEXT_LENGTH=${SWAP_OLLAMA_CONTEXT_LENGTH:-8192}
 export OLLAMA_MAX_LOADED_MODELS=3
 export OLLAMA_KEEP_ALIVE=-1
-OLLAMA=$OLLAMA_DIR/bin/ollama
 
 cd "$SLURM_SUBMIT_DIR"
 mkdir -p logs
@@ -79,5 +121,5 @@ warm "$CHEAP_URL" "$OLLAMA_SMALL_MODEL"
 OLLAMA_HOST=${LARGE_URL#http://} "$OLLAMA" ps
 OLLAMA_HOST=${CHEAP_URL#http://} "$OLLAMA" ps
 
-../.venv/bin/python -m warmstart.swap_runs --workers "${SWAP_WORKERS:-24}" \
+python -m warmstart.swap_runs --workers "${SWAP_WORKERS:-24}" \
     --endpoints "large=$LARGE_URL,medium=$CHEAP_URL,small=$CHEAP_URL" "$@"

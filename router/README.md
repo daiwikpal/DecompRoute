@@ -13,7 +13,7 @@ router/
     decompose_pool.py   step 2: run the decomposer once on every pool query
     swap_runs.py        step 3: counterfactual swap runs -> per-subtask, per-tier labels
     fit_bandit.py       step 5: tune reg on val, sweep lambda, offline evaluation
-    executor.py         makeshift plan executor on Ollama (until the team executor lands)
+    executor.py         offline/counterfactual executor used to generate Router training labels
     scoring.py          deterministic answer scorers (mc, numeric, math, qa)
     features.py         step 4: subtask features x, labels and per-tier costs for the bandit
   src/router/           public package (`from router import Router`, `python -m router`):
@@ -32,18 +32,30 @@ logs/                   Slurm and Ollama logs, git-ignored
 
 ## Setup
 
-Use the shared venv at the repo root (see the top-level README). It installs
-`../decomposer` in editable mode, which step 2 imports. Then:
+Use the shared Conda environment from the repository root (see the top-level
+README). The root requirements install both Router and Decomposer in editable
+mode. Activate the environment and install from the repository root, then
+work from `router/` so generated data paths remain relative to this component:
 
 ```
-../.venv/bin/python -m pytest
+# from the repository root
+conda activate decomproute
+python -m pip install -r requirements.txt
+# After the PACE setup has generated it, load shared runtime/cache settings.
+if [ -f .decomproute.env ]; then source .decomproute.env; fi
+cd router
+python -m pytest -q
 ```
+
+The commands below assume the shared environment is installed; the PACE
+Slurm scripts activate it automatically from `.decomproute.env`. For local
+commands, activate `decomproute` and run them from `router/`.
 
 ## Step 1: build the query pool
 
 ```
-../.venv/bin/python -m warmstart.build_pool            # 2,000 queries -> data/
-../.venv/bin/python -m warmstart.build_pool --counts mmlu_pro=20,math=10,gsm8k=10,hotpotqa=10 --out-dir data/smoke
+python -m warmstart.build_pool            # 2,000 queries -> data/
+python -m warmstart.build_pool --counts mmlu_pro=20,math=10,gsm8k=10,hotpotqa=10 --out-dir data/smoke
 ```
 
 The first full run downloads about 340 MB from the Hugging Face Hub (mostly
@@ -100,9 +112,11 @@ Queries whose planner calls all failed at the transport level are not written,
 so a rerun retries them. Plans the decomposer couldn't repair are written as
 its single-node fallback (`is_fallback: true`).
 
-On PACE, the Slurm script serves the planner with Ollama on one GPU. One-time
-setup: unpack an Ollama release (`ollama-linux-amd64.tar.zst` from GitHub) into
-`~/scratch/ollama` so `~/scratch/ollama/bin/ollama` exists. Then, from
+On PACE, run the repository-level setup first from an allocated GPU node:
+`bash scripts/pace/setup.sh` (see the root README). This installs the shared
+Conda environment, the pinned user-space Ollama binary, and the configured
+model/cache directories under `~/scratch/decomproute`. The Slurm scripts below
+reuse that setup and the generated `.decomproute.env`; submit them from
 `router/`:
 
 ```
@@ -113,7 +127,7 @@ sbatch -p coc-gpu -t 1:00:00 scripts/pace/decompose.sbatch      # all 2,000 -> d
 
 Elsewhere, start any OpenAI-compatible server (e.g. `ollama serve` with
 `OLLAMA_CONTEXT_LENGTH=8192`, since HotpotQA prompts reach ~2.9k tokens) and
-run `../.venv/bin/python -m warmstart.decompose_pool`. Use `DECOMP_BASE_URL`
+run `python -m warmstart.decompose_pool`. Use `DECOMP_BASE_URL`
 and `DECOMP_MODEL` (or `--base-url` / `--model`) to point it elsewhere.
 
 With `qwen2.5:3b` on one V100 and 8 concurrent requests, throughput is about
@@ -141,8 +155,9 @@ subtask on that tier (`labels[*][large] = q_ref`). Output: `data/swaps.jsonl`
 | medium | `qwen3:14b-q4_K_M` (`OLLAMA_MEDIUM_MODEL`) |
 | large | `qwen3:32b-q4_K_M` (`OLLAMA_LARGE_MODEL`) |
 
-The executor in `src/warmstart/executor.py` is a stand-in until the team's
-executor lands:
+The `src/warmstart/executor.py` module is a simplified counterfactual runner
+used to generate Router training labels. It is separate from the integrated
+runtime DAG Executor in the repository-level `executor/` component:
 
 - **Subtask inputs:** a subtask sees its description, with `{output_name}`
   references filled in, plus its parents' results. The terminal node also sees
@@ -164,6 +179,7 @@ Scorers (`src/warmstart/scoring.py`):
 Every gold answer in the pool scores as correct against itself.
 
 ```
+mkdir -p logs
 sbatch -t 1:00:00 scripts/pace/swap_runs.sbatch --limit 20 --out data/pilot/swaps.jsonl
 sbatch -t 8:00:00 scripts/pace/swap_runs.sbatch          # all 2,000; resubmit to resume
 ```
@@ -175,7 +191,7 @@ for i in 0 1 2 3 4; do
   sbatch -J dr-swaps-$i -p ice-gpu --gres=gpu:1 -C "H100|H200" -c 12 -t 2:00:00 scripts/pace/swap_runs.sbatch \
     --shard $i/5 --out data/swaps/shard$i.jsonl --cache data/swaps/shard$i.sqlite
 done
-../.venv/bin/python -m warmstart.swap_runs --merge data/swaps/shard*.jsonl --out data/swaps.jsonl
+python -m warmstart.swap_runs --merge data/swaps/shard*.jsonl --out data/swaps.jsonl
 ```
 
 Shards are assigned by a hash of the qid, so a resubmitted shard resumes the same
@@ -184,12 +200,16 @@ file on Lustre isn't safe.
 
 The job wants 2 GPUs with ~48 GB each: large on one, small and medium on the
 other. With one 80 GB GPU (`--gres=gpu:a100:1 -C A100-80GB`) all three tiers
-share it. The 2,000 plans need about 36k calls, 21k of them on large.
+share it. The 2,000 plans need about 36k calls, 21k of them on large. These
+model/context/concurrency defaults are specific to the offline training job;
+`SWAP_SMALL_MODEL`, `SWAP_MEDIUM_MODEL`, `SWAP_LARGE_MODEL`,
+`SWAP_OLLAMA_CONTEXT_LENGTH`, and `SWAP_OLLAMA_NUM_PARALLEL` override them.
+The 32B tier is not intended for the 16 GB V100 used by the integrated runtime.
 
 ## Step 4: features (router input x)
 
 ```
-HF_HOME=~/scratch/huggingface ../.venv/bin/python -m warmstart.features
+HF_HOME="${HF_HOME:-$HOME/scratch/decomproute/huggingface}" python -m warmstart.features
 # options: --swaps --plans --out data/features --model BAAI/bge-small-en-v1.5 --pca-dim 64 --batch-size 64 --device cpu
 ```
 
@@ -214,7 +234,7 @@ Outputs in `data/features/`:
 ## Step 5: fit the bandit (LinUCB warm start)
 
 ```
-../.venv/bin/python -m warmstart.fit_bandit
+python -m warmstart.fit_bandit
 # options: --features data/features/features.npz --plans data/plans.jsonl --out data/bandit --seed 0
 ```
 
@@ -242,7 +262,9 @@ Outputs in `data/bandit/`:
 ## Step 6: router component (callable per-subtask picker)
 
 `router.Router` wraps the trained `LinUCB` + `Featurizer` into a
-per-subtask model picker. It only *decides* — the executor runs the models:
+per-subtask model picker. It only *decides* — the integrated runtime Executor
+runs the models. The example below uses `warmstart.executor.execute_plan` for
+offline counterfactual label generation:
 
 ```python
 router = Router.load()                        # data/bandit + data/features, lam from results.json
@@ -251,8 +273,9 @@ tier = router.route_subtask(query, subtask).tier  # lone subtask (needs reach/is
 assign = router(plan)                         # {sid: tier} -> the executor's assign argument
 results = execute_plan(plan_dict, chat, assign, scorer)
 
-# online feedback: reward each routed subtask (supervisor verdict, or the
-# final-answer score broadcast to all of them), then persist the bandit
+# online feedback: the integrated pipeline converts eligible, conclusive
+# Supervisor reviews of the original Router-assigned tier to binary rewards.
+# Forced decisions and Combiner synthesis nodes are excluded.
 router.update(decisions, rewards)             # rewards = {sid: 0.0|1.0}
 router.save("data/bandit/linucb.npz")
 ```
@@ -265,5 +288,5 @@ exploration for online use.
 Routing-only CLI:
 
 ```
-HF_HOME=~/scratch/huggingface ../.venv/bin/python -m router --qid gsm8k-01380 [--force terminal,first] [--lam 0.15] [--json]
+HF_HOME="${HF_HOME:-$HOME/scratch/decomproute/huggingface}" python -m router --qid gsm8k-01380 [--force terminal,first] [--lam 0.15] [--json]
 ```
