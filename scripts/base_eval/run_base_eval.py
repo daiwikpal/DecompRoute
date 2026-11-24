@@ -271,9 +271,15 @@ def load_hf_rows(dataset_key: str, cfg: dict[str, Any], cache_dir: Path) -> list
     kwargs: dict[str, Any] = {"split": cfg["split"], "cache_dir": str(cache_dir)}
     if cfg.get("config"):
         kwargs["name"] = cfg["config"]
-    # Only enable dataset repository code for datasets explicitly marked trusted.
-    if cfg.get("trust_remote_code", False):
+    # MBPP's Hugging Face repository requires its dataset loading script.
+    # Keep this exception narrow: do not trust remote code for other datasets.
+    if dataset_key == "mbpp":
         kwargs["trust_remote_code"] = True
+    print(
+        f"[dataset] loading {dataset_key}; "
+        f"trust_remote_code={kwargs.get('trust_remote_code', False)}",
+        flush=True,
+    )
     dataset = load_dataset(cfg["path"], **kwargs)
     for idx, row in enumerate(dataset):
         records.append(normalize_record(dataset_key, dict(row), idx))
