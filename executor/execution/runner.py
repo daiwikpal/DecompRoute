@@ -23,10 +23,13 @@ def execute_node(
     output_dir: str | Path = "execution_outputs",
     save: bool = True,
     candidate_cache: dict[tuple, ExecutionRecord] | None = None,
+    original_query: str | None = None,
+    parent_nodes: dict[str, dict] | None = None,
 ) -> dict:
     """Execute a node; ensemble reuses eligible successful model records."""
     node_id = node.get("id") if isinstance(node, dict) else None
-    messages = make_node_messages(node, parent_outputs)
+    messages = make_node_messages(node, parent_outputs, original_query=original_query, parent_nodes=parent_nodes,)
+    node["query_context"] = original_query
     effective_id = request_id or node_id
     
     # These match the defaults currently used by every candidate call below.
