@@ -1,0 +1,20 @@
+cfg,dataset,questions,subtasks,escalated_subtasks,dependents,dependents_ok,escalation_rate_pct,dependency_input_availability_pct
+"Combiner, ctx=all, hints",gsm8k,40,96,19,42,42,19.791666666666668,100.0
+"No combiner, ctx=all",gsm8k,40,93,19,40,40,20.43010752688172,100.0
+"No combiner, ctx=none",gsm8k,40,93,19,39,39,20.43010752688172,100.0
+"No combiner, ctx=terminal",gsm8k,50,122,19,55,55,15.573770491803279,100.0
+"Combiner, ctx=all, hints",sst2,40,40,3,0,0,7.5,
+"No combiner, ctx=terminal",sst2,40,40,3,0,0,7.5,
+"Combiner, ctx=all, hints",hotpotqa,40,40,3,0,0,7.5,
+"No combiner, ctx=all",hotpotqa,40,40,4,0,0,10.0,
+"No combiner, ctx=none",hotpotqa,40,40,3,0,0,7.5,
+"No combiner, ctx=terminal",hotpotqa,40,40,4,0,0,10.0,
+"Combiner, ctx=all, hints",humaneval,40,40,33,0,0,82.5,
+"No combiner, ctx=all",humaneval,40,40,33,0,0,82.5,
+"No combiner, ctx=none",humaneval,40,40,33,0,0,82.5,
+"No combiner, ctx=terminal",humaneval,40,40,33,0,0,82.5,
+"No combiner, ctx=all",math,39,73,29,28,28,39.726027397260275,100.0
+"No combiner, ctx=terminal",math,40,73,35,27,27,47.945205479452056,100.0
+"Combiner, ctx=all, hints",musique,50,50,25,0,0,50.0,
+"No combiner, ctx=all",musique,50,50,24,0,0,48.0,
+"No combiner, ctx=terminal",musique,50,50,25,0,0,50.0,

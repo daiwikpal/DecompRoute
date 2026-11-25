@@ -1,0 +1,5 @@
+dataset,paired_questions,acc_with_combiner,acc_without_combiner,synthesis_improvement_pts,fixed_by_combiner,broken_by_combiner,sign_test_p,extra_tokens,extra_wall_s
+gsm8k,40,70.0,62.5,7.499999999999996,3,0,0.25,-184.7,-125.92873678207397
+hotpotqa,40,57.49999999999999,65.0,-7.500000000000007,1,4,0.375,-398.85,-105.11869345903396
+humaneval,40,77.5,80.0,-2.500000000000002,0,1,1.0,58.85,14.319862532615662
+musique,50,50.0,52.0,-2.0000000000000018,4,5,1.0,-1118.32,-8.727256450653076
