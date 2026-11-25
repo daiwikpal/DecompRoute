@@ -38,8 +38,11 @@ class FakeRouter:
         return {node["id"]: FakeDecision(node["id"], forced=(node["id"] == "s1"))
                 for node in plan["subtasks"]}
 
-    def update(self, decisions, rewards):
+    def update(self, decisions, rewards):  # legacy API, kept for compat
         self.updated = dict(rewards)
+
+    def update_arms(self, decisions, items):
+        self.updated = list(items)
 
     def save(self, path):
         path = Path(path)
@@ -73,6 +76,16 @@ def _dependencies(include_synthesis=False):
                         for node in plan_arg["subtasks"]}
         if kwargs.get("enable_combiner"):
             node_results["s3"] = {"execution_route": "combiner"}
+        # supervised attempts: s2 fails on small then succeeds on medium
+        node_results["s2"] = {
+            "execution_route": "model",
+            "escalation": {"attempts": [
+                {"purpose": "execution", "tier": "small",
+                 "supervision": {"router_feedback": {"is_correct": False, "confidence": 0.9}}},
+                {"purpose": "execution", "tier": "medium",
+                 "supervision": {"router_feedback": {"is_correct": True, "confidence": 0.7}}},
+            ]},
+        }
         return {
             "status": "succeeded", "needs_review": False, "error": None,
             "final_answer": "The results are 200, 240, and 440.",
@@ -141,7 +154,7 @@ def test_router_rewards_skip_forced_and_combiner_feedback():
 
 def test_required_model_tags_use_executor_module_layout():
     tags = e2e._required_model_tags("dag")
-    assert "qwen2.5:3b" in tags
+    assert "qwen2.5:14b" in tags
     assert "gemma4:12b" in tags
 
 
@@ -154,7 +167,7 @@ def test_run_pipeline_none_mode_with_fake_components(tmp_path, monkeypatch):
     assert report["checks"]["expected_numbers"]["passed"] is True
     assert report["combiner"]["mode"] == "none"
     assert calls["execute_kwargs"]["enable_combiner"] is False
-    assert report["router_feedback"]["rewards"] == {"s2": 0.0}
+    assert [u["tier"] for u in report["router_feedback"]["updates"]] == ["small", "medium"]
     assert router.updated is None
     assert (Path(report["output_dir"]) / "report.json").is_file()
 
@@ -193,7 +206,8 @@ def test_run_pipeline_saves_router_update_separately(tmp_path, monkeypatch):
     assert (checkpoint_dir / "linucb.npz").read_bytes() == b"fake-bandit-checkpoint"
     assert json.loads((checkpoint_dir / "results.json").read_text()) == {"baseline": True}
     assert report["router_update"]["baseline_overwritten"] is False
-    assert router.updated == {"s2": 0.0}
+    assert [(u["sid"], u["tier"], u["reward"], u["source"]) for u in router.updated] == [
+        ("s2", "small", 0.0, "assigned"), ("s2", "medium", 1.0, "escalated")]
 
 
 def test_load_runtime_env_respects_existing_shell_override(tmp_path, monkeypatch):
