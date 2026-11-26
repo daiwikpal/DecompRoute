@@ -9,6 +9,18 @@ DecompRoute/
 └── executor/
     ├── README.md
     ├── requirements.txt
+    ├── Evaluations
+    │   ├── analysis
+    │   ├── benchmark_runs
+    │   │   └── <run-name>/
+    │   │       ├── results.jsonl
+    │   │       ├── calls.jsonl
+    │   │       ├── eval_summary.csv
+    │   │       └── run.log
+    │   ├── evaluate.py
+    │   ├── Evaluation_Script.ipynb
+    │   ├── ollama_meter.py
+    │   ├── run_benchmark.py
     ├── executor.py
     ├── 00_PACE_environment_and_model_serving.ipynb
     ├── tests/
@@ -50,6 +62,7 @@ DecompRoute/
 | `requirements.txt` | Runtime and analysis dependencies: the Ollama client, jsonschema for result-schema validation, and pandas and Hugging Face datasets for optional analysis workflows. |
 | `execution_outputs/` | Example workflow output records already produced by the executor. New workflow results are saved here by the orchestration example. |
 | `tests/` | Executor regression tests covering escalation, policy, review, supervision, workflow integration, and optional combiner integration. Run with pytest. |
+| `Evaluations/` | Benchmark runner, Ollama call metering, run scoring, and the notebook that produces result tables and images. Raw runs are saved in `benchmark_runs/` and derived outputs in `analysis/`. |
 
 ## Models and routing
 
@@ -142,6 +155,7 @@ workflow_result = execute_workflow(
     stop_on_review=False,
     max_concurrent_nodes=2,
     enable_combiner=False,
+    include_query_context="all",         # "none", "terminal", or "all"
 )
 
 print("Status:", workflow_result["status"])
