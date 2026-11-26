@@ -52,6 +52,12 @@ def test_score(scorer, gold, pred, expected):
     assert score(scorer, gold, pred, MC_QUERY) is expected
 
 
+@pytest.mark.parametrize("scorer", ["mc", "numeric", "math", "qa"])
+def test_score_none_pred(scorer):
+    # a failed call has no final answer -> unparsed, not a crash
+    assert score(scorer, "x", None, MC_QUERY) is None
+
+
 def test_normalize_qa():
     assert normalize_qa("The  Eiffel Tower!") == "eiffel tower"
 

@@ -114,7 +114,9 @@ def score_qa(gold: str, pred: str) -> bool | None:
     return any(p[i : i + len(g)] == g for i in range(len(p) - len(g) + 1))
 
 
-def score(scorer: str, gold: str, pred: str, query: str = "") -> bool | None:
+def score(scorer: str, gold: str, pred: str | None, query: str = "") -> bool | None:
+    if pred is None:
+        return None
     if scorer == "mc":
         return score_mc(gold, pred, query)
     if scorer == "numeric":
