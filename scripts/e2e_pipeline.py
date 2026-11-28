@@ -401,6 +401,8 @@ def run_pipeline(
                 "synthesis, or rerun with a query that decomposes into independent branches."
             )
 
+        from router.feedback import rewards_from_workflow
+
         # 2. Router assigns one tier per subtask. Keep the Decision objects
         # alive: LinUCB needs each original feature vector for online updates.
         router = deps.router_loader(
@@ -476,27 +478,19 @@ def run_pipeline(
         feedback = workflow_result.get("router_feedback", {})
         if not isinstance(feedback, Mapping):
             raise PipelineError("workflow_result.router_feedback must be a mapping keyed by subtask ID.")
-        combiner_excluded_ids = {
-            node_id
-            for node_id, node_result in workflow_result.get("node_results", {}).items()
-            if node_result.get("execution_route") == "combiner"
-        }
-        rewards, skipped_feedback = build_router_rewards(
-            decisions,
-            feedback,
-            excluded_subtask_ids=combiner_excluded_ids,
-        )
+        # Credit every supervised tier, incl. escalated/cross-checked ones
+        # (router_feedback alone only covers the assigned tier).
+        updates = rewards_from_workflow(decisions, workflow_result)
         report["router_feedback"] = {
             "feedback": dict(feedback),
-            "rewards": rewards,
-            "skipped": skipped_feedback,
+            "updates": updates,
             "received_count": len(feedback),
-            "updated_decision_count": len(rewards),
+            "updated_decision_count": len({u["sid"] for u in updates}),
         }
         _write_json(run_dir / "router_feedback.json", report["router_feedback"])
 
-        if args.update_router and rewards:
-            router.update(decisions, rewards)
+        if args.update_router and updates:
+            router.update_arms(decisions, updates)
             checkpoint_dir = _copy_router_checkpoint(
                 router,
                 Path(deps.router_bandit_dir),
@@ -506,7 +500,7 @@ def run_pipeline(
                 "updated": True,
                 "checkpoint_dir": str(checkpoint_dir),
                 "checkpoint_file": str(checkpoint_dir / "linucb.npz"),
-                "reward_count": len(rewards),
+                "reward_count": len(updates),
                 "baseline_overwritten": False,
             }
         else:

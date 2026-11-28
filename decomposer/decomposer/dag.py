@@ -1,6 +1,7 @@
 """Validation, repair and dependency-impact scoring for planner output."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 import networkx as nx
@@ -19,6 +20,23 @@ from .schema import (
 
 class PlanError(ValueError):
     """The draft cannot be turned into a valid DAG."""
+
+
+# Reading-comprehension queries (e.g. HotpotQA) carry their source text after this
+# header; the number check looks only at the question before it.
+CONTEXT_MARKER = "Context paragraphs:"
+_NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
+_FIRST_OPTION = re.compile(r"\n\s*A[.)] ")  # start of a multiple-choice option list
+
+
+def _numbers(text: str) -> set[str]:
+    return {n.replace(",", "").rstrip(".") for n in _NUMBER.findall(text)}
+
+
+def _question_text(query: str) -> str:
+    """The question itself, without context paragraphs or multiple-choice options."""
+    question = query.split(CONTEXT_MARKER, 1)[0]
+    return _FIRST_OPTION.split(question, 1)[0]
 
 
 @dataclass(frozen=True)
@@ -48,8 +66,6 @@ def repair_draft(query: str, draft: PlanDraft, max_subtasks: int) -> tuple[PlanD
 
     if not subtasks:
         raise PlanError("plan has no subtasks")
-    if len(subtasks) > max_subtasks:
-        raise PlanError(f"plan has {len(subtasks)} subtasks, limit is {max_subtasks}")
 
     ids = [s.id for s in subtasks]
     dupes = sorted({i for i in ids if ids.count(i) > 1})
@@ -80,6 +96,14 @@ def repair_draft(query: str, draft: PlanDraft, max_subtasks: int) -> tuple[PlanD
     if not nx.is_directed_acyclic_graph(G):
         raise PlanError(f"dependency cycle: {nx.find_cycle(G)}")
 
+    # Subtasks never see the original question, so every number in it must be
+    # copied into some description. Dropped numbers are the main way plans for
+    # math word problems go wrong; a single node runs the query as-is instead.
+    if len(subtasks) > 1:
+        missing = _numbers(_question_text(query)) - _numbers(" ".join(s.description for s in subtasks))
+        if missing:
+            raise PlanError(f"numbers from the question missing from every subtask: {sorted(missing)}")
+
     # The plan must end in exactly one terminal node. In a finite DAG every node
     # reaches some sink, so a single sink means every subtask feeds the answer.
     sinks = [s.id for s in subtasks if G.out_degree(s.id) == 0]
@@ -99,6 +123,10 @@ def repair_draft(query: str, draft: PlanDraft, max_subtasks: int) -> tuple[PlanD
             )
         )
         issues.append(f"added synthesis node {final_id} joining sinks {sinks}")
+
+    # Checked last so the added synthesis node counts towards the limit.
+    if len(subtasks) > max_subtasks:
+        raise PlanError(f"plan has {len(subtasks)} subtasks, limit is {max_subtasks}")
 
     return PlanDraft(subtasks=subtasks), issues
 

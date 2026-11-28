@@ -89,6 +89,42 @@ def test_too_many_subtasks_rejected():
         plan_from(*[(f"s{i}", []) for i in range(4)], max_subtasks=3)
 
 
+def test_synthesis_node_counts_towards_limit():
+    # three sinks plus the added s_final is four subtasks
+    with pytest.raises(PlanError, match="limit"):
+        plan_from(("s1", []), ("s2", []), ("s3", []), max_subtasks=3)
+    plan, _ = plan_from(("s1", []), ("s2", []), ("s3", []), max_subtasks=4)
+    assert len(plan) == 4
+
+
+def described(query, *descriptions):
+    """A chain s1 -> s2 -> ... with the given descriptions, repaired and built."""
+    d = draft(*[(f"s{i}", [f"s{i - 1}"] if i > 1 else []) for i in range(1, len(descriptions) + 1)])
+    for s, text in zip(d.subtasks, descriptions):
+        s.description = text
+    d, _ = repair_draft(query, d, 6)
+    return build_plan(query, d)
+
+
+def test_numbers_dropped_from_question_rejected():
+    query = "Billy weighs 9 pounds more than Brad. Brad weighs 5 pounds more than Carl. Carl weighs 1,450 pounds."
+    with pytest.raises(PlanError, match=r"\['5'\]"):
+        described(query, "Carl weighs 1450 pounds. How much does Brad weigh?", "Add 9 to {brad}.")
+    described(query, "Carl weighs 1450 pounds and Brad 5 more. Brad's weight?", "Add 9 to {brad}.")
+
+
+def test_number_check_ignores_options_and_context():
+    mc = "Which is largest?\n\nA. 10\nB. 20\nC. 30"
+    described(mc, "Compare the options.", "Pick the letter.")
+    hotpot = "Who wrote it?\n\nContext paragraphs:\n\nBook: written in 1999 by Ann."
+    described(hotpot, "Find the book.", "Find its author.")
+
+
+def test_single_node_skips_number_check():
+    plan, _ = plan_from(("s1", []))
+    assert len(plan) == 1  # description is replaced by the query, nothing to check
+
+
 def test_single_node_uses_original_query():
     plan, _ = plan_from(("s1", []))
     assert plan.get("s1").description == QUERY

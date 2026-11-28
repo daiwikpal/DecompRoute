@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 *.egg-info/
+
+# Local experiments: test scripts, data, PACE jobs and their results
+eval/

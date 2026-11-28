@@ -111,9 +111,9 @@ class Router:
                     f"from {rj} ({e}); pass lam explicitly") from e
         return cls(bandit, featurizer, lam, force_large)
 
-    def _decide(self, query: str, feats: list[dict]) -> list[Decision]:
+    def _decide(self, query: str, feats: list[dict], plan_ctx: dict | None = None) -> list[Decision]:
         """feats: dicts with id/description/reach/is_bottleneck/is_terminal/depends_on."""
-        X = self.featurizer.transform(query, feats)
+        X = self.featurizer.transform(query, feats, plan_ctx)
         force = np.array(
             [("terminal" in self.force_large and f["is_terminal"])
              or ("first" in self.force_large and not (f.get("depends_on") or []))
@@ -140,14 +140,14 @@ class Router:
         if any("reach" not in s or "is_bottleneck" not in s for s in subtasks):
             impact = compute_impact(_graph(subtasks), plan["terminal_id"])
         feats = [
-            {"id": s["id"], "description": s["description"],
+            {**s,
              "reach": s["reach"] if "reach" in s else impact[s["id"]]["reach"],
              "is_bottleneck": s["is_bottleneck"] if "is_bottleneck" in s else impact[s["id"]]["is_bottleneck"],
              "is_terminal": s.get("is_terminal", s["id"] == plan["terminal_id"]),
              "depends_on": s.get("depends_on") or []}
             for s in subtasks
         ]
-        return {d.sid: d for d in self._decide(plan["query"], feats)}
+        return {d.sid: d for d in self._decide(plan["query"], feats, plan)}
 
     def route_subtask(self, query: str, subtask) -> Decision:
         """Route one subtask without its plan. Needs reach/is_bottleneck/
@@ -174,6 +174,17 @@ class Router:
                 continue
             d = decisions[sid]
             self.bandit.update(d.x, self.bandit.tiers.index(d.tier), reward)
+
+    def update_arms(self, decisions: dict[str, Decision], items: list[dict]) -> None:
+        """Credit arbitrary tiers (e.g. escalated/cross-checked) — items from
+        feedback.rewards_from_workflow; the subtask's context x is reused."""
+        for item in items:
+            sid = item.get("sid")
+            if sid not in decisions or item.get("tier") not in self.bandit.tiers:
+                continue
+            self.bandit.update(decisions[sid].x,
+                               self.bandit.tiers.index(item["tier"]),
+                               float(item["reward"]))
 
     def save(self, path: str | Path) -> None:
         self.bandit.save(path)
