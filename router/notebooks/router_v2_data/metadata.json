@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "test_questions": 250,
+  "questions_by_dataset": {
+    "mmlu_pro": 100,
+    "gsm8k": 50,
+    "math": 50,
+    "hotpotqa": 50
+  },
+  "parameter_billions_by_model": {
+    "qwen2.5:14b": 14,
+    "qwen3:4b-q4_K_M": 4,
+    "qwen3:14b-q4_K_M": 14,
+    "qwen3:32b-q4_K_M": 32,
+    "qwen3:4b-instruct": 4,
+    "gemma4:12b": 12
+  },
+  "split": "test",
+  "seed": 0,
+  "alpha": 0,
+  "supervisor_in_live_policies": true,
+  "combiner_in_live_policies": true,
+  "escalation": "off",
+  "cost_unit": "thousands of (billions of parameters x tokens) per question"
+}

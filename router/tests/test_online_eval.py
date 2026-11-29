@@ -58,10 +58,10 @@ class FakeRouter:
             path.write_bytes(b"npz")
 
 
-def fake_workflow(correct=True):
+def fake_workflow(correct=True, combiner=False):
     def run(p, tiers, **kw):
         assert kw["include_query_context"] == "all"
-        assert kw["enable_combiner"] is False
+        assert kw["enable_combiner"] is combiner
         assert kw["max_concurrent_nodes"] == 1
         assert kw["answer_format"] == "numeric"
         for lvl in ("low", "high", "very_high"):
@@ -74,6 +74,7 @@ def fake_workflow(correct=True):
             "router_feedback": {"s1": {"is_correct": correct, "confidence": 0.8}},
             "node_results": {"s1": {
                 "status": "succeeded",
+                "execution_route": "combiner" if combiner else "ordinary_executor",
                 "escalation": {"attempts": [
                     {"purpose": "execution", "tier": "small",
                      "supervision": {"router_feedback":
@@ -89,10 +90,22 @@ def fake_workflow(correct=True):
     return run
 
 
-def args(tmp_path, plans, mode, out, escalation="off"):
+def args(tmp_path, plans, mode, out, escalation="off", combiner=False):
     return Namespace(plans=plans, split="test", bandit_dir=None, features_dir=None,
                      mode=mode, alpha=0.0, seed=0, limit=None, out=out,
-                     checkpoint_dir=None, escalation=escalation)
+                     checkpoint_dir=None, escalation=escalation, combiner=combiner)
+
+
+def test_combiner_nodes_do_not_update_router(tmp_path):
+    router = FakeRouter()
+    out = tmp_path / "adaptive.jsonl"
+    online_eval.eval_run(
+        args(tmp_path, write_plans(tmp_path), "adaptive", out, combiner=True),
+        router=router, execute_workflow=fake_workflow(combiner=True),
+    )
+    assert router.updates == []
+    recs = read_jsonl(out)
+    assert recs and all(r["combiner_enabled"] and r["combiner_node_ids"] == ["s1"] for r in recs)
 
 
 def test_frozen_never_updates(tmp_path):

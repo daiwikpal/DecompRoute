@@ -62,27 +62,31 @@ def default_execute_workflow():
 
 
 def run_question(row: dict, router, execute_workflow, run_dir: Path,
-                 escalation: bool = False) -> dict:
+                 escalation: bool = False, combiner: bool = False,
+                 score_answer=None) -> dict:
     """Route + execute one plan; returns the jsonl record (no update here)."""
     from router.feedback import rewards_from_workflow
     plan = row["plan"]
+    started = time.perf_counter()
     decisions = router.route_plan(plan)
     tiers = {sid: d.tier for sid, d in decisions.items()}
     result = execute_workflow(
         plan, tiers,
-        output_dir=str(run_dir),
+        output_dir=str(run_dir) if run_dir is not None else None,
         stop_on_review=False,
         escalation_policy=escalation_policy(escalation),
         supervisor=None,
         include_query_context="all",
         answer_format=row["scorer"],
         max_concurrent_nodes=1,
-        enable_combiner=False,
+        enable_combiner=combiner,
     )
-    from .scoring import score
+    route_execute_wall_s = time.perf_counter() - started
+    if score_answer is None:
+        from .scoring import score as score_answer
     final = result.get("final_answer")
-    correct = score(row["scorer"], row["answer"], None if final is None else str(final),
-                    plan["query"])
+    correct = score_answer(row["scorer"], row["answer"], None if final is None else str(final),
+                           plan["query"])
     updates = rewards_from_workflow(decisions, result)
     skipped = {sid: "no_conclusive_review"
                for sid in decisions
@@ -91,6 +95,9 @@ def run_question(row: dict, router, execute_workflow, run_dir: Path,
         "qid": row["qid"],
         "source": row["source"],
         "scorer": row["scorer"],
+        "combiner_enabled": combiner,
+        "combiner_node_ids": [sid for sid, node in (result.get("node_results") or {}).items()
+                              if node.get("execution_route") == "combiner"],
         "tiers": tiers,
         "decisions": {sid: {"p": d.p, "utility": d.utility, "x": d.x.tolist()}
                       for sid, d in decisions.items()},
@@ -101,6 +108,7 @@ def run_question(row: dict, router, execute_workflow, run_dir: Path,
         "skipped": skipped,
         "executions": result.get("executions") or [],
         "wall_clock_s": (result.get("accounting") or {}).get("workflow_wall_clock_s"),
+        "route_execute_wall_s": route_execute_wall_s,
         "accounting_complete": (result.get("accounting") or {}).get("complete"),
         "status": result.get("status"),
     }
@@ -142,6 +150,8 @@ def eval_run(args, router=None, execute_workflow=None) -> int:
     run_dir = out_path.parent / "runs"
     rows = ordered_rows(args.plans, args.split, args.seed)
     done_recs = read_jsonl(out_path)
+    if any(r.get("combiner_enabled", False) != args.combiner for r in done_recs):
+        raise ValueError("Cannot resume with a different combiner setting; use a new --out file.")
     done = {r["qid"] for r in done_recs}
     rows = [r for r in rows if r["qid"] not in done]
     if args.limit is not None:
@@ -163,7 +173,7 @@ def eval_run(args, router=None, execute_workflow=None) -> int:
     with open(out_path, "a") as out:
         for i, row in enumerate(rows, 1):
             rec = run_question(row, router, execute_workflow, run_dir / row["qid"],
-                               escalation=args.escalation == "on")
+                               escalation=args.escalation == "on", combiner=args.combiner)
             rec["mode"], rec["alpha"], rec["escalation"] = args.mode, args.alpha, args.escalation
             if args.mode == "adaptive" and rec["updates"]:
                 router.update_arms(
@@ -331,6 +341,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--features-dir", type=Path, default=PROJECT_DIR / "data/features")
     ap.add_argument("--mode", choices=["frozen", "adaptive"], default="frozen")
     ap.add_argument("--escalation", choices=["off", "on"], default="off")
+    ap.add_argument("--combiner", action="store_true",
+                    help="use the existing combiner for multi-parent synthesis nodes")
     ap.add_argument("--alpha", type=float, default=0.0)
     ap.add_argument("--lam", type=float, default=None,
                     help="cost weight override (default: read from results.json)")

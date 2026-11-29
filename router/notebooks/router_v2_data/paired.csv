@@ -1,0 +1,11 @@
+baseline,candidate,dataset,n,wins,losses,ties,accuracy_delta_pp,exact_mcnemar_p,cost_delta_k_per_q
+frozen_v1,frozen_v2,all,250,28,7,215,8.4,0.0005082604475319386,18.002112
+frozen_v2,adaptive_v2,all,250,6,5,239,0.4,1.0,0.7493040000000004
+frozen_v1,frozen_v2,gsm8k,50,6,3,41,6.0,0.5078125,14.792399999999999
+frozen_v2,adaptive_v2,gsm8k,50,1,4,45,-6.0,0.375,-1.5385199999999999
+frozen_v1,frozen_v2,hotpotqa,50,1,0,49,2.0,1.0,35.74364
+frozen_v2,adaptive_v2,hotpotqa,50,0,0,50,0.0,1.0,3.0151999999999997
+frozen_v1,frozen_v2,math,50,8,0,42,16.0,0.0078125,10.929
+frozen_v2,adaptive_v2,math,50,1,1,48,0.0,1.0,-1.5288399999999982
+frozen_v1,frozen_v2,mmlu_pro,100,13,4,83,9.0,0.049041748046875,14.27276
+frozen_v2,adaptive_v2,mmlu_pro,100,4,0,96,4.0,0.125,1.8993400000000003
