@@ -7,6 +7,9 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+import numpy as np
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = REPO_ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
@@ -133,6 +136,29 @@ def test_runtime_import_paths_resolve_public_apis():
         ("shared_context.shared_context", "SharedContext"),
     ]:
         assert hasattr(importlib.import_module(module_name), symbol)
+
+
+@pytest.mark.parametrize(
+    ("artifact_args", "feature_count"),
+    [
+        ([], 91),
+        (["--router-bandit-dir", "router/data/bandit",
+          "--router-features-dir", "router/data/features"], 67),
+    ],
+)
+def test_e2e_routes_with_matching_artifacts(monkeypatch, artifact_args, feature_count):
+    from router import featurizer
+
+    monkeypatch.setattr(
+        featurizer, "make_embedder",
+        lambda *args, **kwargs: (lambda texts: np.zeros((len(texts), 384)), None),
+    )
+    args = e2e.build_parser().parse_args(artifact_args)
+    router = e2e._load_dependencies(args).router_loader()
+    decisions = router.route_plan(_plan())
+
+    assert set(decisions) == {"s1", "s2", "s3"}
+    assert all(decision.x.shape == (feature_count,) for decision in decisions.values())
 
 
 def test_find_multi_parent_synthesis_nodes():
