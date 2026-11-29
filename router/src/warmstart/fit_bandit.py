@@ -103,7 +103,7 @@ def pick_points(val_rows: list[dict], acc_large: float) -> dict:
     out = {}
     out["max_acc"] = float(lams[np.where(accs == accs.max())[0][-1]])
     ok = np.where(accs >= acc_large - 0.01)[0]
-    out["match_large"] = float(lams[ok[-1]])
+    out["match_large"] = float(lams[ok[-1]]) if len(ok) else None
     ok2 = np.where(costs <= 0.5)[0]
     out["half_cost"] = float(lams[ok2[np.argmax(accs[ok2])]]) if len(ok2) else None
     return out
