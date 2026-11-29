@@ -16,15 +16,18 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$SLURM_SUBMIT_DIR/.." && pwd)"
 PY="$REPO_ROOT/.venv/bin/python"
+export PYTHONPATH="$REPO_ROOT/decomposer:$REPO_ROOT/router/src:$REPO_ROOT/executor:$REPO_ROOT/combiner-mcp/src:$REPO_ROOT${PYTHONPATH:+:$PYTHONPATH}"
 
 export OLLAMA_DIR=${OLLAMA_DIR:-$HOME/scratch/ollama}
 OLLAMA="$OLLAMA_DIR/bin/ollama"
 export OLLAMA_MODELS=${OLLAMA_MODELS:-$OLLAMA_DIR/models}
 export HF_HOME=${HF_HOME:-$HOME/scratch/huggingface}
+export HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1}
 export OLLAMA_SMALL_MODEL=${OLLAMA_SMALL_MODEL:-qwen3:4b-q4_K_M}
 export OLLAMA_MEDIUM_MODEL=${OLLAMA_MEDIUM_MODEL:-qwen3:14b-q4_K_M}
 export OLLAMA_LARGE_MODEL=${OLLAMA_LARGE_MODEL:-qwen3:32b-q4_K_M}
 export SUPERVISOR_MODEL=${SUPERVISOR_MODEL:-gemma4:12b}
+export COMBINER_MODEL=${COMBINER_MODEL:-qwen3:4b-instruct}
 export OLLAMA_NUM_PARALLEL=${EVAL_OLLAMA_NUM_PARALLEL:-4}
 export OLLAMA_CONTEXT_LENGTH=${EVAL_OLLAMA_CONTEXT_LENGTH:-8192}
 export OLLAMA_MAX_LOADED_MODELS=4
@@ -37,6 +40,11 @@ mkdir -p logs
 echo "host=$(hostname) gpu=${CUDA_VISIBLE_DEVICES:-?}"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 
+"$PY" -c 'from execution.workflow_executor import execute_workflow' || {
+    echo "Install the shared runtime dependencies, including combiner-mcp, before submitting." >&2
+    exit 1
+}
+
 PORT=$((20000 + RANDOM % 20000))
 export OLLAMA_HOST=127.0.0.1:$PORT
 OLLAMA_HOST=$OLLAMA_HOST "$OLLAMA" serve > "logs/ollama-$SLURM_JOB_ID.log" 2>&1 &
@@ -47,7 +55,14 @@ until curl -sf "http://127.0.0.1:$PORT/api/version" > /dev/null; do
     sleep 2
 done
 
-for m in "$OLLAMA_SMALL_MODEL" "$OLLAMA_MEDIUM_MODEL" "$OLLAMA_LARGE_MODEL" "$SUPERVISOR_MODEL"; do
+models=("$OLLAMA_SMALL_MODEL" "$OLLAMA_MEDIUM_MODEL" "$OLLAMA_LARGE_MODEL" "$SUPERVISOR_MODEL")
+for arg in "$@"; do
+    if [[ "$arg" == --combiner ]]; then
+        models+=("$COMBINER_MODEL")
+        break
+    fi
+done
+for m in "${models[@]}"; do
     OLLAMA_HOST=$OLLAMA_HOST "$OLLAMA" pull "$m"
     curl -sf "http://127.0.0.1:$PORT/api/generate" \
         -d "{\"model\": \"$m\", \"prompt\": \"hi\", \"stream\": false, \"think\": false}" > /dev/null
