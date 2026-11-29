@@ -1,0 +1,15 @@
+{
+ "planner": {
+  "model": "qwen2.5:14b",
+  "base_url": "http://127.0.0.1:39286/v1",
+  "temperature": 0.0,
+  "retry_temperature": 0.4,
+  "max_tokens": 1024,
+  "max_subtasks": 4,
+  "max_attempts": 2,
+  "prompt_sha256": "03338cb854632ace6690defa58c529c71a90b230ded7c6ad31dfba4983265bd5"
+ },
+ "pool": "data/workshop_matched/pool.jsonl",
+ "pool_sha256": "e0597a73002026fb6bdee8151465377ad9ea233ca3e48a73f4e4ffbe83e8b5f9",
+ "git_commit": "f21891a3f450c747ca3fe6de322d2ff8036fa372"
+}
