@@ -66,6 +66,7 @@ DEFAULT_QUERY = (
     "both event profits and the combined net profit."
 )
 DEFAULT_EXPECTED_NUMBERS = (200.0, 240.0, 440.0)
+ROUTER_V2_DATA_DIR = REPO_ROOT / "router" / "data" / "v2"
 
 
 class PipelineError(RuntimeError):
@@ -248,18 +249,11 @@ def _load_dependencies(args: argparse.Namespace) -> PipelineDependencies:
     # dependencies and so the generated .decomproute.env is loaded first.
     from decomposer import Decomposer
     from router import Router
-    from router.routing import DEFAULT_BANDIT_DIR
     from executor import execute_workflow
     from combiner.client import call_combiner_executor_workflow
 
-    bandit_dir = Path(args.router_bandit_dir) if args.router_bandit_dir else DEFAULT_BANDIT_DIR
-    features_dir = Path(args.router_features_dir) if args.router_features_dir else None
-    if not bandit_dir.is_absolute():
-        bandit_dir = REPO_ROOT / bandit_dir
-    if features_dir is not None and not features_dir.is_absolute():
-        features_dir = REPO_ROOT / features_dir
-    bandit_dir = bandit_dir.resolve()
-    features_dir = features_dir.resolve() if features_dir is not None else None
+    bandit_dir = (REPO_ROOT / args.router_bandit_dir).resolve()
+    features_dir = (REPO_ROOT / args.router_features_dir).resolve()
 
     def load_router():
         return Router.load(
@@ -606,8 +600,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--combiner-mode", choices=("none", "dag", "post"), default="dag")
     parser.add_argument("--max-concurrent-nodes", type=int, default=1)
     parser.add_argument("--output-dir", default="artifacts/e2e")
-    parser.add_argument("--router-bandit-dir", default=None)
-    parser.add_argument("--router-features-dir", default=None)
+    parser.add_argument(
+        "--router-bandit-dir", type=Path, default=ROUTER_V2_DATA_DIR / "bandit_allnode",
+        help="Bandit checkpoint directory (default: V2 all-node router).",
+    )
+    parser.add_argument(
+        "--router-features-dir", type=Path, default=ROUTER_V2_DATA_DIR / "features_allnode",
+        help="Feature directory matching the checkpoint (default: V2 all-node features).",
+    )
     parser.add_argument("--force-large", nargs="*", default=[])
     parser.add_argument(
         "--expected-numbers", type=float, nargs="*", default=None,
