@@ -1,8 +1,12 @@
-# Shared environment for all components. Each component keeps its own
-# requirements.txt so it can still be installed on its own.
+# Shared environment for all components.
+
 -r decomposer/requirements.txt
 -r router/requirements.txt
-# The router imports the decomposer package (warmstart/decompose_pool.py).
+-r executor/requirements.txt
+-r combiner-mcp/requirements.txt
+
+# Install all components into the same environment
 -e ./decomposer
-# The public router package (src/router/) plus the warmstart offline tools.
 -e ./router
+-e ./executor
+-e ./combiner-mcp

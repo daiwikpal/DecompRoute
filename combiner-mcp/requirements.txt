@@ -1,0 +1,8 @@
+# Combiner runtime dependencies
+mcp[cli]>=2.0,<3.0
+ollama>=0.4
+pydantic>=2.7
+jsonschema>=4.18,<5
+
+# Development and testing
+pytest>=8.0

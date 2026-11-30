@@ -134,6 +134,7 @@ def test_pick_points_on_handmade_curve():
     assert pts["max_acc"] == 0.1
     assert pts["match_large"] == 0.1  # only lam=0.1 acc >= 0.61... 
     assert pts["half_cost"] == 0.5    # best acc among cost <= 0.5
+    assert pick_points(rows, acc_large=0.70)["match_large"] is None
 
 
 def test_curve_smoke():

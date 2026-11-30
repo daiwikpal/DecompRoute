@@ -34,7 +34,8 @@ from pathlib import Path
 
 import numpy as np
 
-from router.featurizer import META_NAMES, Featurizer, make_embedder, subtask_text
+from router.featurizer import (EXTRA_SPEC, META_NAMES, Featurizer, _ctx,
+                               extra_matrix, make_embedder, subtask_text)
 
 from .decompose_pool import file_sha256, git_commit, read_jsonl
 from .executor import MODEL_BY_TIER, TIERS
@@ -67,7 +68,8 @@ def tier_call(sw: dict, sid: str, tier: str) -> dict:
 
 def build(swaps_path: Path, plans_path: Path, out_dir: Path, model_name: str,
           pca_dim: int, batch_size: int, device: str,
-          embed=None, embed_revision: str | None = None) -> dict:
+          embed=None, embed_revision: str | None = None,
+          all_node_fields: bool = False) -> dict:
     from sklearn.decomposition import PCA
 
     t0 = time.time()
@@ -100,7 +102,16 @@ def build(swaps_path: Path, plans_path: Path, out_dir: Path, model_name: str,
           float(bool(st["is_terminal"]))] for _, _, st in rows],
         dtype=np.float32,
     )
-    x_raw = np.concatenate([z, meta], axis=1)
+    parts = [z, meta]
+    if all_node_fields:
+        # Same function the inference Featurizer uses (router.featurizer).
+        extras = []
+        for rec, _, st in rows:
+            subs = rec["plan"]["subtasks"]
+            ctx = _ctx(rec["plan"]["query"], subs, rec["plan"])
+            extras.append([st_e for st_e in extra_matrix([st], EXTRA_SPEC, ctx)[0]])
+        parts.append(np.asarray(extras, dtype=np.float32))
+    x_raw = np.concatenate(parts, axis=1)
     scale_mean = x_raw[fit_mask].mean(axis=0)
     scale_std = x_raw[fit_mask].std(axis=0)
     scale_std = np.where(scale_std == 0, 1.0, scale_std)
@@ -123,7 +134,8 @@ def build(swaps_path: Path, plans_path: Path, out_dir: Path, model_name: str,
     C = (C / cost_norm).astype(np.float32)
 
     n_pca = pca_dim
-    feature_names = [f"pca_{i:02d}" for i in range(n_pca)] + META_NAMES
+    feature_names = ([f"pca_{i:02d}" for i in range(n_pca)] + META_NAMES
+                     + ([s["name"] for s in EXTRA_SPEC] if all_node_fields else []))
 
     out_dir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
@@ -140,6 +152,7 @@ def build(swaps_path: Path, plans_path: Path, out_dir: Path, model_name: str,
         feature_names=np.array(feature_names),
         embed_model=np.array(model_name),
         embed_revision=np.array(resolved_revision or "none"),
+        **({"extra_spec": np.array(json.dumps(EXTRA_SPEC))} if all_node_fields else {}),
     )
     meta_out = {
         "feature_names": feature_names,
@@ -159,6 +172,7 @@ def build(swaps_path: Path, plans_path: Path, out_dir: Path, model_name: str,
             "swaps": {"path": str(swaps_path), "sha256": file_sha256(swaps_path)},
             "plans": {"path": str(plans_path), "sha256": file_sha256(plans_path)},
         },
+        "all_node_fields": all_node_fields,
         "git_commit": git_commit(),
         "runtime_s": round(time.time() - t0, 1),
     }
@@ -176,10 +190,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pca-dim", type=int, default=64)
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--all-node-fields", action="store_true",
+                    help="append one-hot/numeric planner fields (router.featurizer EXTRA_SPEC)")
     args = ap.parse_args(argv)
 
     meta = build(args.swaps, args.plans, args.out, args.model, args.pca_dim,
-                 args.batch_size, args.device, embed_revision=args.revision)
+                 args.batch_size, args.device, embed_revision=args.revision,
+                 all_node_fields=args.all_node_fields)
     print(json.dumps({"n_rows": meta["n_rows"], "split_counts": meta["split_counts"],
                       "pca_explained_variance_total": meta["pca"]["explained_variance_total"],
                       "cost_normalizer": meta["cost_normalizer"],

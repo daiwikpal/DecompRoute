@@ -123,7 +123,7 @@ def call_model(tier: str, messages: list[dict[str, str]], *, output_type: str, r
     started = time.perf_counter()
     
     try:                                           #Stream = False requests complete response instead of streams.
-        response = _CLIENT.chat(model=model, messages=messages, stream=False, #think=False, 
+        response = _CLIENT.chat(model=model, messages=messages, think=False, stream=False,
                                 format=response_schema, options={ "temperature": temperature,
                                           "num_predict": max_tokens,
                                           "num_ctx": num_ctx})

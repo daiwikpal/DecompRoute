@@ -1,0 +1,20 @@
+cfg,dataset,stage,input_tokens,output_tokens
+"Combiner, ctx=all, hints",gsm8k,execute,174400,16531
+"Combiner, ctx=all, hints",hotpotqa,execute,325902,7873
+"Combiner, ctx=all, hints",humaneval,execute,139781,27742
+"Combiner, ctx=all, hints",musique,execute,737586,19422
+"Combiner, ctx=all, hints",sst2,execute,92626,5850
+"No combiner, ctx=all",gsm8k,execute,179683,18636
+"No combiner, ctx=all",hotpotqa,execute,341458,8271
+"No combiner, ctx=all",humaneval,execute,140547,24622
+"No combiner, ctx=all",math,execute,189843,28438
+"No combiner, ctx=all",musique,execute,792205,20719
+"No combiner, ctx=none",gsm8k,execute,159008,17489
+"No combiner, ctx=none",hotpotqa,execute,339441,8253
+"No combiner, ctx=none",humaneval,execute,144149,25491
+"No combiner, ctx=terminal",gsm8k,execute,198922,19076
+"No combiner, ctx=terminal",hotpotqa,execute,341515,8271
+"No combiner, ctx=terminal",humaneval,execute,140682,24327
+"No combiner, ctx=terminal",math,execute,195995,33023
+"No combiner, ctx=terminal",musique,execute,800653,21147
+"No combiner, ctx=terminal",sst2,execute,91193,5894

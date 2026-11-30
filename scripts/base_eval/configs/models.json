@@ -1,0 +1,52 @@
+{
+  "max_download_gb": 16,
+  "models": [
+    {
+      "tag": "qwen3:4b",
+      "family": "Qwen",
+      "parameter_size": "4B",
+      "role": "existing_small_baseline"
+    },
+    {
+      "tag": "qwen3:14b",
+      "family": "Qwen",
+      "parameter_size": "14B",
+      "role": "existing_large_baseline"
+    },
+    {
+      "tag": "gpt-oss:20b",
+      "family": "OpenAI",
+      "parameter_size": "20B",
+      "role": "external_baseline",
+      "approx_download_gb": 14.0
+    },
+    {
+      "tag": "gemma4:12b",
+      "family": "Google",
+      "parameter_size": "12B",
+      "role": "external_baseline",
+      "approx_download_gb": 8.0
+    },
+    {
+      "tag": "mistral-nemo:12b",
+      "family": "Mistral",
+      "parameter_size": "12B",
+      "role": "external_baseline",
+      "approx_download_gb": 7.1
+    },
+    {
+      "tag": "qwen3.5:9b",
+      "family": "Qwen",
+      "parameter_size": "9B",
+      "role": "external_baseline",
+      "approx_download_gb": 7.6
+    },
+    {
+      "tag": "llama3.1:8b",
+      "family": "Meta",
+      "parameter_size": "8B",
+      "role": "external_baseline",
+      "approx_download_gb": 4.9
+    }
+  ]
+}
