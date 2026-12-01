@@ -212,8 +212,6 @@ Use the same saved decomposition and routes when comparing sequential and concur
 
 The combiner receives resolved node inputs, direct-parent outputs, parent execution results, and the original query.
 
-Keep this route disabled in normal orchestration until live-model result-contract behavior has been validated. Passing integration and schema tests does not by itself establish answer correctness.
-
 Disabling this route does not disable the semantic Reviewer. The Reviewer uses `SUPERVISOR_MODEL` (default `gemma4:12b`), independently of the Combiner model.
 
 
