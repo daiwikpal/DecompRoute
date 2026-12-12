@@ -127,30 +127,44 @@ dependencies and imports without starting Ollama, use
 See `executor/README.md` for model-tier defaults and execution settings. See
 `combiner-mcp/README.md` for the Combiner protocol and model configuration.
 
-## Run the integrated example
+## Run the end-to-end pipeline
 
-Open `Orchestration.ipynb` with the repository root as its working
-directory and run its cells in order.
+From the repository root, after completing setup and making the configured
+Ollama models available, run:
 
-The notebook:
+```bash
+python scripts/e2e_pipeline.py --combiner-mode dag
+```
 
-1. Decomposes a query and saves the plan in SharedContext.
-2. Routes the saved subtasks and records their starting tiers.
-3. Executes the saved plan with the selected concurrency and Combiner
-   settings.
-4. Records the execution summary in the same SharedContext record.
+This command-line runner decomposes the query, checks the plan, routes its
+subtasks with the Router, and executes the workflow through the Executor and
+Supervisor. It then runs the selected Combiner mode, processes Router feedback,
+and writes a report for the run. The default query checks for the expected
+event profits of `200` and `240` and combined profit of `440`.
 
-### Execution options
+### Combiner modes
 
-- `max_concurrent_nodes=1`: sequential execution; this is the default.
-- `max_concurrent_nodes=2` or higher: bounded concurrent execution of
-  nodes whose dependencies have succeeded.
-- `enable_combiner=True`: routes eligible multi-parent synthesis nodes
-  through the Executor's Combiner integration. This option defaults to
-  `False`, and a plan without eligible nodes will not exercise the route.
+- `--combiner-mode dag` (default): uses the Combiner for an eligible
+  multi-parent synthesis node in the task DAG. The generated plan must contain
+  such a node for this mode to run.
+- `--combiner-mode post`: runs the Combiner once after Executor execution,
+  independent of whether the generated DAG contains a synthesis node.
+- `--combiner-mode none`: runs without the Combiner, for a baseline comparison.
 
-See the component READMEs for input contracts, review and escalation
-behavior, concurrency restrictions, and result validation.
+### Useful options
+
+- `--max-concurrent-nodes 1`: sequential execution (default). Use a higher
+  value to allow concurrent execution of independent ready nodes.
+- `--query "Your question"`: run a custom query. Custom queries skip the
+  built-in numeric assertions unless you provide `--expected-numbers`.
+- `--no-router-update`: disable the default Router feedback update.
+- `--help`: show all command-line options.
+
+Each run writes a report and stage outputs under `artifacts/e2e/<run-id>/`.
+Router updates are saved to a per-run checkpoint; the trained baseline is not
+overwritten. See [`scripts/README.md`](scripts/README.md) for the full pipeline
+stages and output files, and the component READMEs for input contracts, review
+and escalation behavior, concurrency restrictions, and result validation.
 
 ## Outputs and comparisons
 
